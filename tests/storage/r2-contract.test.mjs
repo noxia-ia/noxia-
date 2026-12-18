@@ -17,7 +17,10 @@ assert.match(storage, /storage_provider: storage\.id/, "Supabase keeps media met
 assert.match(storage, /generationId: null/, "ephemeral TTS audio is tracked without a fake generation");
 assert.match(tts, /persistTransientBytes/, "conversation voice output is persisted");
 assert.match(r2, /getCloudflareContext\(\)/);
-assert.match(r2, /GLADYS_MEDIA/);\nassert.match(r2, /getR2MediaResponse/);\nassert.match(r2, /Accept-Ranges/);\nassert.match(r2, /Content-Range/);
+assert.match(r2, /GLADYS_MEDIA/);
+assert.match(r2, /getR2MediaResponse/);
+assert.match(r2, /Accept-Ranges/);
+assert.match(r2, /Content-Range/);
 assert.match(r2, /STORED_IMAGE_PATH_RE/);
 assert.match(r2, /STORED_VIDEO_PATH_RE/);
 assert.match(r2, /STORED_AUDIO_PATH_RE/);
