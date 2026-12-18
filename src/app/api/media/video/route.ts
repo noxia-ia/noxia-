@@ -79,7 +79,7 @@ export async function GET(request: Request) {
       try {
         const object = await getR2Bucket().get(pathValue);
         if (!object) return new NextResponse("Not found", { status: 404 });
-        return new Response(object.body, { headers: { "Content-Type": asset.mime_type, "Content-Disposition": `attachment; filename="GLADYS-${asset.id}.mp4"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+        return new Response(object.body, { headers: { "Content-Type": asset.mime_type, "Content-Disposition": `attachment; filename="GLADYS-${asset.id}.${pathValue.split(".").pop()}"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
       } catch { return new NextResponse("Unavailable", { status: 503 }); }
     }
     const { data, error } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(pathValue, 300, { download: true });
