@@ -98,11 +98,17 @@ export async function purgeStaleAssets(limit = 200): Promise<{ removed: number; 
 }
 type AssetRow = { id: string; storage_provider: string; path: string };
 async function removeRows(rows: AssetRow[]): Promise<{ removed: number; failed: number }> {
-  const storage = getStorageProvider();
   let removed = 0, failed = 0;
   for (const r of rows) {
-    if (!storage || storage.id !== r.storage_provider) { failed++; continue; } // stockage absent ou différent : on ne supprime pas la ligne, la suppression sera retentée
-    try { await storage.remove(r.path); await createAdminClient().from("stored_assets").delete().eq("id", r.id); removed++; } catch { failed++; }
+    // Les assets peuvent provenir de plusieurs fournisseurs après un changement de STORAGE_PROVIDER.
+    // On supprime avec le fournisseur enregistré sur chaque ligne, jamais avec le fournisseur actif par défaut.
+    const factory = registry.get(r.storage_provider);
+    if (!factory) { failed++; continue; }
+    try {
+      await factory().remove(r.path);
+      const { error } = await createAdminClient().from("stored_assets").delete().eq("id", r.id);
+      if (error) failed++; else removed++;
+    } catch { failed++; }
   }
   return { removed, failed };
 }
