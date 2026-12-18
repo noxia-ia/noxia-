@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AUDIO_BUCKET, STORED_AUDIO_PATH_RE } from "@/lib/storage/policy";
-import { getR2Bucket } from "@/lib/storage/r2-storage";
+import { getR2MediaResponse } from "@/lib/storage/r2-storage";
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -19,14 +19,8 @@ export async function GET(request: Request) {
 
   if (asset.storage_provider === "r2") {
     try {
-      const object = await getR2Bucket().get(path);
-      if (!object) return new NextResponse("Not found", { status: 404 });
-      return new Response(object.body, { headers: {
-        "Content-Type": asset.mime_type,
-        "Content-Disposition": download ? "attachment" : "inline",
-        "Cache-Control": "private, no-store",
-        "X-Content-Type-Options": "nosniff",
-      } });
+      const response = await getR2MediaResponse(path, request, asset.mime_type, download ? "attachment" : "inline");
+      return response ?? new NextResponse("Not found", { status: 404 });
     } catch {
       return new NextResponse("Unavailable", { status: 503 });
     }
