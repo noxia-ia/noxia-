@@ -210,14 +210,14 @@ export async function generateAndStore(
     }
     bytes = buildStoredZip(entries);
     mime = "application/zip";
-    finalName = safeName.endsWith(".zip") ? safeName : `${safeName}.zip`;
+    finalName = safeName.toLowerCase().endsWith(".zip") ? safeName : `${safeName.slice(0, 116)}.zip`;
   } else {
     const lines = payload.lines ?? [];
     if (lines.length === 0) return { ok: false, message: "PDF vide." };
     bytes = buildSimplePdf(payload.title || safeName, lines);
     if (bytes.byteLength > MAX_GENERATED_BYTES) return { ok: false, message: "PDF trop volumineux." };
     mime = "application/pdf";
-    finalName = safeName.endsWith(".pdf") ? safeName : `${safeName}.pdf`;
+    finalName = safeName.toLowerCase().endsWith(".pdf") ? safeName : `${safeName.slice(0, 116)}.pdf`;
   }
 
   if (bytes.byteLength > MAX_GENERATED_BYTES) {
