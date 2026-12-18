@@ -14,7 +14,7 @@ export function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Button href="/register">Commencer gratuitement</Button>
-            <Button href="#fonctionnalites" variant="ghost">Découvrir NOXIA</Button>
+            <Button href="#fonctionnalites" variant="ghost">Découvrir GLADYS</Button>
           </div>
         </div>
         <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-noxia-violet/25 bg-noxia-night/80 shadow-noxia" aria-label="Concept visuel NOXIA">
