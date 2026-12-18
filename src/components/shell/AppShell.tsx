@@ -12,7 +12,7 @@ export type ShellConversation = { id: string; title: string };
 type Props = { userId: string; name: string; planLabel: string; credits: number; isAdmin: boolean; conversations: ShellConversation[]; children: ReactNode };
 
 const NAV: { href: string; label: string; icon: IconName }[] = [
-  { href: "/dashboard/creations", label: "Bibliothèque d’images", icon: "image" },
+  { href: "/dashboard/creations?tab=image", label: "Bibliothèque d’images", icon: "image" },
   { href: "/dashboard/creations?tab=conversation", label: "Historique", icon: "chat" },
   { href: "/dashboard/credits", label: "Crédit journalier", icon: "coin" },
 ];
