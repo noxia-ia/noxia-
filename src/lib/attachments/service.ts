@@ -14,6 +14,7 @@ export const MAX_IMAGES_PER_MESSAGE = 3;
 export const MAX_UPLOADS_PER_HOUR = 30;
 export const MAX_PENDING_UPLOADS = 8;
 const R2_PATH_PREFIX = "r2:";
+const ATTACHMENT_R2_KEY_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(png|jpg|webp|zip|pdf|rar)$/i;
 const HARD_MAX_MB = 5;
 
 async function storeAttachment(path: string, bytes: Uint8Array, mime: string): Promise<string | null> {
