@@ -68,7 +68,7 @@ Les catégories ne doivent être affichées comme disponibles que lorsque le par
 - Accueil conversationnel épuré avec « Je suis GLADYS ».
 - Menu latéral mobile ouvrable depuis l'icône ☰.
 - Nouvelle discussion en accès direct.
-- Historique, bibliothèque d'images, projets et crédits dans la navigation.
+- Historique, bibliothèque d'images et crédits dans la navigation actuelle.\n- La rubrique « Projets » fait partie de la structure cible ; aucune page ni table de projets n'existe encore dans le dépôt et elle devra être construite avant d'être reliée au menu.
 - Paramètres accessibles en bas du menu.
 - Page Paramètres indépendante, structurée par catégories.
 - Ne pas créer de deuxième navigation concurrente ni dupliquer les fonctionnalités existantes.
