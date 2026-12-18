@@ -213,7 +213,7 @@ export function NoxiaVoiceControls({
 
   async function listen() {
     if (!supported) {
-      setNotice("La conversation vocale NOXIA nécessite l'accès microphone MediaRecorder dans ce navigateur.");
+      setNotice("La conversation vocale GLADYS nécessite l'accès microphone MediaRecorder dans ce navigateur.");
       return;
     }
     return startServerCapture(false);
@@ -252,7 +252,7 @@ export function NoxiaVoiceControls({
       });
       if (!r.ok) {
         const j = await r.json().catch(() => null);
-        throw new Error(typeof j?.error === "string" ? j.error : "La voix NOXIA n’est pas disponible.");
+        throw new Error(typeof j?.error === "string" ? j.error : "La voix GLADYS n’est pas disponible.");
       }
       const blob = await r.blob();
       if (controller.signal.aborted) return;
@@ -279,7 +279,7 @@ export function NoxiaVoiceControls({
       await audio.play();
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return;
-      if (speakWithBrowser()) { setNotice("Voix du navigateur utilisée (voix NOXIA indisponible)."); return; } // repli gratuit, avec voix française si le navigateur en propose une
+      if (speakWithBrowser()) { setNotice("Voix du navigateur utilisée (voix GLADYS indisponible)."); return; } // repli gratuit, avec voix française si le navigateur en propose une
       setState("idle");
       setNotice(e instanceof Error ? e.message : "La synthèse vocale a échoué.");
     } finally {
@@ -311,25 +311,25 @@ export function NoxiaVoiceControls({
     });
   }
 
-  const label = state === "listening" ? "⏹ Arrêter l’écoute" : state === "transcribing" ? "⏳ Compréhension…" : state === "thinking" ? "🧠 NOXIA réfléchit…" : "🎙️ Parler à NOXIA";
+  const label = state === "listening" ? "⏹ Arrêter l’écoute" : state === "transcribing" ? "⏳ Compréhension…" : state === "thinking" ? "🧠 GLADYS réfléchit…" : "🎙️ Parler à GLADYS";
 
   return <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 backdrop-blur-md">
     {voiceMode && (
       <div role="dialog" aria-label="Conversation vocale NOXIA" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-[#05050d]/85 p-6 backdrop-blur-md">
         <VoiceOrb state={state} levelRef={levelRef} size={280} />
-        <p className="text-lg font-medium text-white" role="status">{state === "listening" ? "Je t'écoute…" : state === "transcribing" ? "Je comprends…" : state === "thinking" ? "Je réfléchis…" : state === "speaking" ? "NOXIA parle" : "Parle quand tu veux"}</p>
+        <p className="text-lg font-medium text-white" role="status">{state === "listening" ? "Je t'écoute…" : state === "transcribing" ? "Je comprends…" : state === "thinking" ? "Je réfléchis…" : state === "speaking" ? "GLADYS parle" : "Parle quand tu veux"}</p>
         <button type="button" onClick={toggleVoiceMode} className="min-h-11 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 text-sm font-semibold text-white">Terminer la conversation</button>
       </div>
     )}
     <NoxiaPresence state={state} />
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={listen} disabled={disabled || state === "transcribing" || state === "thinking" || !supported} aria-pressed={state === "listening"} className="min-h-11 rounded-sm border border-violet-400/30 bg-noxia-night px-4 text-sm text-noxia-silver hover:border-violet-400 disabled:opacity-50">{label}</button>
-      <button type="button" onClick={speak} disabled={disabled || !text.trim() || state === "thinking" || state === "transcribing"} aria-pressed={state === "speaking"} className="min-h-11 rounded-sm border border-violet-400/30 bg-noxia-night px-4 text-sm text-noxia-silver hover:border-violet-400 disabled:opacity-50">{state === "speaking" ? "⏹ Arrêter la voix" : "🔊 Écouter NOXIA"}</button>
+      <button type="button" onClick={speak} disabled={disabled || !text.trim() || state === "thinking" || state === "transcribing"} aria-pressed={state === "speaking"} className="min-h-11 rounded-sm border border-violet-400/30 bg-noxia-night px-4 text-sm text-noxia-silver hover:border-violet-400 disabled:opacity-50">{state === "speaking" ? "⏹ Arrêter la voix" : "🔊 Écouter GLADYS"}</button>
       <button type="button" onClick={toggleVoiceMode} disabled={disabled || state === "transcribing"} aria-pressed={voiceMode} className={`min-h-11 rounded-sm border px-4 text-sm ${voiceMode ? "border-violet-300 bg-violet-500/15 text-violet-200" : "border-violet-400/30 bg-noxia-night text-noxia-silver"}`}>
         {voiceMode ? "🗣️ Conversation vocale activée" : "🗣️ Activer la conversation vocale"}
       </button>
-      {state === "listening" && <span className="text-xs text-violet-300" role="status">NOXIA t’écoute…</span>}
-      {state === "thinking" && <span className="text-xs text-violet-300" role="status">NOXIA prépare sa réponse…</span>}
+      {state === "listening" && <span className="text-xs text-violet-300" role="status">GLADYS t’écoute…</span>}
+      {state === "thinking" && <span className="text-xs text-violet-300" role="status">GLADYS prépare sa réponse…</span>}
       {!supported && <span className="text-xs text-noxia-ash">Ce navigateur ne prend pas en charge la capture microphone serveur requise par NOXIA.</span>}
     </div>
     {voiceMode && <p className="text-xs text-noxia-ash" role="status">Mode vocal mains libres : parle après le signal d’écoute, le le silence peut terminer automatiquement la capture, puis NOXIA transcrit, répond et parle. Une capture est limitée à 30 secondes et chaque transcription serveur consomme le crédit vocal correspondant.</p>}
