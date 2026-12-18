@@ -131,7 +131,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
   function closeFind() { setFinding(false); setQuery(""); setHit(0); }
   async function share() {
     const url = window.location.href;
-    try { if (navigator.share) { await navigator.share({ title: "Discussion NOXIA", url }); return; } } catch (e) { if ((e as Error).name === "AbortError") return; }
+    try { if (navigator.share) { await navigator.share({ title: "Discussion GLADYS", url }); return; } } catch (e) { if ((e as Error).name === "AbortError") return; }
     await navigator.clipboard.writeText(url); setNotice({ kind: "error", text: "Lien de la discussion copié." });
   }
   const cost = chatMessageCreditCost(readyDrafts.map(d => d.kind as "image" | "zip")); // seuls image/zip peuvent être « prêts »
@@ -166,13 +166,13 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
             {messages.map(m => (
               <div key={m.id} className={`nx-msg ${m.role === "user" ? "is-user" : "is-bot"}`}>
                 <div ref={el => { if (el) bubbles.current.set(m.id, el); else bubbles.current.delete(m.id); }} className={`nx-bubble ${m.status === "failed" ? "is-failed" : ""} ${matches.includes(m.id) ? (matches[hit] === m.id ? "is-hit-current" : "is-hit") : ""}`}>
-                  {m.status === "pending" ? "Réponse en cours…" : m.status === "failed" ? `Échec : ${m.error ?? "NOXIA n’a pas répondu."} Aucun crédit n’a été débité.` : <MessageContent text={m.content} />}
+                  {m.status === "pending" ? "Réponse en cours…" : m.status === "failed" ? `Échec : ${m.error ?? "GLADYS n’a pas répondu."} Aucun crédit n’a été débité.` : <MessageContent text={m.content} />}
                 </div>
                 {m.role === "user" && m.status === "completed" && conversationId && agentId && <MemoryButton agentId={agentId} conversationId={conversationId} content={m.content} />}
               </div>
             ))}
             {pendingText && <div className="nx-msg is-user"><div className="nx-bubble is-ghost">{pendingText}</div></div>}
-            {pending && <p className="nx-typing" role="status">NOXIA réfléchit…</p>}
+            {pending && <p className="nx-typing" role="status">GLADYS réfléchit…</p>}
           </div>
         )}
         <div ref={end} />
@@ -205,10 +205,10 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
             plugins={plugins} onTogglePlugin={(id, on) => setPlugins(ps => ps.map(p => p.id === id ? { ...p, enabled: on } : p))} />
           {deepThink && <span className="nx-mode-chip"><Icon name="brain" size={14} /><span>Réflexion</span><button type="button" onClick={() => setDeepThink(false)} aria-label="Désactiver la réflexion approfondie"><Icon name="close" size={14} /></button></span>}
           <textarea ref={box} value={input} onChange={e => setInput(e.target.value)} onKeyDown={onKey} rows={1} maxLength={4000} placeholder="Écris ici…" aria-label="Ton message" disabled={!active} />
-          <button type="button" className="nx-icon-btn" aria-pressed={voice} aria-label="Parler à NOXIA" onClick={() => setVoice(v => !v)}><Icon name="mic" size={20} /></button>
+          <button type="button" className="nx-icon-btn" aria-pressed={voice} aria-label="Parler à GLADYS" onClick={() => setVoice(v => !v)}><Icon name="mic" size={20} /></button>
           <button type="button" className="nx-send" onClick={() => send()} disabled={pending || uploading || !active || (!input.trim() && readyDrafts.length === 0)} aria-label="Envoyer"><Icon name="send" size={20} /></button>
         </div>
-        <p className="nx-legal">{cost} crédit{cost > 1 ? "s" : ""} par message. NOXIA AI est réservé aux 15 ans et plus. Contenus sexuels, impliquant des mineurs ou des personnes réelles sans leur accord : interdits.</p>
+        <p className="nx-legal">{cost} crédit{cost > 1 ? "s" : ""} par message. GLADYS AI est réservé aux 15 ans et plus. Contenus sexuels, impliquant des mineurs ou des personnes réelles sans leur accord : interdits.</p>
       </div>
     </div>
   );
