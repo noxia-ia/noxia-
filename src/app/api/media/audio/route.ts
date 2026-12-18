@@ -17,6 +17,21 @@ export async function GET(request: Request) {
   const { data: asset, error } = await db.from("stored_assets").select("id,user_id,storage_provider,path,mime_type").eq("user_id", user.id).in("storage_provider", ["supabase-storage", "r2"]).eq("path", path).maybeSingle();
   if (error || !asset || !String(asset.mime_type).startsWith("audio/")) return new NextResponse("Not found", { status: 404 });
 
+  if (asset.storage_provider === "r2") {
+    try {
+      const object = await getR2Bucket().get(path);
+      if (!object) return new NextResponse("Not found", { status: 404 });
+      return new Response(object.body, { headers: {
+        "Content-Type": asset.mime_type,
+        "Content-Disposition": download ? "attachment" : "inline",
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+      } });
+    } catch {
+      return new NextResponse("Unavailable", { status: 503 });
+    }
+  }
+
   const { data, error: signError } = await db.storage.from(AUDIO_BUCKET).createSignedUrl(path, 300, download ? { download: true } : undefined);
   if (signError || !data?.signedUrl) return new NextResponse("Unavailable", { status: 503 });
   return NextResponse.redirect(data.signedUrl, 302);
