@@ -8,6 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentSubscription } from "@/lib/subscription";
 import { canDownloadWithoutFilingram } from "@/lib/download-policy";
 import { VIDEO_BUCKET, STORED_VIDEO_PATH_RE } from "@/lib/storage/policy";
+import { getR2Bucket } from "@/lib/storage/r2-storage";
 
 export const runtime = "nodejs";
 
@@ -48,10 +49,17 @@ export async function GET(request: Request) {
   const db = createAdminClient();
   const { data: asset, error: assetError } = await db.from("stored_assets")
     .select("id,user_id,storage_provider,path,mime_type")
-    .eq("user_id", user.id).eq("storage_provider", "supabase-storage").eq("path", pathValue).maybeSingle();
+    .eq("user_id", user.id).in("storage_provider", ["supabase-storage", "r2"]).eq("path", pathValue).maybeSingle();
   if (assetError || !asset || !String(asset.mime_type).startsWith("video/")) return new NextResponse("Not found", { status: 404 });
 
   if (!download) {
+    if (asset.storage_provider === "r2") {
+      try {
+        const object = await getR2Bucket().get(pathValue);
+        if (!object) return new NextResponse("Not found", { status: 404 });
+        return new Response(object.body, { headers: { "Content-Type": asset.mime_type, "Content-Disposition": "inline", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+      } catch { return new NextResponse("Unavailable", { status: 503 }); }
+    }
     const { data, error } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(pathValue, 300);
     if (error || !data?.signedUrl) return new NextResponse("Unavailable", { status: 503 });
     return NextResponse.redirect(data.signedUrl, 302);
@@ -67,6 +75,13 @@ export async function GET(request: Request) {
   // filingram=1 is the default for every Free download. Paid users may explicitly choose filingram=0.
   const withFilingram = !wantsUnwatermarked;
   if (!withFilingram) {
+    if (asset.storage_provider === "r2") {
+      try {
+        const object = await getR2Bucket().get(pathValue);
+        if (!object) return new NextResponse("Not found", { status: 404 });
+        return new Response(object.body, { headers: { "Content-Type": asset.mime_type, "Content-Disposition": `attachment; filename="GLADYS-${asset.id}.mp4"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+      } catch { return new NextResponse("Unavailable", { status: 503 }); }
+    }
     const { data, error } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(pathValue, 300, { download: true });
     if (error || !data?.signedUrl) return new NextResponse("Unavailable", { status: 503 });
     return NextResponse.redirect(data.signedUrl, 302);
@@ -78,9 +93,15 @@ export async function GET(request: Request) {
   const output = path.join(workDir, `${token}.filingram.mp4`);
   try {
     await fs.mkdir(workDir, { recursive: true });
-    const { data: blob, error: downloadError } = await db.storage.from(VIDEO_BUCKET).download(pathValue);
-    if (downloadError || !blob) return new NextResponse("Unavailable", { status: 503 });
-    await fs.writeFile(input, Buffer.from(await blob.arrayBuffer()));
+    if (asset.storage_provider === "r2") {
+      const object = await getR2Bucket().get(pathValue);
+      if (!object) return new NextResponse("Unavailable", { status: 503 });
+      await fs.writeFile(input, Buffer.from(await new Response(object.body).arrayBuffer()));
+    } else {
+      const { data: blob, error: downloadError } = await db.storage.from(VIDEO_BUCKET).download(pathValue);
+      if (downloadError || !blob) return new NextResponse("Unavailable", { status: 503 });
+      await fs.writeFile(input, Buffer.from(await blob.arrayBuffer()));
+    }
     await runFfmpeg(input, output);
     const bytes = await fs.readFile(output);
     return new NextResponse(bytes, {
