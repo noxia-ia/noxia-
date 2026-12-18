@@ -64,3 +64,15 @@ const { data } = await supabase.rpc("user_payment_eligibility");
 
 Aucune nouvelle dépendance npm.
 
+## Stockage des médias Cloudflare R2
+
+Les comptes, conversations, crédits, paramètres et métadonnées restent dans Supabase. Seuls les fichiers binaires (images, audio, vidéo et pièces jointes) peuvent être stockés dans le bucket R2 privé.
+
+Activation après création du bucket Cloudflare nommé `gladys-media` :
+
+1. Vérifier que le binding `GLADYS_MEDIA` est présent dans `wrangler.jsonc` (déjà déclaré dans cette branche).
+2. Dans les variables/secrets Cloudflare du Worker, définir `STORAGE_PROVIDER=r2`.
+3. Pour le développement local, copier `.dev.vars.example` vers `.dev.vars`, puis définir également `STORAGE_PROVIDER=r2`.
+4. Conserver les variables Supabase : elles servent toujours à l'authentification, aux données et au suivi des fichiers.
+
+Les routes de lecture vérifient la session et la propriété de chaque média avant de lire R2. Les anciens médias enregistrés dans Supabase Storage restent lisibles et leur suppression utilise le fournisseur enregistré dans leurs métadonnées. Aucune migration ni suppression des fichiers existants n'est effectuée automatiquement.
