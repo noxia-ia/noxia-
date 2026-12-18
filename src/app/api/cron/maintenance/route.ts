@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { purgeStaleAssets } from "@/lib/storage";
+import { purgeExpiredGeneratedFiles } from "@/lib/attachments/generate";
 import { STALE_PENDING_MINUTES, STALE_PROCESSING_MINUTES } from "@/lib/providers/config";
 import { logEvent } from "@/lib/providers/log";
 
@@ -24,9 +25,12 @@ async function run(req: NextRequest) {
   if (error) return NextResponse.json({ ok: false }, { status: 500 }); // détail jamais renvoyé
   const row = (Array.isArray(data) ? data[0] : data) as { generations_expired?: number; messages_expired?: number } | null;
   const purge = await purgeStaleAssets();
+  const generatedPurge = await purgeExpiredGeneratedFiles();
+  const totalPurged = purge.removed + generatedPurge.removed;
+  const totalPurgeFailed = purge.failed + generatedPurge.failed;
   const expired = Number(row?.generations_expired ?? 0) + Number(row?.messages_expired ?? 0);
-  logEvent("maintenance_completed", { expired, purged: purge.removed, purgeFailed: purge.failed });
-  return NextResponse.json({ ok: true, expired, purged: purge.removed, purgeFailed: purge.failed });
+  logEvent("maintenance_completed", { expired, purged: totalPurged, purgeFailed: totalPurgeFailed });
+  return NextResponse.json({ ok: true, expired, purged: totalPurged, purgeFailed: totalPurgeFailed });
 }
 export const GET = run;
 export const POST = run;
