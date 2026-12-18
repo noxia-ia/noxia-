@@ -12,14 +12,14 @@ export type ShellConversation = { id: string; title: string };
 type Props = { userId: string; name: string; planLabel: string; credits: number; isAdmin: boolean; conversations: ShellConversation[]; children: ReactNode };
 
 const NAV: { href: string; label: string; icon: IconName }[] = [
+  { href: "/dashboard/overview", label: "Accueil", icon: "home" },
+  { href: "/dashboard/creations", label: "Bibliothèque", icon: "folder" },
+  { href: "/dashboard/credits", label: "Crédits journaliers", icon: "coin" },
+  { href: "/dashboard/agents", label: "Mes agents", icon: "chat" },
+  { href: "/dashboard/tools", label: "Outils", icon: "sparkle" },
   { href: "/dashboard/series", label: "Mini-séries", icon: "video" },
-  { href: "/dashboard/creations", label: "Mes créations", icon: "folder" },
-  { href: "/dashboard/credits", label: "Mes crédits", icon: "coin" },
   { href: "/dashboard/rewards", label: "Gagner des crédits", icon: "gift" },
   { href: "/dashboard/parrainage", label: "Parrainage", icon: "user" },
-  { href: "/dashboard/overview", label: "Vue d’ensemble", icon: "home" },
-  { href: "/dashboard/tools", label: "Outils", icon: "sparkle" },
-  { href: "/dashboard/agents", label: "Mes agents", icon: "chat" },
   { href: "/dashboard/settings", label: "Paramètres", icon: "settings" },
 ];
 
