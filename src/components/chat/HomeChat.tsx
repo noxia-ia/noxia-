@@ -16,9 +16,9 @@ import { ChatOptionsMenu, type ChatOptionHandlers } from "@/components/chat/Chat
 import { classifyFile, folderToZip, SERVER_SUPPORT, UNSUPPORTED_MESSAGE, type PickKind } from "@/lib/attachments/client";
 
 const QUICK: { href: string; label: string; icon: IconName }[] = [
-  { href: "/dashboard/image", label: "Image", icon: "image" },
-  { href: "/dashboard/video", label: "Vidéo", icon: "video" },
-  { href: "/dashboard/code", label: "Code", icon: "code" },
+  { href: "/dashboard/image", label: "Créer une image", icon: "image" },
+  { href: "/dashboard/video", label: "Créer une vidéo", icon: "video" },
+  { href: "/dashboard/code", label: "Écrire du code", icon: "code" },
 ];
 
 // L'affichage vient UNIQUEMENT de la base (props). Aucune réponse n'est jamais fabriquée côté client.
@@ -153,8 +153,8 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
       <div className="nx-chat-body">
         {empty ? (
           <div className="nx-welcome">
-            <h1>Bonjour {firstName}</h1>
-            <p>Que veux-tu créer ?</p>
+            <h1>Je suis GLADYS.</h1>
+            <p>Bonjour {firstName}. Comment puis-je t’aider aujourd’hui ?</p>
             <div className="nx-quick" role="group" aria-label="Choisir un mode">
               <button type="button" className="nx-chip is-on" onClick={() => box.current?.focus()}><Icon name="chat" size={18} /> Discuter</button>
               {QUICK.map(q => <Link key={q.href} href={q.href} className="nx-chip"><Icon name={q.icon} size={18} /> {q.label}</Link>)}
