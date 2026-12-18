@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/config";
 
-// noxia-logo.png = logo recadré (tête + NOXIA AI + slogan), extrait de la planche de marque. Taille réelle : 1000 × 420, fond transparent.
+// Le logo texte GLADYS AI est affiché en attendant le nouvel asset de marque.
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/dashboard" className={`noxia-logo ${compact ? "noxia-logo-compact" : ""}`} aria-label={site.name}>
-      <Image src="/brand/noxia-logo.png" alt="NOXIA AI — Imaginez. Créez. Innovez." width={1000} height={420} priority className="noxia-logo-image" />
+      <span className="font-display text-xl font-semibold tracking-[0.18em] text-white">GLADYS <span className="text-violet-300">AI</span></span>
     </Link>
   );
 }
