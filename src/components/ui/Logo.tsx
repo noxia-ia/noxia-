@@ -7,7 +7,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
     <Link href="/dashboard" className={`noxia-logo ${compact ? "noxia-logo-compact" : ""}`} aria-label={site.name}>
       <Image
         src="/brand/gladys-ai.svg"
-        alt="GLADYS AI — Human AI"
+        alt="GLADYS AI"
         width={compact ? 190 : 300}
         height={compact ? 56 : 88}
         priority
