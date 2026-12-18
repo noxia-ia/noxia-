@@ -9,16 +9,16 @@ export interface PlanConfig {
   credits: number | null;
   description: string; features: string[];
 }
-const TIER_FEATURES = ["Accès aux capacités NOXIA disponibles", "Crédits et limites détaillés : à définir"];
+const TIER_FEATURES = ["Accès aux capacités GLADYS disponibles", "Crédits et limites détaillés : à définir"];
 export const PLANS: Record<Plan, PlanConfig> = {
-  free:    { id: "free",    name: "NOXIA FREE",    kind: "free", durationDays: null, credits: null, description: "Découvre NOXIA avec les Daily Credits.", features: ["Compte et espace personnel", "Daily Credits : récompense quotidienne", "Accès aux capacités disponibles"] },
-  plus:    { id: "plus",    name: "NOXIA STARTER", kind: "tier", durationDays: 60, credits: 100, description: "100 crédits, valables 60 jours.", features: ["100 crédits inclus", "Crédits consommés selon les créations", "Valables 60 jours à partir de l'achat", "Les crédits épuisés peuvent être rachetés ou gagnés via les récompenses disponibles"] },
-  pro:     { id: "pro",     name: "NOXIA PRO", kind: "tier", durationDays: 60, credits: 250, description: "250 crédits, valables 60 jours.", features: ["250 crédits inclus", "Crédits consommés selon les créations", "Valables 60 jours à partir de l'achat", "Les crédits épuisés peuvent être rachetés ou gagnés via les récompenses disponibles"] },
-  ultra:   { id: "ultra",   name: "NOXIA MAX", kind: "tier", durationDays: 60, credits: 750, description: "750 crédits, valables 60 jours.", features: ["750 crédits inclus", "Crédits consommés selon les créations", "Valables 60 jours à partir de l'achat", "Les crédits épuisés peuvent être rachetés ou gagnés via les récompenses disponibles"] },
-  daily:   { id: "daily",   name: "NOXIA DAILY",   kind: "duration", durationDays: 1,   credits: null, description: "Un jour d'accès complet.", features: ["Accès aux capacités disponibles", "Valable 1 jour"] },
-  weekly:  { id: "weekly",  name: "NOXIA WEEKLY",  kind: "duration", durationDays: 7,   credits: null, description: "Une semaine d'accès complet.", features: ["Accès aux capacités disponibles", "Valable 7 jours"] },
-  monthly: { id: "monthly", name: "NOXIA MONTHLY", kind: "duration", durationDays: 30,  credits: null, description: "Un mois d'accès complet.", features: ["Accès aux capacités disponibles", "Valable 30 jours"] },
-  annual:  { id: "annual",  name: "NOXIA ANNUAL",  kind: "duration", durationDays: 365, credits: null, description: "Une année d'accès complet.", features: ["Accès aux capacités disponibles", "Valable 365 jours"] },
+  free:    { id: "free",    name: "GLADYS FREE",    kind: "free", durationDays: null, credits: null, description: "Découvre GLADYS avec les Daily Credits.", features: ["Compte et espace personnel", "Daily Credits : récompense quotidienne", "Accès aux capacités disponibles"] },
+  plus:    { id: "plus",    name: "GLADYS STARTER", kind: "tier", durationDays: 60, credits: 100, description: "100 crédits, valables 60 jours.", features: ["100 crédits inclus", "Crédits consommés selon les créations", "Valables 60 jours à partir de l'achat", "Les crédits épuisés peuvent être rachetés ou gagnés via les récompenses disponibles"] },
+  pro:     { id: "pro",     name: "GLADYS PRO", kind: "tier", durationDays: 60, credits: 250, description: "250 crédits, valables 60 jours.", features: ["250 crédits inclus", "Crédits consommés selon les créations", "Valables 60 jours à partir de l'achat", "Les crédits épuisés peuvent être rachetés ou gagnés via les récompenses disponibles"] },
+  ultra:   { id: "ultra",   name: "GLADYS MAX", kind: "tier", durationDays: 60, credits: 750, description: "750 crédits, valables 60 jours.", features: ["750 crédits inclus", "Crédits consommés selon les créations", "Valables 60 jours à partir de l'achat", "Les crédits épuisés peuvent être rachetés ou gagnés via les récompenses disponibles"] },
+  daily:   { id: "daily",   name: "GLADYS DAILY",   kind: "duration", durationDays: 1,   credits: null, description: "Un jour d'accès complet.", features: ["Accès aux capacités disponibles", "Valable 1 jour"] },
+  weekly:  { id: "weekly",  name: "GLADYS WEEKLY",  kind: "duration", durationDays: 7,   credits: null, description: "Une semaine d'accès complet.", features: ["Accès aux capacités disponibles", "Valable 7 jours"] },
+  monthly: { id: "monthly", name: "GLADYS MONTHLY", kind: "duration", durationDays: 30,  credits: null, description: "Un mois d'accès complet.", features: ["Accès aux capacités disponibles", "Valable 30 jours"] },
+  annual:  { id: "annual",  name: "GLADYS ANNUAL",  kind: "duration", durationDays: 365, credits: null, description: "Une année d'accès complet.", features: ["Accès aux capacités disponibles", "Valable 365 jours"] },
 };
 export const PLAN_LIST = Object.values(PLANS);
 /** Offres proposées au public (pages /pricing et /dashboard/abonnements). */
