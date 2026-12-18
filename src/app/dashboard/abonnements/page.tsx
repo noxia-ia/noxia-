@@ -14,7 +14,7 @@ export default async function AbonnementsPage() {
   return (
     <main className="p-5 md:p-10">
       <h1 className="font-display text-3xl text-noxia-silver">Abonnements</h1>
-      <p className="mt-2 max-w-xl text-noxia-ash">Clique sur « S'abonner » : WhatsApp s'ouvre avec un message prérempli. Le paiement n'est pas automatisé : ton plan est activé manuellement par l'administrateur.</p><p className="mt-3 max-w-xl text-xs text-noxia-ash">Pour acheter des crédits ou signaler un problème, contacte l'administrateur sur WhatsApp au +228 92 68 86 60 ou par email à support.noxia@gmail.com.</p>
+      <p className="mt-2 max-w-xl text-noxia-ash">Clique sur « S'abonner » : WhatsApp s'ouvre avec un message prérempli. Le paiement n'est pas automatisé : ton plan est activé manuellement par l'administrateur.</p><p className="mt-3 max-w-xl text-xs text-noxia-ash">Pour acheter des crédits ou signaler un problème, contacte l'administrateur sur WhatsApp au +228 92 68 86 60 ou par email à notre adresse e-mail de support.</p>
       {current && isLegacyPlan(current) && <p className="mt-4 max-w-xl rounded-sm border border-noxia-silver/20 p-3 text-sm text-noxia-ash">Ton plan actuel, {PLANS[current].name}, est une ancienne formule : il reste actif jusqu'à son expiration.</p>}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {OFFER_PLANS.map(p => {

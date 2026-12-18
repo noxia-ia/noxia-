@@ -5,7 +5,7 @@ import { canDownloadWithoutFilingram } from "@/lib/download-policy";
 import { CREATION_TABS, fetchCreations, parseTab } from "@/lib/creations";
 import { CreationsBrowser } from "@/components/creations/CreationsBrowser";
 
-export const metadata = { title: "Mes créations — NOXIA AI" };
+export const metadata = { title: "Mes créations — GLADYS AI" };
 
 export default async function CreationsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const { supabase, user } = await getSessionProfile(); // redirige si non connecté ; l'utilisateur vient de la session
@@ -15,7 +15,7 @@ export default async function CreationsPage({ searchParams }: { searchParams: Pr
   return (
     <main className="mx-auto w-full max-w-6xl p-5 md:p-10">
       <h1 className="font-display text-3xl text-noxia-silver">Mes créations</h1>
-      <p className="mt-2 max-w-xl text-noxia-ash">Retrouve ici tout ce que tu as créé avec NOXIA.</p>
+      <p className="mt-2 max-w-xl text-noxia-ash">Retrouve ici tout ce que tu as créé avec GLADYS.</p>
       <nav aria-label="Types de créations" className="-mx-5 mt-6 overflow-x-auto px-5 md:mx-0 md:px-0">
         <ul className="flex w-max gap-2 pb-2">
           {CREATION_TABS.map(t => (

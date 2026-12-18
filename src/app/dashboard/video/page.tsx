@@ -23,7 +23,7 @@ export default async function VideoPage() {
   const canUnwatermarkedVideo = canDownloadWithoutFilingram(subscription);
   return (
     <main className="mx-auto max-w-4xl p-5 md:p-10">
-      <h1 className="font-display text-3xl tracking-widest text-noxia-silver">NOXIA VIDEO</h1>
+      <h1 className="font-display text-3xl tracking-widest text-noxia-silver">GLADYS VIDEO</h1>
       <p className="mt-2 text-noxia-ash">Décris ta vidéo et règle le style, la durée, le format, la qualité, la caméra et le mouvement. La création est traitée en arrière-plan puis suivie depuis ton historique.</p>
       <p className="mt-4 inline-block rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Crédits disponibles : {credits}</p>
       <ContentNotice />

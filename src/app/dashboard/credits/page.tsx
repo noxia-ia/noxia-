@@ -19,14 +19,14 @@ export default async function CreditsPage() {
   const { data: profile } = await supabase.from("profiles").select("credits,full_name,display_currency").eq("user_id", user.id).maybeSingle<{ credits: number; full_name: string | null; display_currency: string | null }>();
   const status = await getCreditStatus(supabase, profile?.credits ?? 0);
   const book = await loadPriceBook(supabase);
-  const help = buildWhatsAppContactUrl("Bonjour NOXIA, j'ai une question sur mes crédits. Mon compte est : " + user.email);
+  const help = buildWhatsAppContactUrl("Bonjour GLADYS, j'ai une question sur mes crédits. Mon compte est : " + user.email);
 
   return (
     <main className="mx-auto max-w-5xl p-6 md:p-10">
       <Link href="/dashboard" className="text-sm text-noxia-ash">← Dashboard</Link>
       <div className="mt-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-noxia-violet">NOXIA CREDITS</p>
+          <p className="text-xs uppercase tracking-[0.25em] text-noxia-violet">GLADYS CREDITS</p>
           <h1 className="mt-2 font-display text-3xl tracking-widest text-noxia-silver">Acheter des crédits</h1>
           <p className="mt-3 max-w-2xl text-noxia-ash">Solde actuel : <strong className="text-noxia-silver">{status.balance} crédits</strong></p>
           <CreditExpiry status={status} className="mt-1" />
@@ -63,10 +63,11 @@ export default async function CreditsPage() {
 
       <section className="mt-8 rounded-md border border-noxia-silver/10 p-5">
         <h2 className="font-display tracking-widest text-noxia-silver">Besoin d’aide ?</h2>
-        <p className="mt-2 text-sm text-noxia-ash">WhatsApp : +228 92 68 86 60 · Email : {NOXIA_SUPPORT_EMAIL}</p>
+        <p className="mt-2 text-sm text-noxia-ash">WhatsApp : +228 92 68 86 60</p>
         <div className="mt-4 flex flex-wrap gap-2">
+          <a href={`mailto:${NOXIA_SUPPORT_EMAIL}`} className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Écrire au support par e-mail</a>
           <a href={help} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Écrire sur WhatsApp</a>
-          <Link href="/contact" className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Ouvrir le support NOXIA</Link>
+          <Link href="/contact" className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Ouvrir le support GLADYS</Link>
         </div>
       </section>
     </main>

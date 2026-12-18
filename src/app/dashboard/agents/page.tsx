@@ -20,7 +20,7 @@ export default async function AgentsPage() {
   const recent: ConversationItem[] = (convs ?? []).map(c => ({ ...c, agentName: byId.get(c.agent_id)?.name, agentIcon: byId.get(c.agent_id)?.icon }));
   return (
     <main className="mx-auto max-w-5xl p-5 md:p-10">
-      <h1 className="font-display text-3xl tracking-widest text-noxia-silver">NOXIA AGENTS</h1>
+      <h1 className="font-display text-3xl tracking-widest text-noxia-silver">GLADYS AGENTS</h1>
       <p className="mt-2 text-noxia-ash">Crée tes propres agents IA spécialisés : rôle, instructions, personnalité et langue, puis discute avec eux.</p>
       <p className="mt-4 inline-block rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Crédits disponibles : {profile?.credits ?? 0}</p>
       {!getAgentProvider() && <p role="status" className="mt-4 rounded-sm border border-amber-500/40 p-3 text-sm text-amber-400">{NOT_CONFIGURED_MESSAGE}</p>}

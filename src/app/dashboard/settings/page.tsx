@@ -20,7 +20,7 @@ export default async function SettingsPage() {
   const name = profile?.full_name || (user.user_metadata?.full_name as string | undefined) || "";
   const { data: storedPreferences } = await supabase.from("user_preferences").select("theme,notifications_enabled,voice_preset,voice_speed,voice_autoplay,response_style,memory_enabled").eq("user_id", user.id).maybeSingle();
   const preferences: UserPreferences = {
-    theme: storedPreferences?.theme === "light" || storedPreferences?.theme === "system" ? storedPreferences.theme : "dark",
+    theme: storedPreferences?.theme === "light" || storedPreferences?.theme === "dark" || storedPreferences?.theme === "system" ? storedPreferences.theme : "light",
     notifications_enabled: storedPreferences?.notifications_enabled ?? true,
     voice_preset: ["nova","calm","warm","energetic"].includes(storedPreferences?.voice_preset ?? "") ? storedPreferences!.voice_preset : "nova",
     voice_speed: Number(storedPreferences?.voice_speed ?? 1),
@@ -55,7 +55,7 @@ export default async function SettingsPage() {
         </dl>
         <Link href="/dashboard/abonnements" className="mt-4 inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/30 px-4 text-sm text-noxia-silver hover:border-noxia-violet hover:text-white">{labels["settings.manage"]}</Link>
       </Section>
-      <Section title="Aide et assistance GLADYS AI"><div className="flex flex-wrap gap-2"><a href="https://wa.me/22892688660" target="_blank" rel="noreferrer" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">WhatsApp +228 92 68 86 60</a><a href="mailto:support.noxia@gmail.com" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">support.noxia@gmail.com</a></div><p className="mt-2 text-xs text-noxia-ash">Support, achat de crédits et demandes de publicité.</p></Section>
+      <Section title="Aide et assistance GLADYS AI"><div className="flex flex-wrap gap-2"><a href="https://wa.me/22892688660" target="_blank" rel="noreferrer" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">WhatsApp +228 92 68 86 60</a><a href="mailto:support.noxia@gmail.com" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Écrire au support par e-mail</a></div><p className="mt-2 text-xs text-noxia-ash">Support, achat de crédits et demandes de publicité.</p></Section>
       <Section title={labels["settings.prefs"]}>
         <PreferencesForm labels={labels} initial={preferences} />
       </Section>

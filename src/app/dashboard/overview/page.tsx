@@ -13,7 +13,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 const moduleCards = [
   { title: "Créer une image", desc: "Génère des images incroyables avec l’IA.", href: "/dashboard/image", icon: "image", tone: "image", cta: "Commencer" },
   { title: "Créer une vidéo", desc: "Donne vie à tes idées en vidéo avec l’IA.", href: "/dashboard/video", icon: "video", tone: "video", cta: "Commencer" },
-  { title: "Parler avec NOXIA", desc: "Discute, pose des questions, obtiens des réponses.", href: "/dashboard/agents", icon: "mic", tone: "voice", cta: "Commencer" },
+  { title: "Parler avec GLADYS", desc: "Discute, pose des questions, obtiens des réponses.", href: "/dashboard/agents", icon: "mic", tone: "voice", cta: "Commencer" },
   { title: "Autres outils", desc: "Audio, musique, séries, code et bien plus encore.", href: "/dashboard/tools", icon: "sparkle", tone: "tools", cta: "Explorer" },
 ] as const satisfies readonly { title: string; desc: string; href: string; icon: IconName; tone: string; cta: string }[];
 
@@ -65,9 +65,9 @@ export default async function DashboardOverview() {
         <div className="noxia-hero-art" aria-hidden />
         <div className="noxia-hero-copy">
           <p>Bonjour {firstName} <span aria-hidden>👋</span></p>
-          <h1>Crée, imagine, explore…<br />avec <b>NOXIA</b></h1>
+          <h1>Crée, imagine, explore…<br />avec <b>GLADYS</b></h1>
           <span>Ton assistant IA tout-en-un pour générer des images, des vidéos, parler, et bien plus encore.</span>
-          <Link href="/dashboard/image" className="noxia-gradient-btn">Découvrir NOXIA <Icon name="arrow" size={14} /></Link>
+          <Link href="/dashboard/image" className="noxia-gradient-btn">Découvrir GLADYS <Icon name="arrow" size={14} /></Link>
         </div>
         <p className="noxia-hero-quote">« Chaque idée<br />est une nouvelle<br />création. »</p>
       </div>

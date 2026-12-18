@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const INTRO_KEY = "noxia-intro-seen";
+const INTRO_KEY = "gladys-intro-seen";
 
 export function NoxiaIntro() {
   const [visible, setVisible] = useState(true);
@@ -46,7 +46,7 @@ export function NoxiaIntro() {
       <div className="noxia-intro__content">
         <div className="noxia-intro__logo-wrap">
           <Image
-            src="/brand/noxia-logo-concept.png"
+            src="/brand/gladys-ai.svg"
             alt="GLADYS AI"
             width={720}
             height={480}

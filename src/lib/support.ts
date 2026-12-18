@@ -6,6 +6,6 @@ export function buildWhatsAppContactUrl(message?: string) {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-export function buildSupportMailto(subject = "Support NOXIA AI") {
+export function buildSupportMailto(subject = "Support GLADYS AI") {
   return `mailto:${NOXIA_SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 }
