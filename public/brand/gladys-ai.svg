@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
-<title id="title">Gladys AI</title><desc id="desc">Emblème G lumineux avec profil féminin et lettrage Gladys AI, signature Human AI.</desc>
+<title id="title">Gladys AI</title><desc id="desc">Emblème G lumineux avec profil féminin et lettrage Gladys AI, sans slogan.</desc>
 <defs>
  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a9e"/><stop offset=".38" stop-color="#d946ef"/><stop offset=".72" stop-color="#6554ff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f0abfc"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
@@ -15,5 +15,5 @@
  <text x="0" y="0" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-5" fill="#fff">Gladys</text>
  <text x="390" y="0" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-5" fill="url(#g2)">AI</text>
  <path d="M8 37 Q240 12 490 37" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
- <text x="245" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="29" letter-spacing="12" fill="#b9b7ca">HUMAN AI</text>
+
 </g></svg>
