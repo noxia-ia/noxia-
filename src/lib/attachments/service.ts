@@ -42,7 +42,7 @@ async function removeAttachment(storagePath: string): Promise<boolean> {
   }
   const { error } = await createAdminClient().storage.from(ATTACHMENT_BUCKET).remove([storagePath]);
   return !error;
-} // plafond du bucket (migration 0050) ; Netlify limite aussi le corps d'une requête à ~6 Mo
+}
 
 export const attachmentsEnabled = () => process.env.CHAT_ATTACHMENTS_ENABLED?.trim() === "true";
 export function maxUploadBytes(): number {
@@ -141,7 +141,6 @@ export async function claimForSend(userId: string, ids: string[]): Promise<Claim
 
 export interface AttachmentPayload { images: { mimeType: string; base64: string; name: string }[]; archiveDigest: string | null; notes: string[] }
 export async function loadPayload(rows: AttachmentRow[]): Promise<{ ok: true; payload: AttachmentPayload } | { ok: false; message: string }> {
-  const db = createAdminClient();
   const payload: AttachmentPayload = { images: [], archiveDigest: null, notes: [] };
   const digests: string[] = [];
   for (const r of rows) {
