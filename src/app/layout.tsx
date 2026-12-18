@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { SupportBubble } from "@/components/support/SupportBubble";
 export const metadata: Metadata = {
-  title: "NOXIA AI — Imaginez. Créez. Innovez.",
+  title: "GLADYS AI",
   description: "NOXIA AI, une intelligence artificielle proche de l'humain, bienveillante et à l'écoute.",
 };
 // Applique le thème clair AVANT l'affichage (pas de flash). Sombre par défaut. Le choix est mémorisé dans ce navigateur.
