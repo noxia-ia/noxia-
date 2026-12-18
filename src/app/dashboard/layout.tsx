@@ -12,7 +12,7 @@ import { getCreditStatus } from "@/lib/credit-status";
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { profile, user, supabase } = await getSessionProfile();
   enforceAge(profile);
-  const name = profile?.full_name || (user.user_metadata?.full_name as string | undefined) || user.email || "NOXIA";
+  const name = profile?.full_name || (user.user_metadata?.full_name as string | undefined) || user.email || "GLADYS";
   const sub = await getCurrentSubscription(supabase, user.id);
   const credit = await getCreditStatus(supabase, profile?.credits ?? 0); // retire les crédits échus (60 jours) avant l'affichage du solde
   const planId = effectiveStatus(sub) === "active" ? (sub?.plan ?? "free") : "free";
