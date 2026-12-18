@@ -65,7 +65,8 @@ export default async function CreditsPage() {
         <h2 className="font-display tracking-widest text-noxia-silver">Besoin d’aide ?</h2>
         <p className="mt-2 text-sm text-noxia-ash">WhatsApp : +228 92 68 86 60</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href={`mailto:${NOXIA_SUPPORT_EMAIL}`} className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Écrire au support par e-mail</a>\n          <a href={help} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Écrire sur WhatsApp</a>
+          <a href={`mailto:${NOXIA_SUPPORT_EMAIL}`} className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Écrire au support par e-mail</a>
+          <a href={help} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Écrire sur WhatsApp</a>
           <Link href="/contact" className="inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Ouvrir le support GLADYS</Link>
         </div>
       </section>
