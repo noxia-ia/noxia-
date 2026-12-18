@@ -7,14 +7,14 @@ import { sendAgentMessageAction } from "@/app/dashboard/agents/actions";
 import type { ChatActionState } from "@/modules/agents/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-// Le compagnon par défaut de l'accueil : un agent « NOXIA » créé une seule fois pour chaque compte (modèle « noxia-companion »).
+// Le compagnon par défaut de l'accueil : le compagnon GLADYS créé une seule fois pour chaque compte (modèle « noxia-companion »).
 const DEFAULT_AGENT_NAME = "GLADYS";
 
 async function ensureGladysAgent(supabase: SupabaseClient, userId: string): Promise<string | null> {
-  const { data: found } = await supabase.from("agents").select("id,status").eq("user_id", userId).in("name", [DEFAULT_AGENT_NAME, "NOXIA"])
-    .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string }>();
+  const { data: found } = await supabase.from("agents").select("id,status,name").eq("user_id", userId).in("name", [DEFAULT_AGENT_NAME, "NOXIA"])
+    .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string; name: string }>();
   if (found) {
-    if (found.status !== "active") await supabase.from("agents").update({ status: "active" }).eq("id", found.id).eq("user_id", userId);
+    if (found.status !== "active" || found.name !== DEFAULT_AGENT_NAME) await supabase.from("agents").update({ status: "active", name: DEFAULT_AGENT_NAME }).eq("id", found.id).eq("user_id", userId);
     return found.id;
   }
   const t = AGENT_TEMPLATES.find(x => x.id === "noxia-companion");
