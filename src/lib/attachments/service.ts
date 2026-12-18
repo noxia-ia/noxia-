@@ -14,7 +14,7 @@ export const MAX_IMAGES_PER_MESSAGE = 3;
 export const MAX_UPLOADS_PER_HOUR = 30;
 export const MAX_PENDING_UPLOADS = 8;
 const R2_PATH_PREFIX = "r2:";
-const ATTACHMENT_R2_KEY_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(png|jpg|webp|zip|pdf|rar)$/i;
+const ATTACHMENT_R2_KEY_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(png|jpg|webp|zip|pdf|rar)$/i;
 const HARD_MAX_MB = 5;
 
 async function storeAttachment(path: string, bytes: Uint8Array, mime: string): Promise<string | null> {
@@ -29,7 +29,9 @@ async function storeAttachment(path: string, bytes: Uint8Array, mime: string): P
 
 async function readAttachment(storagePath: string): Promise<Uint8Array | null> {
   if (storagePath.startsWith(R2_PATH_PREFIX)) {
-    const object = await getR2Bucket().get(storagePath.slice(R2_PATH_PREFIX.length));
+    const key = storagePath.slice(R2_PATH_PREFIX.length);
+    if (!ATTACHMENT_R2_KEY_RE.test(key)) return null;
+    const object = await getR2Bucket().get(key);
     return object ? new Uint8Array(await new Response(object.body).arrayBuffer()) : null;
   }
   const { data, error } = await createAdminClient().storage.from(ATTACHMENT_BUCKET).download(storagePath);
@@ -38,7 +40,9 @@ async function readAttachment(storagePath: string): Promise<Uint8Array | null> {
 
 async function removeAttachment(storagePath: string): Promise<boolean> {
   if (storagePath.startsWith(R2_PATH_PREFIX)) {
-    await getR2Bucket().delete(storagePath.slice(R2_PATH_PREFIX.length));
+    const key = storagePath.slice(R2_PATH_PREFIX.length);
+    if (!ATTACHMENT_R2_KEY_RE.test(key)) return false;
+    await getR2Bucket().delete(key);
     return true;
   }
   const { error } = await createAdminClient().storage.from(ATTACHMENT_BUCKET).remove([storagePath]);
