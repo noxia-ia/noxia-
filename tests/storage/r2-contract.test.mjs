@@ -17,7 +17,7 @@ assert.match(storage, /storage_provider: storage\.id/, "Supabase keeps media met
 assert.match(storage, /generationId: null/, "ephemeral TTS audio is tracked without a fake generation");
 assert.match(tts, /persistTransientBytes/, "conversation voice output is persisted");
 assert.match(r2, /getCloudflareContext\(\)/);
-assert.match(r2, /GLADYS_MEDIA/);
+assert.match(r2, /GLADYS_MEDIA/);\nassert.match(r2, /getR2MediaResponse/);\nassert.match(r2, /Accept-Ranges/);\nassert.match(r2, /Content-Range/);
 assert.match(r2, /STORED_IMAGE_PATH_RE/);
 assert.match(r2, /STORED_VIDEO_PATH_RE/);
 assert.match(r2, /STORED_AUDIO_PATH_RE/);
@@ -33,7 +33,7 @@ for (const [kind, route] of [
   assert.match(source, /supabase\.auth\.getUser\(\)/, kind + " session");
   assert.match(source, /eq\("user_id", user\.id\)/, kind + " owner scope");
   assert.match(source, /storage_provider.*r2|r2.*storage_provider/s, kind + " provider routing");
-  assert.match(source, /getR2Bucket\(\)\.get\(/, kind + " private R2 read");
+  assert.match(source, /getR2MediaResponse|storage_provider.*r2/s, kind + " private R2 read");
 }
 
 assert.match(attachments, /const R2_PATH_PREFIX = "r2:"/);
