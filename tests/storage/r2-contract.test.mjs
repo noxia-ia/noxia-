@@ -5,6 +5,8 @@ const read = (p) => fs.readFileSync(p, "utf8");
 const storage = read("src/lib/storage/index.ts");
 const r2 = read("src/lib/storage/r2-storage.ts");
 const attachments = read("src/lib/attachments/service.ts");
+const generated = read("src/lib/attachments/generate.ts");
+const accountSettings = read("src/app/dashboard/settings/actions.ts");
 const wrangler = read("wrangler.jsonc");
 
 assert.match(storage, /\["r2",\s*\(\) => new R2Storage\(\)\]/);
