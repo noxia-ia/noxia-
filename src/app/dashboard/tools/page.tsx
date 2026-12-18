@@ -2,10 +2,10 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 const tools: { title: string; desc: string; href: string; icon: IconName }[] = [
-  { title: "NOXIA Audio", desc: "Voix et ambiances sonores générées par l’IA.", href: "/dashboard/asmr", icon: "wave" },
-  { title: "NOXIA Music", desc: "Compose des morceaux à partir d’une idée.", href: "/dashboard/music", icon: "music" },
+  { title: "GLADYS Audio", desc: "Voix et ambiances sonores générées par l’IA.", href: "/dashboard/asmr", icon: "wave" },
+  { title: "GLADYS Music", desc: "Compose des morceaux à partir d’une idée.", href: "/dashboard/music", icon: "music" },
   { title: "Mini-Series", desc: "Enchaîne plusieurs scènes pour raconter une histoire.", href: "/dashboard/series", icon: "tv" },
-  { title: "NOXIA Code", desc: "Génère et explique du code.", href: "/dashboard/code", icon: "code" },
+  { title: "GLADYS Code", desc: "Génère et explique du code.", href: "/dashboard/code", icon: "code" },
 ];
 
 export default function ToolsPage() {
