@@ -2,6 +2,7 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { randomUUID } from "crypto";
 import { sanitizeName } from "./sniff";
+import { getR2Bucket } from "@/lib/storage/r2-storage";
 
 // Génération à la volée de fichiers ZIP / PDF demandés par l'IA, stockés dans un bucket privé
 // via la clé admin (aucune écriture navigateur). Téléchargement uniquement via route signée / API médiatisée.
@@ -9,6 +10,7 @@ import { sanitizeName } from "./sniff";
 export const GENERATED_BUCKET = "noxia-chat-generated";
 export const MAX_GENERATED_BYTES = 4 * 1024 * 1024; // 4 Mo
 export const GENERATED_TTL_HOURS = 24;
+const R2_PATH_PREFIX = "r2:";
 
 export type GeneratedKind = "zip" | "pdf";
 
@@ -226,11 +228,16 @@ export async function generateAndStore(
   const storagePath = `${userId}/${id}/${finalName}`;
   const db = createAdminClient();
 
-  const up = await db.storage.from(GENERATED_BUCKET).upload(storagePath, bytes, {
-    contentType: mime,
-    upsert: false,
-  });
-  if (up.error) {
+  let persistedPath = storagePath;
+  try {
+    if (process.env.STORAGE_PROVIDER?.trim() === "r2") {
+      await getR2Bucket().put(storagePath, bytes, { httpMetadata: { contentType: mime, cacheControl: "private, no-store" } });
+      persistedPath = R2_PATH_PREFIX + storagePath;
+    } else {
+      const up = await db.storage.from(GENERATED_BUCKET).upload(storagePath, bytes, { contentType: mime, upsert: false });
+      if (up.error) return { ok: false, message: "Impossible d'enregistrer le fichier généré." };
+    }
+  } catch {
     return { ok: false, message: "Impossible d'enregistrer le fichier généré." };
   }
 
@@ -241,12 +248,12 @@ export async function generateAndStore(
     kind,
     original_name: finalName,
     size_bytes: bytes.byteLength,
-    storage_path: storagePath,
+    storage_path: persistedPath,
     expires_at: expiresAt,
   });
 
   if (insErr) {
-    await db.storage.from(GENERATED_BUCKET).remove([storagePath]).catch(() => undefined);
+    if (persistedPath.startsWith(R2_PATH_PREFIX)) await getR2Bucket().delete(storagePath).catch(() => undefined);\n    else await db.storage.from(GENERATED_BUCKET).remove([storagePath]).catch(() => undefined);
     return { ok: false, message: "Impossible d'enregistrer les métadonnées du fichier." };
   }
 
@@ -278,10 +285,19 @@ export async function downloadGenerated(
   if (new Date(row.expires_at) < new Date()) return { ok: false, status: 410, message: "Fichier expiré." };
   if (!row.storage_path) return { ok: false, status: 410, message: "Fichier indisponible." };
 
-  const dl = await db.storage.from(GENERATED_BUCKET).download(row.storage_path);
-  if (dl.error || !dl.data) return { ok: false, status: 404, message: "Contenu introuvable." };
-
-  const bytes = new Uint8Array(await dl.data.arrayBuffer());
+  let bytes: Uint8Array;
+  if (row.storage_path.startsWith(R2_PATH_PREFIX)) {
+    const key = row.storage_path.slice(R2_PATH_PREFIX.length);
+    // Le chemin est contrôlé par le serveur lors de la création ; on vérifie à nouveau son préfixe propriétaire.
+    if (!key.startsWith(`${userId}/`) || key.includes("..")) return { ok: false, status: 404, message: "Contenu introuvable." };
+    const object = await getR2Bucket().get(key);
+    if (!object) return { ok: false, status: 404, message: "Contenu introuvable." };
+    bytes = new Uint8Array(await new Response(object.body).arrayBuffer());
+  } else {
+    const dl = await db.storage.from(GENERATED_BUCKET).download(row.storage_path);
+    if (dl.error || !dl.data) return { ok: false, status: 404, message: "Contenu introuvable." };
+    bytes = new Uint8Array(await dl.data.arrayBuffer());
+  }
   const mime = row.kind === "pdf" ? "application/pdf" : "application/zip";
   return { ok: true, bytes, name: row.original_name, mime };
 }
