@@ -28,8 +28,8 @@ export const isStorageConfigured = (): boolean => { const id = process.env.STORA
 export const describeStorage = () => ({ envName: "STORAGE_PROVIDER", configuredId: process.env.STORAGE_PROVIDER?.trim() || null, ready: isStorageConfigured() });
 
 // Octets DÉJÀ validés → StorageProvider.put() → ligne `stored_assets` (suivi, expiration, suppression de compte). Si le suivi échoue, le fichier est retiré (un fichier non suivi ne serait jamais supprimé).
-async function storeValidated(storage: StorageProvider, file: { bytes: Uint8Array; mime: string; ext: string }, ctx: { userId: string; generationId: string }): Promise<{ storedUrl: string; path: string }> {
-  const path = `${ctx.userId}/${ctx.generationId}/${randomUUID()}.${file.ext}`;
+async function storeValidated(storage: StorageProvider, file: { bytes: Uint8Array; mime: string; ext: string }, ctx: { userId: string; generationId: string | null }): Promise<{ storedUrl: string; path: string }> {
+  const path = `${ctx.userId}/${ctx.generationId ?? randomUUID()}/${randomUUID()}.${file.ext}`;
   try {
     const { storedUrl } = await storage.put({ path, bytes: file.bytes, mimeType: file.mime });
     if (!/^https:\/\//.test(storedUrl) && !/^\/api\/media\//.test(storedUrl)) throw new Error("storage:url");
@@ -70,6 +70,17 @@ export async function persistBytes(i: { userId: string; generationId: string; by
   const kind = kindOf(i.mime);
   if (!kind || ALLOWED_MIME_EXT[i.mime] !== i.ext || i.bytes.byteLength === 0 || i.bytes.byteLength > MAX_BYTES[kind] || !matchesMagic(i.mime, i.bytes)) throw new Error("storage:bad_content");
   return storeValidated(storage, { bytes: i.bytes, mime: i.mime, ext: i.ext }, i);
+}
+
+// Média éphémère sans génération (ex. audio TTS de conversation). Le suivi reste dans stored_assets.
+// La maintenance existante supprime les assets non rattachés après sa période de sécurité.
+export async function persistTransientBytes(i: { userId: string; bytes: Uint8Array; mime: string }): Promise<{ storedUrl: string; path: string }> {
+  const storage = getStorageProvider();
+  if (!storage) throw new Error("storage:none");
+  const kind = kindOf(i.mime);
+  const ext = ALLOWED_MIME_EXT[i.mime];
+  if (!kind || !ext || i.bytes.byteLength === 0 || i.bytes.byteLength > MAX_BYTES[kind] || !matchesMagic(i.mime, i.bytes)) throw new Error("storage:bad_content");
+  return storeValidated(storage, { bytes: i.bytes, mime: i.mime, ext }, { userId: i.userId, generationId: null });
 }
 // Retire des fichiers déjà rangés (échec en cours de route). La ligne de suivi n'est supprimée QUE si le fichier a bien été retiré : sinon la tâche de maintenance (purgeable_assets) réessaiera.
 export async function discardStored(paths: string[]): Promise<void> {
