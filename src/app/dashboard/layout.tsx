@@ -21,7 +21,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     supabase.from("user_preferences").select("theme").eq("user_id", user.id).maybeSingle(),
     supabase.from("agent_conversations").select("id,title,last_message").eq("user_id", user.id).eq("status", "active").order("last_message_at", { ascending: false }).limit(30),
   ]);
-  const theme = prefs?.theme === "light" || prefs?.theme === "system" ? prefs.theme : "light";
+  const theme = prefs?.theme === "light" || prefs?.theme === "dark" || prefs?.theme === "system" ? prefs.theme : "light";
   const conversations = (convs ?? []).map(c => ({ id: c.id as string, title: ((c.title as string) || (c.last_message as string) || "Discussion").slice(0, 60) }));
   return (
     <div lang={normalizeLocale(profile?.locale)} data-noxia-theme={theme} className="noxia-app-shell md:block">
