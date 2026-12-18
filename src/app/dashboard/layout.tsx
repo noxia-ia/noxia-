@@ -24,7 +24,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const theme = prefs?.theme === "light" || prefs?.theme === "system" ? prefs.theme : "light";
   const conversations = (convs ?? []).map(c => ({ id: c.id as string, title: ((c.title as string) || (c.last_message as string) || "Discussion").slice(0, 60) }));
   return (
-    <div lang={normalizeLocale(profile?.locale)} data-gladys-theme={theme} className="noxia-app-shell md:block">
+    <div lang={normalizeLocale(profile?.locale)} data-noxia-theme={theme} className="noxia-app-shell md:block">
       <ThemeSync theme={theme} hasPref={!!prefs} />
       <Suspense fallback={null}>
         <AppShell userId={user.id} name={name} planLabel={planLabel} credits={credit.balance} isAdmin={profile?.role === "admin"} conversations={conversations}>{children}</AppShell>
