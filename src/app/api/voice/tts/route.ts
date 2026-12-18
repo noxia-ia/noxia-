@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAgeVerifiedUser } from "@/lib/safety/guard";
 import { generationGateway, voiceTtsCost } from "@/lib/generation-gateway";
 import { cloudflareSpeak, cloudflareVoiceConfig, ttsModel } from "@/lib/ai/providers/voice/cloudflare-voice";
-import { persistTransientBytes } from "@/lib/storage";
+import { discardStored, persistTransientBytes } from "@/lib/storage";
 
 const MAX_TEXT = 4000;
 
@@ -31,10 +31,10 @@ export async function POST(request: Request) {
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 45_000);
-  let audio: Uint8Array, mime: string, storedUrl: string;
+  let audio: Uint8Array, mime: string, storedUrl: string, storedPath: string;
   try {
     ({ bytes: audio, mime } = await cloudflareSpeak(cf, text, controller.signal));
-    ({ storedUrl } = await persistTransientBytes({ userId: gate.user.id, bytes: audio, mime }));
+    ({ storedUrl, path: storedPath } = await persistTransientBytes({ userId: gate.user.id, bytes: audio, mime }));
   } catch {
     await generationGateway.releaseVoice(gate.supabase, reservationId); // aucun crédit débité si la synthèse échoue
     return NextResponse.json({ error: "Le service vocal est indisponible." }, { status: 502 });
@@ -44,6 +44,7 @@ export async function POST(request: Request) {
 
   const { error: finalizeError } = await generationGateway.finalizeVoice(gate.supabase, reservationId);
   if (finalizeError) {
+    await discardStored([storedPath]);
     await generationGateway.releaseVoice(gate.supabase, reservationId);
     return NextResponse.json({ error: "Impossible de finaliser la consommation vocale." }, { status: 500 });
   }
