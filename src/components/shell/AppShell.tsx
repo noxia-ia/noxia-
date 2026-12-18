@@ -15,5 +15,4 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/dashboard/creations", label: "Bibliothèque d’images", icon: "image" },
   { href: "/dashboard/creations?tab=conversation", label: "Historique", icon: "chat" },
   { href: "/dashboard/credits", label: "Crédit journalier", icon: "coin" },
-  { href: "/dashboard/settings", label: "Paramètres", icon: "settings" },
 ];
