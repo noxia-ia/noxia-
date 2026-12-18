@@ -12,6 +12,12 @@
   "images": {
     "binding": "IMAGES"
   },
+  "r2_buckets": [
+    {
+      "binding": "GLADYS_MEDIA",
+      "bucket_name": "gladys-media"
+    }
+  ],
   "observability": {
     "enabled": true
   }
