@@ -1,5 +1,6 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getR2Bucket } from "@/lib/storage/r2-storage";
 import { analyzeZip, DEFAULT_ZIP_LIMITS } from "./zip";
 import { analyzePdf, DEFAULT_PDF_LIMITS } from "./pdf";
 import { analyzeRar, DEFAULT_RAR_LIMITS } from "./rar";
@@ -12,7 +13,36 @@ export const MAX_ATTACHMENTS_PER_MESSAGE = 4;
 export const MAX_IMAGES_PER_MESSAGE = 3;
 export const MAX_UPLOADS_PER_HOUR = 30;
 export const MAX_PENDING_UPLOADS = 8;
-const HARD_MAX_MB = 5; // plafond du bucket (migration 0050) ; Netlify limite aussi le corps d'une requête à ~6 Mo
+const R2_PATH_PREFIX = "r2:";
+const HARD_MAX_MB = 5;
+
+async function storeAttachment(path: string, bytes: Uint8Array, mime: string): Promise<string | null> {
+  if (process.env.STORAGE_PROVIDER?.trim() === "r2") {
+    await getR2Bucket().put(path, bytes, { httpMetadata: { contentType: mime, cacheControl: "private, no-store" } });
+    return R2_PATH_PREFIX + path;
+  }
+  const up = await createAdminClient().storage.from(ATTACHMENT_BUCKET).upload(path, bytes, { contentType: mime, upsert: false });
+  if (up.error) return null;
+  return path;
+}
+
+async function readAttachment(storagePath: string): Promise<Uint8Array | null> {
+  if (storagePath.startsWith(R2_PATH_PREFIX)) {
+    const object = await getR2Bucket().get(storagePath.slice(R2_PATH_PREFIX.length));
+    return object ? new Uint8Array(await new Response(object.body).arrayBuffer()) : null;
+  }
+  const { data, error } = await createAdminClient().storage.from(ATTACHMENT_BUCKET).download(storagePath);
+  return error || !data ? null : new Uint8Array(await data.arrayBuffer());
+}
+
+async function removeAttachment(storagePath: string): Promise<boolean> {
+  if (storagePath.startsWith(R2_PATH_PREFIX)) {
+    await getR2Bucket().delete(storagePath.slice(R2_PATH_PREFIX.length));
+    return true;
+  }
+  const { error } = await createAdminClient().storage.from(ATTACHMENT_BUCKET).remove([storagePath]);
+  return !error;
+} // plafond du bucket (migration 0050) ; Netlify limite aussi le corps d'une requête à ~6 Mo
 
 export const attachmentsEnabled = () => process.env.CHAT_ATTACHMENTS_ENABLED?.trim() === "true";
 export function maxUploadBytes(): number {
@@ -57,10 +87,12 @@ export async function saveUpload(userId: string, file: { name: string; size: num
 
   const id = crypto.randomUUID();
   const path = `${userId}/${id}.${type.ext}`; // chemin 100 % construit par le serveur : le nom du fichier n'y entre jamais
-  const up = await db.storage.from(ATTACHMENT_BUCKET).upload(path, bytes, { contentType: type.mime, upsert: false });
-  if (up.error) return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier. Réessaie." };
-  const { data, error } = await db.from("chat_attachments").insert({ id, user_id: userId, kind: type.kind, mime: type.mime, original_name: sanitizeName(file.name), size_bytes: bytes.byteLength, storage_path: path }).select("*").single<AttachmentRow>();
-  if (error || !data) { await db.storage.from(ATTACHMENT_BUCKET).remove([path]); return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier. Réessaie." }; }
+  let storagePath: string | null;
+  try { storagePath = await storeAttachment(path, bytes, type.mime); }
+  catch { storagePath = null; }
+  if (!storagePath) return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier. Réessaie." };
+  const { data, error } = await db.from("chat_attachments").insert({ id, user_id: userId, kind: type.kind, mime: type.mime, original_name: sanitizeName(file.name), size_bytes: bytes.byteLength, storage_path: storagePath }).select("*").single<AttachmentRow>();
+  if (error || !data) { await removeAttachment(storagePath).catch(() => false); return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier. Réessaie." }; }
   return { ok: true, attachment: toPublic(data) };
 }
 
@@ -68,7 +100,7 @@ export async function deleteUpload(userId: string, id: string): Promise<boolean>
   const db = createAdminClient();
   const { data } = await db.from("chat_attachments").select("*").eq("id", id).eq("user_id", userId).is("message_id", null).maybeSingle<AttachmentRow>();
   if (!data) return false;
-  if (data.storage_path) await db.storage.from(ATTACHMENT_BUCKET).remove([data.storage_path]);
+  if (data.storage_path) await removeAttachment(data.storage_path).catch(() => false);
   await db.from("chat_attachments").delete().eq("id", id).eq("user_id", userId);
   return true;
 }
@@ -78,7 +110,7 @@ export async function purgeExpired(userId: string): Promise<void> {
   const db = createAdminClient();
   const { data } = await db.from("chat_attachments").select("id,storage_path").eq("user_id", userId).is("message_id", null).lt("expires_at", new Date().toISOString()).limit(50).returns<{ id: string; storage_path: string | null }[]>();
   for (const r of data ?? []) {
-    if (r.storage_path) { const rm = await db.storage.from(ATTACHMENT_BUCKET).remove([r.storage_path]); if (rm.error) continue; }
+    if (r.storage_path && !(await removeAttachment(r.storage_path).catch(() => false))) continue;
     await db.from("chat_attachments").delete().eq("id", r.id).eq("user_id", userId);
   }
 }
@@ -87,7 +119,7 @@ export async function removeAllAttachmentsForUser(userId: string): Promise<{ rem
   const db = createAdminClient();
   const { data } = await db.from("chat_attachments").select("id,storage_path").eq("user_id", userId).not("storage_path", "is", null).returns<{ id: string; storage_path: string }[]>();
   let removed = 0, failed = 0;
-  for (const r of data ?? []) { const rm = await db.storage.from(ATTACHMENT_BUCKET).remove([r.storage_path]); if (rm.error) failed++; else removed++; }
+  for (const r of data ?? []) { if (await removeAttachment(r.storage_path).catch(() => false)) removed++; else failed++; }
   return { removed, failed };
 }
 
@@ -114,9 +146,8 @@ export async function loadPayload(rows: AttachmentRow[]): Promise<{ ok: true; pa
   const digests: string[] = [];
   for (const r of rows) {
     if (!r.storage_path) return { ok: false, message: "Une pièce jointe n'est plus disponible." };
-    const dl = await db.storage.from(ATTACHMENT_BUCKET).download(r.storage_path);
-    if (dl.error || !dl.data) return { ok: false, message: "Impossible de lire une pièce jointe. Réessaie." };
-    const bytes = new Uint8Array(await dl.data.arrayBuffer());
+    const bytes = await readAttachment(r.storage_path).catch(() => null);
+    if (!bytes) return { ok: false, message: "Impossible de lire une pièce jointe. Réessaie." };
     const type = sniffType(bytes); // revérifié à la lecture
     if (!type || type.mime !== r.mime) return { ok: false, message: "Une pièce jointe est invalide." };
     if (r.kind === "image") payload.images.push({ mimeType: r.mime, base64: Buffer.from(bytes).toString("base64"), name: r.original_name });
@@ -143,6 +174,7 @@ export async function finishAttachments(userId: string, rows: AttachmentRow[], m
   if (rows.length === 0) return;
   const db = createAdminClient();
   const paths = rows.map(r => r.storage_path).filter((p): p is string => !!p);
-  const removed = paths.length ? await db.storage.from(ATTACHMENT_BUCKET).remove(paths) : { error: null };
-  await db.from("chat_attachments").update({ message_id: messageId, ...(removed.error ? {} : { storage_path: null, purged_at: new Date().toISOString() }) }).in("id", rows.map(r => r.id)).eq("user_id", userId);
+  let failed = false;
+  for (const storedPath of paths) if (!(await removeAttachment(storedPath).catch(() => false))) failed = true;
+  await db.from("chat_attachments").update({ message_id: messageId, ...(failed ? {} : { storage_path: null, purged_at: new Date().toISOString() }) }).in("id", rows.map(r => r.id)).eq("user_id", userId);
 }
