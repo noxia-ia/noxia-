@@ -11,7 +11,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         width={compact ? 190 : 300}
         height={compact ? 56 : 88}
         priority
-        className="h-auto w-auto max-w-full object-contain"
+        className="noxia-logo-image h-auto w-auto max-w-full object-contain"
       />
     </Link>
   );
