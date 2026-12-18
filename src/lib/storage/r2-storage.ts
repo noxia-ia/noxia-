@@ -29,7 +29,7 @@ export async function getR2MediaResponse(
   key: string,
   request: Request,
   mimeType: string,
-  disposition: "inline" | "attachment" = "inline",
+  disposition = "inline",
 ): Promise<Response | null> {
   const bucket = getR2Bucket();
   let object: R2ObjectLike | null;
