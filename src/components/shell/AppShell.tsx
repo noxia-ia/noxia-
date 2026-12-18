@@ -13,8 +13,9 @@ type Props = { userId: string; name: string; planLabel: string; credits: number;
 
 const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/dashboard/overview", label: "Accueil", icon: "home" },
-  { href: "/dashboard/creations", label: "Bibliothèque", icon: "folder" },
-  { href: "/dashboard/credits", label: "Crédits journaliers", icon: "coin" },
+  { href: "/dashboard/creations", label: "Bibliothèque d’images", icon: "folder" },
+  { href: "/dashboard/creations?tab=conversation", label: "Historique", icon: "chat" },
+  { href: "/dashboard/credits", label: "Crédit journalier", icon: "coin" },
   { href: "/dashboard/agents", label: "Mes agents", icon: "chat" },
   { href: "/dashboard/tools", label: "Outils", icon: "sparkle" },
   { href: "/dashboard/series", label: "Mini-séries", icon: "video" },
