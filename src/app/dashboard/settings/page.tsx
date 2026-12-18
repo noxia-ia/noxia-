@@ -20,7 +20,7 @@ export default async function SettingsPage() {
   const name = profile?.full_name || (user.user_metadata?.full_name as string | undefined) || "";
   const { data: storedPreferences } = await supabase.from("user_preferences").select("theme,notifications_enabled,voice_preset,voice_speed,voice_autoplay,response_style,memory_enabled").eq("user_id", user.id).maybeSingle();
   const preferences: UserPreferences = {
-    theme: storedPreferences?.theme === "light" || storedPreferences?.theme === "system" ? storedPreferences.theme : "dark",
+    theme: storedPreferences?.theme === "light" || storedPreferences?.theme === "system" ? storedPreferences.theme : "light",
     notifications_enabled: storedPreferences?.notifications_enabled ?? true,
     voice_preset: ["nova","calm","warm","energetic"].includes(storedPreferences?.voice_preset ?? "") ? storedPreferences!.voice_preset : "nova",
     voice_speed: Number(storedPreferences?.voice_speed ?? 1),
