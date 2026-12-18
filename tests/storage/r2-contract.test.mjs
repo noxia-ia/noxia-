@@ -13,7 +13,9 @@ const wrangler = read("wrangler.jsonc");
 
 assert.match(storage, /\["r2",\s*\(\) => new R2Storage\(\)\]/);
 assert.match(storage, /registry\.get\(r\.storage_provider\)/, "cleanup must use the provider recorded per asset");
-assert.match(storage, /storage_provider: storage\.id/, "Supabase keeps media metadata");\nassert.match(storage, /generationId: null/, "ephemeral TTS audio is tracked without a fake generation");\nassert.match(tts, /persistTransientBytes/, "conversation voice output is persisted");
+assert.match(storage, /storage_provider: storage\.id/, "Supabase keeps media metadata");
+assert.match(storage, /generationId: null/, "ephemeral TTS audio is tracked without a fake generation");
+assert.match(tts, /persistTransientBytes/, "conversation voice output is persisted");
 assert.match(r2, /getCloudflareContext\(\)/);
 assert.match(r2, /GLADYS_MEDIA/);
 assert.match(r2, /STORED_IMAGE_PATH_RE/);
