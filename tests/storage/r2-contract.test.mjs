@@ -7,6 +7,7 @@ const r2 = read("src/lib/storage/r2-storage.ts");
 const attachments = read("src/lib/attachments/service.ts");
 const generated = read("src/lib/attachments/generate.ts");
 const accountSettings = read("src/app/dashboard/settings/actions.ts");
+const maintenance = read("src/app/api/cron/maintenance/route.ts");
 const wrangler = read("wrangler.jsonc");
 
 assert.match(storage, /\["r2",\s*\(\) => new R2Storage\(\)\]/);
@@ -41,7 +42,7 @@ assert.match(attachments, /ATTACHMENT_R2_KEY_RE\.test\(key\)/, "R2 attachment ke
 assert.match(attachments, /createAdminClient\(\)\.from\("chat_attachments"\)/);
 assert.match(generated, /getR2Bucket\(\)\.put\(/, "generated PDFs and ZIPs go to R2");
 assert.match(generated, /getR2Bucket\(\)\.get\(/, "generated documents can be downloaded from R2");
-assert.match(generated, /removeAllGeneratedFilesForUser/);
+assert.match(generated, /removeAllGeneratedFilesForUser/);\nassert.match(generated, /purgeExpiredGeneratedFiles/);\nassert.match(maintenance, /purgeExpiredGeneratedFiles\(\)/, "scheduled maintenance removes expired generated documents");
 assert.match(accountSettings, /removeAllForUser\(user\.id\)/, "account deletion cleans both media providers");
 assert.match(accountSettings, /removeAllGeneratedFilesForUser\(user\.id\)/, "account deletion cleans generated documents");
 console.log("r2-contract: OK (private media, R2 attachments and documents, Supabase metadata)");
