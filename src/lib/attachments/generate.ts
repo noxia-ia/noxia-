@@ -325,3 +325,29 @@ export async function removeAllGeneratedFilesForUser(userId: string): Promise<{ 
   }
   return { removed, failed };
 }
+
+/** Purge les binaires ZIP/PDF expirés ; le cron conserve uniquement les métadonnées de purge. */
+export async function purgeExpiredGeneratedFiles(limit = 100): Promise<{ removed: number; failed: number }> {
+  const db = createAdminClient();
+  const { data, error } = await db.from("chat_generated_files").select("id,user_id,storage_path")
+    .not("storage_path", "is", null).lt("expires_at", new Date().toISOString()).limit(Math.max(1, Math.min(limit, 500)))
+    .returns<{ id: string; user_id: string; storage_path: string }[]>();
+  if (error) return { removed: 0, failed: 1 };
+  let removed = 0, failed = 0;
+  for (const row of data ?? []) {
+    try {
+      if (row.storage_path.startsWith(R2_PATH_PREFIX)) {
+        const key = row.storage_path.slice(R2_PATH_PREFIX.length);
+        if (!key.startsWith(`${row.user_id}/`) || key.includes("..")) { failed++; continue; }
+        await getR2Bucket().delete(key);
+      } else {
+        const { error: removeError } = await db.storage.from(GENERATED_BUCKET).remove([row.storage_path]);
+        if (removeError) { failed++; continue; }
+      }
+      const { error: updateError } = await db.from("chat_generated_files")
+        .update({ storage_path: null, purged_at: new Date().toISOString() }).eq("id", row.id).eq("user_id", row.user_id);
+      if (updateError) failed++; else removed++;
+    } catch { failed++; }
+  }
+  return { removed, failed };
+}
