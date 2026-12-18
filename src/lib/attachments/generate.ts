@@ -151,8 +151,12 @@ export function buildSimplePdf(title: string, lines: string[], opts?: { fontSize
       ops.push(`(${escapePdfText(pageLines[li])}) Tj`);
     }
     ops.push("ET");
-    const stream = ops.join("\n");
-    objs.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+    const stream = ops.join("
+");
+    objs.push(`<< /Length ${stream.length} >>
+stream
+${stream}
+endstream`);
   }
   // Font
   objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
@@ -163,19 +167,32 @@ export function buildSimplePdf(title: string, lines: string[], opts?: { fontSize
   objs[2] = `<< /Type /Pages /Kids [${kidRefs.join(" ")}] /Count ${pages.length} >>`;
 
   // Serialize
-  let pdf = "%PDF-1.4\n";
+  let pdf = "%PDF-1.4
+";
   const offsets: number[] = [0];
   for (let i = 1; i < objs.length; i++) {
     offsets.push(Buffer.byteLength(pdf, "latin1"));
-    pdf += `${i} 0 obj\n${objs[i]}\nendobj\n`;
+    pdf += `${i} 0 obj
+${objs[i]}
+endobj
+`;
   }
   const xrefPos = Buffer.byteLength(pdf, "latin1");
-  pdf += `xref\n0 ${objs.length}\n`;
-  pdf += "0000000000 65535 f \n";
+  pdf += `xref
+0 ${objs.length}
+`;
+  pdf += "0000000000 65535 f 
+";
   for (let i = 1; i < objs.length; i++) {
-    pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+    pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n 
+`;
   }
-  pdf += `trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+  pdf += `trailer
+<< /Size ${objs.length} /Root 1 0 R >>
+startxref
+${xrefPos}
+%%EOF
+`;
   return new TextEncoder().encode(pdf);
 }
 
@@ -253,7 +270,8 @@ export async function generateAndStore(
   });
 
   if (insErr) {
-    if (persistedPath.startsWith(R2_PATH_PREFIX)) await getR2Bucket().delete(storagePath).catch(() => undefined);\n    else await db.storage.from(GENERATED_BUCKET).remove([storagePath]).catch(() => undefined);
+    if (persistedPath.startsWith(R2_PATH_PREFIX)) await getR2Bucket().delete(storagePath).catch(() => undefined);
+    else await db.storage.from(GENERATED_BUCKET).remove([storagePath]).catch(() => undefined);
     return { ok: false, message: "Impossible d'enregistrer les métadonnées du fichier." };
   }
 
