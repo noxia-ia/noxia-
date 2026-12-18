@@ -37,7 +37,7 @@ export function NoxiaIntro() {
   if (!visible || reducedMotion) return null;
 
   return (
-    <div className="noxia-intro" role="dialog" aria-label="Introduction de NOXIA" aria-modal="true">
+    <div className="noxia-intro" role="dialog" aria-label="Introduction de GLADYS" aria-modal="true">
       <div className="noxia-intro__backdrop" />
       <div className="noxia-intro__orbit noxia-intro__orbit--one" />
       <div className="noxia-intro__orbit noxia-intro__orbit--two" />
@@ -47,7 +47,7 @@ export function NoxiaIntro() {
         <div className="noxia-intro__logo-wrap">
           <Image
             src="/brand/noxia-logo-concept.png"
-            alt="NOXIA AI"
+            alt="GLADYS AI"
             width={720}
             height={480}
             priority
@@ -57,7 +57,7 @@ export function NoxiaIntro() {
 
         <div className="noxia-intro__copy" aria-live="polite">
           <p className={`noxia-intro__line ${phase >= 1 ? "is-visible" : ""}`}>
-            Je suis <strong>NOXIA</strong>.
+            Je suis <strong>GLADYS</strong>.
           </p>
           <p className={`noxia-intro__line ${phase >= 2 ? "is-visible" : ""}`}>
             Je peux t&apos;écouter, réfléchir, créer et avancer avec toi.
