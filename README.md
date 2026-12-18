@@ -66,7 +66,7 @@ Aucune nouvelle dépendance npm.
 
 ## Stockage des médias Cloudflare R2
 
-Les comptes, conversations, crédits, paramètres et métadonnées restent dans Supabase. Seuls les fichiers binaires (images, audio, vidéo et pièces jointes) peuvent être stockés dans le bucket R2 privé.
+Les comptes, conversations, crédits, paramètres et métadonnées restent dans Supabase. Les fichiers binaires (images, audio, vidéo, pièces jointes et documents PDF/ZIP générés) sont stockés dans le bucket R2 privé.
 
 Activation après création du bucket Cloudflare nommé `gladys-media` :
 
