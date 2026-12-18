@@ -36,9 +36,13 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) => href.includes("?tab=conversation")
-    ? pathname === "/dashboard/creations" && params.get("tab") === "conversation"
-    : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    const [path, query] = href.split("?");
+    if (pathname !== path && !pathname.startsWith(`${path}/`)) return false;
+    if (!query) return !params.get("tab");
+    const expected = new URLSearchParams(query).get("tab");
+    return expected === params.get("tab");
+  };
   const initial = name.charAt(0).toUpperCase();
 
   return (
