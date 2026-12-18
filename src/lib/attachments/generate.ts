@@ -301,3 +301,27 @@ export async function downloadGenerated(
   const mime = row.kind === "pdf" ? "application/pdf" : "application/zip";
   return { ok: true, bytes, name: row.original_name, mime };
 }
+
+/** Suppression des fichiers générés d'un compte avant la suppression Auth. */
+export async function removeAllGeneratedFilesForUser(userId: string): Promise<{ removed: number; failed: number }> {
+  const db = createAdminClient();
+  const { data, error } = await db.from("chat_generated_files").select("id,storage_path").eq("user_id", userId)
+    .not("storage_path", "is", null).returns<{ id: string; storage_path: string }[]>();
+  if (error) return { removed: 0, failed: 1 };
+  let removed = 0, failed = 0;
+  for (const row of data ?? []) {
+    try {
+      if (row.storage_path.startsWith(R2_PATH_PREFIX)) {
+        const key = row.storage_path.slice(R2_PATH_PREFIX.length);
+        if (!key.startsWith(`${userId}/`) || key.includes("..")) { failed++; continue; }
+        await getR2Bucket().delete(key);
+      } else {
+        const { error: removeError } = await db.storage.from(GENERATED_BUCKET).remove([row.storage_path]);
+        if (removeError) { failed++; continue; }
+      }
+      const { error: updateError } = await db.from("chat_generated_files").update({ storage_path: null, purged_at: new Date().toISOString() }).eq("id", row.id).eq("user_id", userId);
+      if (updateError) failed++; else removed++;
+    } catch { failed++; }
+  }
+  return { removed, failed };
+}
