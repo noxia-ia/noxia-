@@ -8,11 +8,12 @@ const attachments = read("src/lib/attachments/service.ts");
 const generated = read("src/lib/attachments/generate.ts");
 const accountSettings = read("src/app/dashboard/settings/actions.ts");
 const maintenance = read("src/app/api/cron/maintenance/route.ts");
+const tts = read("src/app/api/voice/tts/route.ts");
 const wrangler = read("wrangler.jsonc");
 
 assert.match(storage, /\["r2",\s*\(\) => new R2Storage\(\)\]/);
 assert.match(storage, /registry\.get\(r\.storage_provider\)/, "cleanup must use the provider recorded per asset");
-assert.match(storage, /storage_provider: storage\.id/, "Supabase keeps media metadata");
+assert.match(storage, /storage_provider: storage\.id/, "Supabase keeps media metadata");\nassert.match(storage, /generationId: null/, "ephemeral TTS audio is tracked without a fake generation");\nassert.match(tts, /persistTransientBytes/, "conversation voice output is persisted");
 assert.match(r2, /getCloudflareContext\(\)/);
 assert.match(r2, /GLADYS_MEDIA/);
 assert.match(r2, /STORED_IMAGE_PATH_RE/);
