@@ -3,7 +3,7 @@
 type PresenceState = "idle" | "listening" | "transcribing" | "thinking" | "speaking";
 
 export function NoxiaPresence({ state }: { state: PresenceState }) {
-  const label = state === "listening" ? "NOXIA écoute" : state === "transcribing" ? "NOXIA comprend" : state === "thinking" ? "NOXIA réfléchit" : state === "speaking" ? "NOXIA parle" : "NOXIA est prête";
+  const label = state === "listening" ? "GLADYS écoute" : state === "transcribing" ? "GLADYS comprend" : state === "thinking" ? "GLADYS réfléchit" : state === "speaking" ? "GLADYS parle" : "GLADYS est prête";
   const active = state !== "idle";
 
   return (
