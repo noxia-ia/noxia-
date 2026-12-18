@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 import { SupportBubble } from "@/components/support/SupportBubble";
 export const metadata: Metadata = {
   title: "GLADYS AI",
-  description: "NOXIA AI, une intelligence artificielle proche de l'humain, bienveillante et à l'écoute.",
+  description: "GLADYS AI, une intelligence artificielle bienveillante et à l'écoute.",
 };
 // Applique le thème clair AVANT l'affichage (pas de flash). Sombre par défaut. Le choix est mémorisé dans ce navigateur.
 const themeInit = `(function(){try{if(localStorage.getItem("noxia-theme")==="light"){document.documentElement.classList.add("noxia-theme-light")}}catch(e){}})();`;
