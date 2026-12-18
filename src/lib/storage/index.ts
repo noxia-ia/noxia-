@@ -6,7 +6,7 @@ import { ALLOWED_MIME_EXT, MAX_BYTES, RETENTION_DAYS, kindOf, matchesMagic } fro
 import { SupabaseStorage } from "./supabase-storage";
 import { R2Storage } from "./r2-storage";
 
-// Stockage permanent des octets côté serveur. Les images ont une URL publique permanente ; les vidéos sont privées et exposées via une route authentifiée qui délivre une URL signée courte.
+// Stockage permanent des octets côté serveur. Images, vidéos et audios restent privés et passent par des routes authentifiées.
 // Deux entrées : persistAsset() (le fournisseur renvoie une URL temporaire → téléchargement validé) et persistBytes() (le fournisseur renvoie des octets).
 // Chaîne : fichier temporaire du fournisseur → validation (HTTPS, hôte autorisé, SSRF, taille, type, octets) → téléchargement serveur
 //          → StorageProvider.put() → ligne `stored_assets` (suivi, expiration, suppression de compte) → `storedUrl`.
@@ -17,7 +17,7 @@ export interface StorageProvider {
   put(input: { path: string; bytes: Uint8Array; mimeType: string }): Promise<{ storedUrl: string }>;
   remove(path: string): Promise<void>;
 }
-const registry = new Map<string, () => StorageProvider>([["supabase-storage", () => new SupabaseStorage()], ["r2", () => new R2Storage()]]); // images + vidéos (vidéos en bucket privé)
+const registry = new Map<string, () => StorageProvider>([["supabase-storage", () => new SupabaseStorage()], ["r2", () => new R2Storage()]]); // médias privés : images, vidéos et audios
 export function getStorageProvider(): StorageProvider | null {
   const id = process.env.STORAGE_PROVIDER?.trim();
   const factory = id ? registry.get(id) : undefined;
