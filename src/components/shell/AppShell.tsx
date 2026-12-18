@@ -75,7 +75,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
           {isAdmin && <Link href="/admin" className="nx-nav-link"><Icon name="lock" size={19} /><span>Centre Admin</span></Link>}
         </nav>
 
-        <Link href="/dashboard/abonnements" className="nx-premium"><Icon name="crown" size={18} /><span><b>NOXIA Premium</b><small>Plus de crédits et de puissance</small></span></Link>
+        <Link href="/dashboard/abonnements" className="nx-premium"><Icon name="crown" size={18} /><span><b>GLADYS Premium</b><small>Plus de crédits et de puissance</small></span></Link>
         <div className="nx-panel-foot">
           <Link href="/dashboard/settings" className="nx-who"><span className="noxia-avatar" aria-hidden>{initial}</span><span className="nx-who-text"><strong>{name}</strong><small>{planLabel}</small></span></Link>
           <SignOutButton />
@@ -93,7 +93,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
           </div>
         </header>
         <div className="nx-scroll"><div id="noxia-main" className={GLASS_ROUTES.some(r => pathname === r || pathname.startsWith(`${r}/`)) ? "nx-ui2" : undefined}>{children}</div>
-          {pathname !== "/dashboard" && <p className="nx-legal">NOXIA AI est réservé aux 15 ans et plus. Contenus sexuels, impliquant des mineurs ou des personnes réelles sans leur accord : interdits.</p>}
+          {pathname !== "/dashboard" && <p className="nx-legal">GLADYS AI est réservé aux 15 ans et plus. Contenus sexuels, impliquant des mineurs ou des personnes réelles sans leur accord : interdits.</p>}
         </div>
       </div>
     </div>
