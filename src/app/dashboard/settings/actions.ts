@@ -2,8 +2,9 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { IMAGE_BUCKET, VIDEO_BUCKET, AUDIO_BUCKET } from "@/lib/storage/policy";
+import { removeAllForUser } from "@/lib/storage";
 import { removeAllAttachmentsForUser } from "@/lib/attachments/service";
+import { removeAllGeneratedFilesForUser } from "@/lib/attachments/generate";
 import { parsePreferences } from "@/lib/locale";
 import { PASSWORD_MIN } from "@/lib/validation";
 import type { MessageKey } from "@/lib/i18n/messages";
@@ -119,36 +120,11 @@ export async function deleteAccountAction(_prev: SettingsState, fd: FormData): P
 
   try {
     const admin = createAdminClient();
-    const { data: assets, error: assetError } = await admin
-      .from("stored_assets")
-      .select("storage_provider,path,mime_type")
-      .eq("user_id", user.id);
-    if (assetError) {
-      console.error("deleteAccountAction assets lookup failed", assetError.code);
-      return fail("Impossible de préparer la suppression du compte.");
-    }
+    const assetCleanup = await removeAllForUser(user.id);
+    if (assetCleanup.failed > 0) return fail("Impossible de supprimer tous les médias du compte. Aucun compte n'a été supprimé.");
 
-    const bucketByKind = [
-      [IMAGE_BUCKET, "image"],
-      [VIDEO_BUCKET, "video"],
-      [AUDIO_BUCKET, "audio"],
-    ] as const;
-
-    for (const asset of assets ?? []) {
-      if (asset.storage_provider !== "supabase-storage" || typeof asset.path !== "string") continue;
-      const mime = String((asset as { mime_type?: unknown }).mime_type ?? "").toLowerCase();
-      const match = bucketByKind.find(([bucket]) => {
-        if (bucket === IMAGE_BUCKET) return mime.startsWith("image/") || /\.(png|jpe?g|webp|gif)$/i.test(asset.path);
-        if (bucket === VIDEO_BUCKET) return mime.startsWith("video/") || /\.(mp4|webm|mov)$/i.test(asset.path);
-        return mime.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|aac)$/i.test(asset.path);
-      });
-      if (!match) continue;
-      const { error } = await admin.storage.from(match[0]).remove([asset.path]);
-      if (error) {
-        console.error("deleteAccountAction storage cleanup failed", error.message);
-        return fail("Impossible de supprimer tous les médias du compte. Aucun compte n'a été supprimé.");
-      }
-    }
+    const generatedCleanup = await removeAllGeneratedFilesForUser(user.id);
+    if (generatedCleanup.failed > 0) return fail("Impossible de supprimer tous les documents générés du compte. Aucun compte n'a été supprimé.");
 
     const attachmentCleanup = await removeAllAttachmentsForUser(user.id); // pièces jointes du chat éventuellement encore stockées
     if (attachmentCleanup.failed > 0) return fail("Impossible de supprimer toutes les pièces jointes du compte. Aucun compte n'a été supprimé.");
