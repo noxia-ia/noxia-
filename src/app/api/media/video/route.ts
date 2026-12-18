@@ -8,7 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentSubscription } from "@/lib/subscription";
 import { canDownloadWithoutFilingram } from "@/lib/download-policy";
 import { VIDEO_BUCKET, STORED_VIDEO_PATH_RE } from "@/lib/storage/policy";
-import { getR2Bucket } from "@/lib/storage/r2-storage";
+import { getR2Bucket, getR2MediaResponse } from "@/lib/storage/r2-storage";
 
 export const runtime = "nodejs";
 
@@ -55,9 +55,8 @@ export async function GET(request: Request) {
   if (!download) {
     if (asset.storage_provider === "r2") {
       try {
-        const object = await getR2Bucket().get(pathValue);
-        if (!object) return new NextResponse("Not found", { status: 404 });
-        return new Response(object.body, { headers: { "Content-Type": asset.mime_type, "Content-Disposition": "inline", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+        const response = await getR2MediaResponse(pathValue, request, asset.mime_type, "inline");
+        return response ?? new NextResponse("Not found", { status: 404 });
       } catch { return new NextResponse("Unavailable", { status: 503 }); }
     }
     const { data, error } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(pathValue, 300);
@@ -77,9 +76,9 @@ export async function GET(request: Request) {
   if (!withFilingram) {
     if (asset.storage_provider === "r2") {
       try {
-        const object = await getR2Bucket().get(pathValue);
-        if (!object) return new NextResponse("Not found", { status: 404 });
-        return new Response(object.body, { headers: { "Content-Type": asset.mime_type, "Content-Disposition": `attachment; filename="GLADYS-${asset.id}.${pathValue.split(".").pop()}"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+        const extension = pathValue.split(".").pop() || "mp4";
+        const response = await getR2MediaResponse(pathValue, request, asset.mime_type, `attachment; filename="GLADYS-${asset.id}.${extension}"`);
+        return response ?? new NextResponse("Not found", { status: 404 });
       } catch { return new NextResponse("Unavailable", { status: 503 }); }
     }
     const { data, error } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(pathValue, 300, { download: true });
