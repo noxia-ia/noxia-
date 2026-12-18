@@ -491,3 +491,75 @@ html:not(.noxia-theme-light) .nx-ui2 .nx-send:not(:disabled):active{transform:sc
 .nx-ad-item small{color:var(--nx-muted);font-size:12px}
 @keyframes nx-ad-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-100% / var(--reps,2)))}}
 @media (prefers-reduced-motion:reduce){.nx-ad-track{animation:none}.nx-ad-viewport{overflow-x:auto}.nx-ad-item[aria-hidden="true"]{display:none}}
+
+
+/* ───────── GLADYS AI · expérience mobile inspirée des assistants conversationnels ───────── */
+.nx-shell{isolation:isolate}
+.nx-topbar{position:sticky;top:0;z-index:30;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.nx-topbar-logo .noxia-logo{background:transparent;padding:0}
+.nx-panel{background:rgba(8,12,25,.98);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.nx-panel-head{min-height:46px}
+.nx-panel-head .noxia-logo{max-width:190px}
+.nx-panel-title{font-weight:650;letter-spacing:.02em}
+.nx-new-chat{border-color:rgba(168,85,247,.28);background:linear-gradient(110deg,rgba(147,51,234,.12),rgba(79,70,229,.07))}
+.nx-new-chat:active,.nx-chip:active{transform:scale(.985)}
+.nx-welcome h1{font-family:inherit;font-size:clamp(30px,6vw,42px);font-weight:650;letter-spacing:-.045em}
+.nx-welcome h1::first-letter{color:#c084fc}
+.nx-welcome p{max-width:520px;margin:12px auto 0;line-height:1.5}
+.nx-chip{border-radius:14px;min-height:42px;font-size:14px}
+.nx-composer{box-shadow:0 10px 36px rgba(0,0,0,.22)}
+.nx-composer textarea{min-height:42px}
+.nx-send{width:42px;height:42px}
+.nx-msg.is-bot .nx-bubble{max-width:100%}
+.nx-msg.is-user .nx-bubble{border-radius:20px 20px 6px 20px}
+.nx-legal{opacity:.82}
+
+@media(max-width:767px){
+  .nx-shell{height:100dvh;min-height:100dvh}
+  .nx-main{height:100dvh;min-height:0}
+  .nx-topbar{height:58px;min-height:58px;padding:0 10px;gap:4px;border-bottom-color:rgba(148,163,184,.14)}
+  .nx-topbar-logo{display:flex;align-items:center;min-width:0}
+  .nx-topbar-logo .noxia-logo-image{height:31px;width:auto;max-width:148px}
+  .nx-topbar-right{gap:4px}
+  .nx-credits{min-height:34px;padding:0 9px;font-size:13px}
+  .nx-topbar .nx-icon-btn{width:40px;height:40px}
+  .nx-avatar-link{width:34px;height:34px}
+  .nx-panel{width:min(88vw,330px);padding:calc(12px + env(safe-area-inset-top)) 13px calc(14px + env(safe-area-inset-bottom));gap:10px;background:#090e1d;border-right:1px solid rgba(148,163,184,.18);box-shadow:18px 0 60px rgba(0,0,0,.32)}
+  .nx-panel-head .noxia-logo-image{height:38px;width:auto;max-width:175px}
+  .nx-panel-head .nx-icon-btn{width:40px;height:40px}
+  .nx-new-chat{min-height:48px;border-radius:14px;font-size:15px}
+  .nx-history{min-height:90px}
+  .nx-conv{min-height:44px;padding:12px}
+  .nx-nav{gap:3px}
+  .nx-nav-link{min-height:46px;border-radius:12px;font-size:14px}
+  .nx-panel-foot{padding-top:12px}
+  .nx-chat{min-height:calc(100dvh - 58px)}
+  .nx-chat-head{padding:4px 8px 0}
+  .nx-chat-body{padding:12px 16px 10px;max-width:100%}
+  .nx-welcome{margin:auto 0;padding:28px 4px}
+  .nx-welcome h1{font-size:clamp(30px,8vw,38px)}
+  .nx-welcome p{font-size:16px;max-width:320px}
+  .nx-quick{gap:8px;margin-top:24px}
+  .nx-chip{min-height:40px;padding:0 12px;border-radius:999px;font-size:13px}
+  .nx-composer-wrap{padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--nx-bg) 84%,rgba(5,8,18,.88) 94%,transparent)}
+  .nx-composer{gap:0;padding:4px 4px 4px 12px;border-radius:24px}
+  .nx-composer textarea{font-size:16px;min-height:42px;padding:10px 4px}
+  .nx-composer .nx-icon-btn{width:40px;height:42px}
+  .nx-send{width:40px;height:40px}
+  .nx-attach-menu{gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+  .nx-attach-menu button{min-height:40px;padding:0 12px;font-size:13px;white-space:nowrap}
+  .nx-legal{font-size:10px;padding:7px 8px 2px}
+  .nx-thread{gap:16px;padding:8px 0}
+  .nx-bubble{font-size:15px;line-height:1.65}
+  .nx-msg.is-user .nx-bubble{max-width:90%;padding:10px 14px}
+}
+@media(max-width:380px){
+  .nx-topbar-logo .noxia-logo-image{max-width:126px}
+  .nx-credits{padding:0 7px;font-size:12px}
+  .nx-topbar-right{gap:2px}
+  .nx-welcome h1{font-size:29px}
+  .nx-chip{padding:0 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nx-panel,.nx-chip,.nx-new-chat{transition:none!important}
+}
