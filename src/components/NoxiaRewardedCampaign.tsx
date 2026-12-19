@@ -145,4 +145,4 @@ export function GladysRewardedCampaign({ campaign, alreadyRewarded = false, star
 }
 
 /** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysRewardedCampaign = GladysRewardedCampaign;
+export const NoxiaRewardedCampaign = GladysRewardedCampaign;
