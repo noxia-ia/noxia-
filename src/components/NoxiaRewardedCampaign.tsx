@@ -102,7 +102,7 @@ export function NoxiaRewardedCampaign({ campaign, alreadyRewarded = false, start
 
   return (
     <section className="rounded-2xl border border-violet-400/20 bg-slate-950/90 p-5 text-white shadow-xl">
-      <p className="text-xs uppercase tracking-[0.2em] text-violet-300">NOXIA Reward · {campaign.platform}</p>
+      <p className="text-xs uppercase tracking-[0.2em] text-violet-300">GLADYS AI · Récompense · {campaign.platform}</p>
       <h3 className="mt-1 text-lg font-semibold">{campaign.title}</h3>
       <p className="mt-1 text-sm text-slate-300">+2 crédits · {campaign.durationSeconds}s · visionnage complet requis</p>
 
