@@ -323,16 +323,16 @@ export function GladysVoiceControls({
     )}
     <GladysPresence state={state} />
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={listen} disabled={disabled || state === "transcribing" || state === "thinking" || !supported} aria-pressed={state === "listening"} className="min-h-11 rounded-sm border border-violet-400/30 bg-noxia-night px-4 text-sm text-noxia-silver hover:border-violet-400 disabled:opacity-50">{label}</button>
-      <button type="button" onClick={speak} disabled={disabled || !text.trim() || state === "thinking" || state === "transcribing"} aria-pressed={state === "speaking"} className="min-h-11 rounded-sm border border-violet-400/30 bg-noxia-night px-4 text-sm text-noxia-silver hover:border-violet-400 disabled:opacity-50">{state === "speaking" ? "⏹ Arrêter la voix" : "🔊 Écouter GLADYS"}</button>
-      <button type="button" onClick={toggleVoiceMode} disabled={disabled || state === "transcribing"} aria-pressed={voiceMode} className={`min-h-11 rounded-sm border px-4 text-sm ${voiceMode ? "border-violet-300 bg-violet-500/15 text-violet-200" : "border-violet-400/30 bg-noxia-night text-noxia-silver"}`}>
+      <button type="button" onClick={listen} disabled={disabled || state === "transcribing" || state === "thinking" || !supported} aria-pressed={state === "listening"} className="min-h-11 rounded-sm border border-violet-400/30 bg-gladys-night px-4 text-sm text-gladys-silver hover:border-violet-400 disabled:opacity-50">{label}</button>
+      <button type="button" onClick={speak} disabled={disabled || !text.trim() || state === "thinking" || state === "transcribing"} aria-pressed={state === "speaking"} className="min-h-11 rounded-sm border border-violet-400/30 bg-gladys-night px-4 text-sm text-gladys-silver hover:border-violet-400 disabled:opacity-50">{state === "speaking" ? "⏹ Arrêter la voix" : "🔊 Écouter GLADYS"}</button>
+      <button type="button" onClick={toggleVoiceMode} disabled={disabled || state === "transcribing"} aria-pressed={voiceMode} className={`min-h-11 rounded-sm border px-4 text-sm ${voiceMode ? "border-violet-300 bg-violet-500/15 text-violet-200" : "border-violet-400/30 bg-gladys-night text-gladys-silver"}`}>
         {voiceMode ? "🗣️ Conversation vocale activée" : "🗣️ Activer la conversation vocale"}
       </button>
       {state === "listening" && <span className="text-xs text-violet-300" role="status">GLADYS t’écoute…</span>}
       {state === "thinking" && <span className="text-xs text-violet-300" role="status">GLADYS prépare sa réponse…</span>}
-      {!supported && <span className="text-xs text-noxia-ash">Ce navigateur ne prend pas en charge la capture microphone serveur requise par GLADYS.</span>}
+      {!supported && <span className="text-xs text-gladys-ash">Ce navigateur ne prend pas en charge la capture microphone serveur requise par GLADYS.</span>}
     </div>
-    {voiceMode && <p className="text-xs text-noxia-ash" role="status">Mode vocal mains libres : parle après le signal d’écoute, le le silence peut terminer automatiquement la capture, puis GLADYS transcrit, répond et parle. Une capture est limitée à 30 secondes et chaque transcription serveur consomme le crédit vocal correspondant.</p>}
+    {voiceMode && <p className="text-xs text-gladys-ash" role="status">Mode vocal mains libres : parle après le signal d’écoute, le le silence peut terminer automatiquement la capture, puis GLADYS transcrit, répond et parle. Une capture est limitée à 30 secondes et chaque transcription serveur consomme le crédit vocal correspondant.</p>}
     {notice && <span role="alert" className="text-xs text-amber-300">{notice}</span>}
   </div>;
 }

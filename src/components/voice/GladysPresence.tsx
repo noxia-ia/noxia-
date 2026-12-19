@@ -14,8 +14,8 @@ export function GladysPresence({ state }: { state: PresenceState }) {
         {state === "listening" && <span className="absolute -inset-1 rounded-full border border-violet-300/30 animate-ping" />}
       </div>
       <div className="min-w-0">
-        <p className="text-sm font-medium text-noxia-silver">{label}</p>
-        <p className="text-xs text-noxia-ash">{state === "listening" ? "Je t'écoute…" : state === "transcribing" ? "Je transforme ta voix en message…" : state === "thinking" ? "Je prépare ma réponse…" : state === "speaking" ? "Je te réponds oralement…" : "Texte et voix sont prêts."}</p>
+        <p className="text-sm font-medium text-gladys-silver">{label}</p>
+        <p className="text-xs text-gladys-ash">{state === "listening" ? "Je t'écoute…" : state === "transcribing" ? "Je transforme ta voix en message…" : state === "thinking" ? "Je prépare ma réponse…" : state === "speaking" ? "Je te réponds oralement…" : "Texte et voix sont prêts."}</p>
       </div>
     </div>
   );
