@@ -17,4 +17,4 @@ if (found.length) {
   process.exit(1);
 }
 
-console.log("NOXIA deployment preflight: PASS");
+console.log("GLADYS deployment preflight: PASS");
