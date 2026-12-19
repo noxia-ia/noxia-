@@ -9,7 +9,7 @@ import { PreferencesForm } from "@/components/settings/PreferencesForm";
 import type { UserPreferences } from "./actions";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="rounded-md border border-noxia-silver/15 bg-noxia-night p-5 md:p-6"><h2 className="font-display text-xl text-noxia-silver">{title}</h2><div className="mt-4">{children}</div></section>;
+  return <section className="rounded-md border border-gladys-silver/15 bg-gladys-night p-5 md:p-6"><h2 className="font-display text-xl text-gladys-silver">{title}</h2><div className="mt-4">{children}</div></section>;
 }
 export default async function SettingsPage() {
   const { supabase, user, profile } = await getSessionProfile();
@@ -32,8 +32,8 @@ export default async function SettingsPage() {
   return (
     <main className="mx-auto w-full max-w-3xl space-y-6 p-5 md:p-10">
       <div>
-        <h1 className="font-display text-3xl text-noxia-silver">{labels["settings.title"]}</h1>
-        <p className="mt-2 text-noxia-ash">{labels["settings.intro"]}</p>
+        <h1 className="font-display text-3xl text-gladys-silver">{labels["settings.title"]}</h1>
+        <p className="mt-2 text-gladys-ash">{labels["settings.intro"]}</p>
       </div>
       <Section title={labels["settings.profile"]}><ProfileForm labels={labels} name={name} email={profile?.email ?? user.email ?? ""} /></Section>
       <Section title={labels["settings.region"]}>
@@ -42,20 +42,20 @@ export default async function SettingsPage() {
       </Section>
       <Section title={labels["settings.account"]}>
         <PasswordForm labels={labels} />
-        <div className="mt-6 border-t border-noxia-silver/10 pt-4">
-          <p className="text-sm text-noxia-silver">{labels["settings.delete"]}</p>
-          <p className="mt-1 text-xs text-noxia-ash">{labels["settings.deleteWarning"]}</p>
+        <div className="mt-6 border-t border-gladys-silver/10 pt-4">
+          <p className="text-sm text-gladys-silver">{labels["settings.delete"]}</p>
+          <p className="mt-1 text-xs text-gladys-ash">{labels["settings.deleteWarning"]}</p>
           <DeleteAccountForm labels={labels} />
         </div>
       </Section>
       <Section title={labels["settings.plan"]}>
         <dl className="grid grid-cols-2 gap-4 text-sm">
-          <div><dt className="text-noxia-ash">{labels["settings.planCurrent"]}</dt><dd className="mt-1 text-noxia-silver">{PLANS[planId].name}</dd></div>
-          <div><dt className="text-noxia-ash">{labels["settings.credits"]}</dt><dd className="mt-1 text-noxia-silver">{profile?.credits ?? 0}</dd></div>
+          <div><dt className="text-gladys-ash">{labels["settings.planCurrent"]}</dt><dd className="mt-1 text-gladys-silver">{PLANS[planId].name}</dd></div>
+          <div><dt className="text-gladys-ash">{labels["settings.credits"]}</dt><dd className="mt-1 text-gladys-silver">{profile?.credits ?? 0}</dd></div>
         </dl>
-        <Link href="/dashboard/abonnements" className="mt-4 inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/30 px-4 text-sm text-noxia-silver hover:border-noxia-violet hover:text-white">{labels["settings.manage"]}</Link>
+        <Link href="/dashboard/abonnements" className="mt-4 inline-flex min-h-11 items-center rounded-sm border border-gladys-silver/30 px-4 text-sm text-gladys-silver hover:border-gladys-violet hover:text-white">{labels["settings.manage"]}</Link>
       </Section>
-      <Section title="Aide et assistance GLADYS AI"><div className="flex flex-wrap gap-2"><a href="https://wa.me/22892688660" target="_blank" rel="noreferrer" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">WhatsApp +228 92 68 86 60</a><a href="mailto:support.noxia@gmail.com" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">support.noxia@gmail.com</a></div><p className="mt-2 text-xs text-noxia-ash">Support, achat de crédits et demandes de publicité.</p></Section>
+      <Section title="Aide et assistance GLADYS AI"><div className="flex flex-wrap gap-2"><a href="https://wa.me/22892688660" target="_blank" rel="noreferrer" className="min-h-11 rounded-sm border border-gladys-silver/20 px-4 py-2 text-sm text-gladys-silver">WhatsApp +228 92 68 86 60</a><a href="mailto:support.noxia@gmail.com" className="min-h-11 rounded-sm border border-gladys-silver/20 px-4 py-2 text-sm text-gladys-silver">support.noxia@gmail.com</a></div><p className="mt-2 text-xs text-gladys-ash">Support, achat de crédits et demandes de publicité.</p></Section>
       <Section title={labels["settings.prefs"]}>
         <PreferencesForm labels={labels} initial={preferences} />
       </Section>
