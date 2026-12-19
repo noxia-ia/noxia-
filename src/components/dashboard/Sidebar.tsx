@@ -34,7 +34,7 @@ export function Sidebar({ isAdmin }: { isAdmin: boolean }) {
       </nav>
       <div className="noxia-premium-mini">
         <Icon name="star" size={26} className="noxia-premium-star" />
-        <strong>NOXIA Premium</strong>
+        <strong>GLADYS Premium</strong>
         <p>Plus de crédits, plus de puissance, plus de liberté !</p>
         <Link href="/dashboard/abonnements">Passer à Premium <Icon name="arrow" size={13} /></Link>
       </div>
