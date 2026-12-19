@@ -19,8 +19,8 @@ import { classifyFile, folderToZip, SERVER_SUPPORT, UNSUPPORTED_MESSAGE, type Pi
 const QUICK: { prompt: string; label: string; detail: string; icon: IconName }[] = [
   { prompt: "Aide-moi à générer un contenu : texte, image ou code.", label: "Générer du contenu", detail: "Texte, image, code…", icon: "sparkle" },
   { prompt: "Aide-moi à analyser cette idée ou ce document.", label: "Analyser une idée", detail: "Comprendre et structurer", icon: "files" },
-  { prompt: "Trouve des solutions claires à la question suivante : ", label: "Trouver des solutions", detail: "Réponses et conseils", icon: "lightbulb" },
-  { prompt: "Je veux créer, innover et explorer une nouvelle idée.", label: "Créer et explorer", detail: "Faisons émerger une idée", icon: "compass" },
+  { prompt: "Trouve des solutions claires à la question suivante : ", label: "Trouver des solutions", detail: "Réponses et conseils", icon: "brain" },
+  { prompt: "Je veux créer, innover et explorer une nouvelle idée.", label: "Créer et explorer", detail: "Faisons émerger une idée", icon: "star" },
 ];
 
 // L'affichage vient UNIQUEMENT de la base (props). Aucune réponse n'est jamais fabriquée côté client.
