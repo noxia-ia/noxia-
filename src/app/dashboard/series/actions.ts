@@ -59,7 +59,7 @@ export async function createSeriesAction(formData: FormData) {
 function continuityPrompt(series: { title: string; genre: string; synopsis: string; bible: string }, characters: Array<{ name: string; description: string; traits: string }>, previous: Array<{ season_number: number; episode_number: number; title: string; synopsis: string; continuity_notes: string }>, episode: { title: string; synopsis: string; continuity_notes: string }) {
   const chars = characters.map(c => `- ${c.name}: ${c.description}. Traits: ${c.traits}`).join("\n").slice(0, 7000);
   const prev = previous.slice(-3).map(e => `S${e.season_number}E${e.episode_number} ${e.title}: ${e.synopsis}. Continuité: ${e.continuity_notes}`).join("\n").slice(0, 7000);
-  return `Série NOXIA: ${series.title}\nGenre: ${series.genre}\nSynopsis: ${series.synopsis}\nBible/continuité: ${series.bible}\nPersonnages:\n${chars}\nÉpisodes précédents récents:\n${prev || "Aucun épisode précédent."}\nNouvel épisode: ${episode.title}\nSynopsis épisode: ${episode.synopsis}\nNotes de continuité: ${episode.continuity_notes}\n\nGénère une scène vidéo cohérente avec cette bible. Conserve les personnages, leurs relations, le ton, les lieux et les événements établis. Ne réinitialise pas l'histoire et ne contredis pas les épisodes précédents.`.slice(0, 20000);
+  return `Série GLADYS: ${series.title}\nGenre: ${series.genre}\nSynopsis: ${series.synopsis}\nBible/continuité: ${series.bible}\nPersonnages:\n${chars}\nÉpisodes précédents récents:\n${prev || "Aucun épisode précédent."}\nNouvel épisode: ${episode.title}\nSynopsis épisode: ${episode.synopsis}\nNotes de continuité: ${episode.continuity_notes}\n\nGénère une scène vidéo cohérente avec cette bible. Conserve les personnages, leurs relations, le ton, les lieux et les événements établis. Ne réinitialise pas l'histoire et ne contredis pas les épisodes précédents.`.slice(0, 20000);
 }
 
 export async function planSeasonAction(formData: FormData) {
@@ -94,7 +94,7 @@ export async function planSeasonAction(formData: FormData) {
   const admission = await generationGateway.generation({ userId: user.id, module: "agents", prompt, params: { kind: "series-season-plan", seriesId, season, count: missing.length }, credits: SEASON_PLAN_COST });
   if (!admission.id) return;
   const generationId = admission.id;
-  const agent: AgentConfig = { name: "NOXIA Story Planner", description: "Planificateur narratif de séries", objective: "Construire des saisons cohérentes", role: "showrunner", instructions: "Produis uniquement le JSON demandé. Respecte strictement la bible et la continuité.", domain: "écriture sérielle", personality: "creative", personalityCustom: null, creativity: "medium", language: language === "anglais" ? "en" : "fr" };
+  const agent: AgentConfig = { name: "GLADYS Story Planner", description: "Planificateur narratif de séries", objective: "Construire des saisons cohérentes", role: "showrunner", instructions: "Produis uniquement le JSON demandé. Respecte strictement la bible et la continuité.", domain: "écriture sérielle", personality: "creative", personalityCustom: null, creativity: "medium", language: language === "anglais" ? "en" : "fr" };
   const run = await executeProvider("agents", (provider, signal) => provider.sendMessage({ agent, conversation: [], message: prompt }, { signal }), (raw: AgentResponse) => {
     if (raw.status !== "completed" || !raw.reply.trim()) throw new Error("invalid_plan");
     const parsed = parseSeasonPlan(raw.reply, missing.length);
