@@ -26,15 +26,15 @@ export function DailyBonusCard({ day, claimed }: { day: number; claimed: boolean
   }
 
   return (
-    <aside className="noxia-bonus-card" aria-labelledby="daily-bonus-title">
-      <div className="noxia-bonus-head"><Icon name="gift" size={22} /><strong id="daily-bonus-title">Bonus quotidien</strong></div>
-      <div className="noxia-bonus-day">Jour {safeDay} / 7</div>
+    <aside className="gladys-bonus-card" aria-labelledby="daily-bonus-title">
+      <div className="gladys-bonus-head"><Icon name="gift" size={22} /><strong id="daily-bonus-title">Bonus quotidien</strong></div>
+      <div className="gladys-bonus-day">Jour {safeDay} / 7</div>
       <b>+{DAILY_REWARDS[safeDay - 1]} crédits</b>
-      <div className="noxia-dots" aria-hidden>{[1, 2, 3, 4, 5, 6, 7].map(n => <i key={n} className={n < safeDay ? "on" : n === safeDay ? "now" : ""} />)}</div>
+      <div className="gladys-dots" aria-hidden>{[1, 2, 3, 4, 5, 6, 7].map(n => <i key={n} className={n < safeDay ? "on" : n === safeDay ? "now" : ""} />)}</div>
       <button type="button" onClick={claim} disabled={isPending || done} className="noxia-gradient-btn">
         {isPending ? "Validation…" : done ? "Déjà récupéré" : "Récupérer mes crédits"}
       </button>
-      {message && <p className="noxia-bonus-msg" role="status" aria-live="polite">{message}</p>}
+      {message && <p className="gladys-bonus-msg" role="status" aria-live="polite">{message}</p>}
     </aside>
   );
 }

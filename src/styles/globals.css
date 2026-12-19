@@ -79,115 +79,115 @@ body{background:#050812;color:#eef2f8}
 
 /* Contenu */
 .noxia-main{min-width:0;flex:1}
-.noxia-dashboard{max-width:1440px;margin:0 auto;padding:22px 24px 30px}
-.noxia-welcome-grid,.noxia-content-grid{display:grid;grid-template-columns:minmax(0,1fr) 394px;gap:24px}
-.noxia-content-grid{margin-top:20px}
-.noxia-top-right{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.gladys-dashboard{max-width:1440px;margin:0 auto;padding:22px 24px 30px}
+.gladys-welcome-grid,.gladys-content-grid{display:grid;grid-template-columns:minmax(0,1fr) 394px;gap:24px}
+.gladys-content-grid{margin-top:20px}
+.gladys-top-right{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
 
 /* Hero */
-.noxia-hero-card{min-height:250px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(60,90,255,.12);transition:border-color .2s,box-shadow .2s,transform .2s}
-.noxia-hero-art{position:absolute;inset:0 0 0 38%;background:url('/brand/hero-face.jpg') right center/auto 118% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
-.noxia-hero-copy{position:relative;z-index:2;padding:30px 28px;max-width:62%}
-.noxia-hero-copy p{font-size:18px;color:#e3e9f6;margin:0 0 8px}
-.noxia-hero-copy h1{font-size:30px;line-height:1.14;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
-.noxia-hero-copy h1 b{background:linear-gradient(90deg,#a85cff,#3fb5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.noxia-hero-copy>span{display:block;color:#b9c3d8;font-size:13px;line-height:1.6;max-width:430px}
-.noxia-hero-copy .noxia-gradient-btn{margin-top:20px}
-.noxia-hero-quote{position:absolute;z-index:2;right:22px;bottom:22px;margin:0;font-size:12px;font-style:italic;line-height:1.35;color:#e6ecf8;text-align:left;text-shadow:0 2px 10px #000}
+.gladys-hero-card{min-height:250px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(60,90,255,.12);transition:border-color .2s,box-shadow .2s,transform .2s}
+.gladys-hero-art{position:absolute;inset:0 0 0 38%;background:url('/brand/hero-face.jpg') right center/auto 118% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.gladys-hero-copy{position:relative;z-index:2;padding:30px 28px;max-width:62%}
+.gladys-hero-copy p{font-size:18px;color:#e3e9f6;margin:0 0 8px}
+.gladys-hero-copy h1{font-size:30px;line-height:1.14;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.gladys-hero-copy h1 b{background:linear-gradient(90deg,#a85cff,#3fb5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gladys-hero-copy>span{display:block;color:#b9c3d8;font-size:13px;line-height:1.6;max-width:430px}
+.gladys-hero-copy .noxia-gradient-btn{margin-top:20px}
+.gladys-hero-quote{position:absolute;z-index:2;right:22px;bottom:22px;margin:0;font-size:12px;font-style:italic;line-height:1.35;color:#e6ecf8;text-align:left;text-shadow:0 2px 10px #000}
 .noxia-gradient-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:40px;color:#fff!important;background:linear-gradient(90deg,#6b27ff,#397fff);border-radius:8px;padding:0 18px;font-size:12px;font-weight:700;box-shadow:0 8px 25px rgba(83,47,255,.28);border:0;cursor:pointer}
 .noxia-gradient-btn:disabled{opacity:.55;cursor:not-allowed}
 
 /* Crédits + bonus */
-.noxia-credit-card,.noxia-bonus-card{min-height:250px;min-width:0;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);border-radius:1rem;padding:16px;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s,transform .2s}
-.noxia-credit-top{display:flex;align-items:center;gap:10px}
-.noxia-credit-top strong{font-size:16px}
-.noxia-round-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(65,91,255,.3);color:#d8e2ff;flex:none}
-.noxia-credit-number{display:flex;align-items:center;gap:10px;font-size:52px;font-weight:800;line-height:1;margin:22px 0 6px}
-.noxia-credit-plus{font-size:15px;line-height:1;padding:5px 9px;border-radius:999px;background:rgba(71,229,207,.14);color:#47e5cf;font-weight:800}
-.noxia-credit-card small{display:block;color:#a9b4c9;font-size:13px;margin-bottom:auto}
-.noxia-credit-card .noxia-gradient-btn,.noxia-bonus-card .noxia-gradient-btn{width:100%;margin-top:16px;font-size:12px;padding:0 8px}
-.noxia-bonus-card{border-color:rgba(255,166,57,.55);background:linear-gradient(160deg,rgba(60,32,12,.9),#071329 55%);box-shadow:0 0 28px rgba(255,150,40,.12)}
-.noxia-bonus-head{display:flex;align-items:center;gap:8px;color:#ffb347}
-.noxia-bonus-head strong{font-size:14px;color:#fff;white-space:nowrap}
-.noxia-bonus-day{margin-top:18px;color:#e3e9f6;font-size:17px;text-align:center}
-.noxia-bonus-card>b{display:block;color:#39e3d2;font-size:20px;margin-top:6px;text-align:center}
-.noxia-dots{display:flex;justify-content:center;gap:9px;margin:16px 0 auto}
-.noxia-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #6b7a9c}
-.noxia-dots i.on{background:#47bfff;border-color:#47bfff;box-shadow:0 0 8px #47bfff}
-.noxia-dots i.now{border-color:#fff}
-.noxia-bonus-msg{margin:8px 0 0;font-size:11px;color:#c9d2e4;text-align:center}
-.noxia-alert{margin-top:14px;border:1px solid rgba(255,99,115,.35);background:rgba(255,60,80,.06);padding:12px;border-radius:8px;color:#f5cbd0;font-size:13px}
-.noxia-alert a{color:#b88bff;text-decoration:underline}
+.gladys-credit-card,.gladys-bonus-card{min-height:250px;min-width:0;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);border-radius:1rem;padding:16px;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s,transform .2s}
+.gladys-credit-top{display:flex;align-items:center;gap:10px}
+.gladys-credit-top strong{font-size:16px}
+.gladys-round-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(65,91,255,.3);color:#d8e2ff;flex:none}
+.gladys-credit-number{display:flex;align-items:center;gap:10px;font-size:52px;font-weight:800;line-height:1;margin:22px 0 6px}
+.gladys-credit-plus{font-size:15px;line-height:1;padding:5px 9px;border-radius:999px;background:rgba(71,229,207,.14);color:#47e5cf;font-weight:800}
+.gladys-credit-card small{display:block;color:#a9b4c9;font-size:13px;margin-bottom:auto}
+.gladys-credit-card .noxia-gradient-btn,.gladys-bonus-card .noxia-gradient-btn{width:100%;margin-top:16px;font-size:12px;padding:0 8px}
+.gladys-bonus-card{border-color:rgba(255,166,57,.55);background:linear-gradient(160deg,rgba(60,32,12,.9),#071329 55%);box-shadow:0 0 28px rgba(255,150,40,.12)}
+.gladys-bonus-head{display:flex;align-items:center;gap:8px;color:#ffb347}
+.gladys-bonus-head strong{font-size:14px;color:#fff;white-space:nowrap}
+.gladys-bonus-day{margin-top:18px;color:#e3e9f6;font-size:17px;text-align:center}
+.gladys-bonus-card>b{display:block;color:#39e3d2;font-size:20px;margin-top:6px;text-align:center}
+.gladys-dots{display:flex;justify-content:center;gap:9px;margin:16px 0 auto}
+.gladys-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #6b7a9c}
+.gladys-dots i.on{background:#47bfff;border-color:#47bfff;box-shadow:0 0 8px #47bfff}
+.gladys-dots i.now{border-color:#fff}
+.gladys-bonus-msg{margin:8px 0 0;font-size:11px;color:#c9d2e4;text-align:center}
+.gladys-alert{margin-top:14px;border:1px solid rgba(255,99,115,.35);background:rgba(255,60,80,.06);padding:12px;border-radius:8px;color:#f5cbd0;font-size:13px}
+.gladys-alert a{color:#b88bff;text-decoration:underline}
 
 /* Modules */
-.noxia-section-heading h1,.noxia-section-heading h2{font-size:22px;margin:4px 0 14px;font-weight:700}
-.noxia-module-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.noxia-module-card{min-width:0;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);border-radius:1rem;overflow:hidden;color:#fff;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s}
-.noxia-module-card:hover{transform:translateY(-2px);border-color:rgba(135,93,255,.8);box-shadow:0 14px 35px rgba(47,33,115,.3)}
-.noxia-module-visual{height:142px;background:#0b1530 center/cover no-repeat}
-.noxia-module-card.image .noxia-module-visual{background-image:url('/brand/mod-image.jpg')}
-.noxia-module-card.video .noxia-module-visual{background-image:url('/brand/mod-video.jpg')}
-.noxia-module-card.voice .noxia-module-visual{background-image:url('/brand/mod-voice.jpg')}
-.noxia-module-card.tools .noxia-module-visual{background-image:url('/brand/mod-tools.jpg')}
+.gladys-section-heading h1,.gladys-section-heading h2{font-size:22px;margin:4px 0 14px;font-weight:700}
+.gladys-module-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gladys-module-card{min-width:0;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);border-radius:1rem;overflow:hidden;color:#fff;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s}
+.gladys-module-card:hover{transform:translateY(-2px);border-color:rgba(135,93,255,.8);box-shadow:0 14px 35px rgba(47,33,115,.3)}
+.gladys-module-visual{height:142px;background:#0b1530 center/cover no-repeat}
+.gladys-module-card.image .gladys-module-visual{background-image:url('/brand/mod-image.jpg')}
+.gladys-module-card.video .gladys-module-visual{background-image:url('/brand/mod-video.jpg')}
+.gladys-module-card.voice .gladys-module-visual{background-image:url('/brand/mod-voice.jpg')}
+.gladys-module-card.tools .gladys-module-visual{background-image:url('/brand/mod-tools.jpg')}
 .noxia-tool-icon{display:grid;place-items:center;height:110px;color:#9d7bff;background:radial-gradient(circle,rgba(102,53,255,.35),transparent 60%),#0b1530}
-.noxia-module-icon{color:#8e67ff;margin:12px 14px 0}
-.noxia-module-card h3{font-size:16px;margin:6px 14px 0}
-.noxia-module-card p{font-size:12px;line-height:1.5;color:#a3afc6;min-height:36px;margin:7px 14px 12px}
-.noxia-module-card .noxia-gradient-btn{margin:auto 14px 14px;font-size:12px}
+.gladys-module-icon{color:#8e67ff;margin:12px 14px 0}
+.gladys-module-card h3{font-size:16px;margin:6px 14px 0}
+.gladys-module-card p{font-size:12px;line-height:1.5;color:#a3afc6;min-height:36px;margin:7px 14px 12px}
+.gladys-module-card .noxia-gradient-btn{margin:auto 14px 14px;font-size:12px}
 
 /* Offre spéciale */
-.noxia-special-card{margin-top:18px;min-height:171px;border:1px solid rgba(255,255,255,.1);border-radius:1rem;position:relative;overflow:hidden;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 160px;gap:16px;align-items:center;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s,transform .2s}
-.noxia-special-copy small{display:flex;align-items:center;gap:8px;color:#ffc15e;font-size:14px;font-weight:700}
-.noxia-special-copy h2{font-size:21px;margin:8px 0 6px}
-.noxia-special-copy p{font-size:12px;line-height:1.5;color:#b3bed2;margin:0 0 14px}
-.noxia-special-card ul{list-style:none;padding:0;margin:0;color:#d3dae8;font-size:13px;line-height:2.1}
-.noxia-special-card li{display:flex;align-items:center;gap:10px}
-.noxia-special-card li span{width:20px;height:20px;display:grid;place-items:center;border:1px solid #6d5cff;border-radius:50%;color:#a98bff;flex:none}
-.noxia-gift{align-self:stretch;margin:-22px -24px -22px 0;background:url('/brand/gift.jpg') center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.gladys-special-card{margin-top:18px;min-height:171px;border:1px solid rgba(255,255,255,.1);border-radius:1rem;position:relative;overflow:hidden;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 160px;gap:16px;align-items:center;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s,transform .2s}
+.gladys-special-copy small{display:flex;align-items:center;gap:8px;color:#ffc15e;font-size:14px;font-weight:700}
+.gladys-special-copy h2{font-size:21px;margin:8px 0 6px}
+.gladys-special-copy p{font-size:12px;line-height:1.5;color:#b3bed2;margin:0 0 14px}
+.gladys-special-card ul{list-style:none;padding:0;margin:0;color:#d3dae8;font-size:13px;line-height:2.1}
+.gladys-special-card li{display:flex;align-items:center;gap:10px}
+.gladys-special-card li span{width:20px;height:20px;display:grid;place-items:center;border:1px solid #6d5cff;border-radius:50%;color:#a98bff;flex:none}
+.gladys-gift{align-self:stretch;margin:-22px -24px -22px 0;background:url('/brand/gift.jpg') center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
 
 /* Colonne de droite */
-.noxia-right-column{min-width:0;display:flex;flex-direction:column;gap:16px}
-.noxia-streak-card,.noxia-creations-card{border:1px solid rgba(255,255,255,.1);border-radius:1rem;padding:16px;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s,transform .2s}
-.noxia-streak-head{display:flex;align-items:center;gap:12px}
-.noxia-flame{color:#ff9a2e;filter:drop-shadow(0 0 8px rgba(255,140,30,.6));flex:none}
-.noxia-streak-head h2{font-size:19px;margin:0}
-.noxia-streak-head p{font-size:13px;line-height:1.4;color:#b3bed2;margin:4px 0 0}
-.noxia-streak-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;list-style:none;margin:14px 0 0;padding:0}
-.noxia-streak-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1px solid rgba(120,143,184,.2);border-radius:8px;font-size:10px;color:#c4cee3;background:rgba(7,17,38,.7)}
-.noxia-streak-day b{font-size:12px;color:#fff}
-.noxia-streak-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #4a5a80;color:transparent}
-.noxia-streak-day.done .noxia-streak-check{background:#10b89a;border-color:#10b89a;color:#fff}
-.noxia-streak-day.now{border-color:#3f8cff;background:rgba(63,140,255,.16);box-shadow:0 0 14px rgba(63,140,255,.35)}
-.noxia-streak-day.now .noxia-streak-check{background:#3f8cff;border-color:#3f8cff;color:#fff}
-.noxia-side-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.noxia-side-heading h3{font-size:16px;margin:0}
-.noxia-side-heading a{display:flex;align-items:center;gap:4px;font-size:12px;color:#88a9ff}
-.noxia-empty{font-size:13px;color:#a3afc6;margin:10px 0 4px}
-.noxia-empty a{color:#a98bff;text-decoration:underline}
-.noxia-creation-row{display:grid;grid-template-columns:62px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid rgba(120,143,184,.12);color:#e8edf6}
-.noxia-thumb{height:46px;border-radius:6px;overflow:hidden;display:grid;place-items:center;color:#cfd9f5;background:linear-gradient(135deg,#22366c,#1e0d4e);border:1px solid rgba(104,133,221,.25)}
-.noxia-thumb img{width:100%;height:100%;object-fit:cover}
-.noxia-thumb.t1{background:linear-gradient(135deg,#3b214f,#143f64)}.noxia-thumb.t2{background:linear-gradient(135deg,#3c295f,#133552)}.noxia-thumb.t3{background:linear-gradient(135deg,#173f61,#45206b)}
-.noxia-creation-row>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
-.noxia-creation-row strong{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.noxia-creation-row small{font-size:11px;color:#8b98b2;margin-top:3px}
-.noxia-creation-row>svg{color:#9fb0d6}
+.gladys-right-column{min-width:0;display:flex;flex-direction:column;gap:16px}
+.gladys-streak-card,.gladys-creations-card{border:1px solid rgba(255,255,255,.1);border-radius:1rem;padding:16px;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s,transform .2s}
+.gladys-streak-head{display:flex;align-items:center;gap:12px}
+.gladys-flame{color:#ff9a2e;filter:drop-shadow(0 0 8px rgba(255,140,30,.6));flex:none}
+.gladys-streak-head h2{font-size:19px;margin:0}
+.gladys-streak-head p{font-size:13px;line-height:1.4;color:#b3bed2;margin:4px 0 0}
+.gladys-streak-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;list-style:none;margin:14px 0 0;padding:0}
+.gladys-streak-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1px solid rgba(120,143,184,.2);border-radius:8px;font-size:10px;color:#c4cee3;background:rgba(7,17,38,.7)}
+.gladys-streak-day b{font-size:12px;color:#fff}
+.gladys-streak-check{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #4a5a80;color:transparent}
+.gladys-streak-day.done .gladys-streak-check{background:#10b89a;border-color:#10b89a;color:#fff}
+.gladys-streak-day.now{border-color:#3f8cff;background:rgba(63,140,255,.16);box-shadow:0 0 14px rgba(63,140,255,.35)}
+.gladys-streak-day.now .gladys-streak-check{background:#3f8cff;border-color:#3f8cff;color:#fff}
+.gladys-side-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.gladys-side-heading h3{font-size:16px;margin:0}
+.gladys-side-heading a{display:flex;align-items:center;gap:4px;font-size:12px;color:#88a9ff}
+.gladys-empty{font-size:13px;color:#a3afc6;margin:10px 0 4px}
+.gladys-empty a{color:#a98bff;text-decoration:underline}
+.gladys-creation-row{display:grid;grid-template-columns:62px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid rgba(120,143,184,.12);color:#e8edf6}
+.gladys-thumb{height:46px;border-radius:6px;overflow:hidden;display:grid;place-items:center;color:#cfd9f5;background:linear-gradient(135deg,#22366c,#1e0d4e);border:1px solid rgba(104,133,221,.25)}
+.gladys-thumb img{width:100%;height:100%;object-fit:cover}
+.gladys-thumb.t1{background:linear-gradient(135deg,#3b214f,#143f64)}.gladys-thumb.t2{background:linear-gradient(135deg,#3c295f,#133552)}.gladys-thumb.t3{background:linear-gradient(135deg,#173f61,#45206b)}
+.gladys-creation-row>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
+.gladys-creation-row strong{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gladys-creation-row small{font-size:11px;color:#8b98b2;margin-top:3px}
+.gladys-creation-row>svg{color:#9fb0d6}
 
 /* Bande de valeurs */
-.noxia-value-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;padding:16px 4px 0;border-top:1px solid rgba(120,143,184,.14)}
-.noxia-value-strip>div{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center}
-.noxia-value-icon{grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(120,100,255,.5);background:rgba(80,60,200,.18);color:#a98bff}
-.noxia-value-strip b{color:#eef2fa;font-size:14px;align-self:end}
-.noxia-value-strip small{grid-column:2;color:#8b98b2;font-size:12px}
+.gladys-value-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;padding:16px 4px 0;border-top:1px solid rgba(120,143,184,.14)}
+.gladys-value-strip>div{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center}
+.gladys-value-icon{grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(120,100,255,.5);background:rgba(80,60,200,.18);color:#a98bff}
+.gladys-value-strip b{color:#eef2fa;font-size:14px;align-self:end}
+.gladys-value-strip small{grid-column:2;color:#8b98b2;font-size:12px}
 
 /* Tablette large : une seule colonne principale */
 @media(max-width:1180px){
   .gladys-sidebar{width:215px}.noxia-topbar-logo{width:210px}.gladys-side-link{gap:10px;padding:0 10px}
-  .noxia-welcome-grid,.noxia-content-grid{grid-template-columns:1fr}
-  .noxia-top-right{grid-template-columns:1fr 1fr}
-  .noxia-right-column{display:grid;grid-template-columns:1fr 1fr;align-items:start}
-  .noxia-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .noxia-special-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.noxia-gift{display:none}
+  .gladys-welcome-grid,.gladys-content-grid{grid-template-columns:1fr}
+  .gladys-top-right{grid-template-columns:1fr 1fr}
+  .gladys-right-column{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .gladys-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gladys-special-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gladys-gift{display:none}
 }
 /* Mobile : points de rupture alignés sur md: de Tailwind (768px) */
 @media(max-width:767px){
@@ -200,25 +200,25 @@ body{background:#050812;color:#eef2f8}
   .gladys-sidebar-nav{flex-direction:row;gap:6px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
   .gladys-side-link{flex:none;white-space:nowrap;padding:0 12px;gap:8px;font-size:13px}
   .gladys-premium-mini,.gladys-sidebar-footer{display:none}
-  .noxia-dashboard{padding:16px 14px 24px}
-  .noxia-right-column{display:flex;align-items:stretch}
-  .noxia-hero-copy{max-width:none;padding:24px 20px}.noxia-hero-copy h1{font-size:25px}
-  .noxia-hero-art{inset:0;background-position:80% center;opacity:.5;-webkit-mask-image:none;mask-image:none}
-  .noxia-hero-quote{display:none}
-  .noxia-value-strip{grid-template-columns:repeat(2,1fr)}
+  .gladys-dashboard{padding:16px 14px 24px}
+  .gladys-right-column{display:flex;align-items:stretch}
+  .gladys-hero-copy{max-width:none;padding:24px 20px}.gladys-hero-copy h1{font-size:25px}
+  .gladys-hero-art{inset:0;background-position:80% center;opacity:.5;-webkit-mask-image:none;mask-image:none}
+  .gladys-hero-quote{display:none}
+  .gladys-value-strip{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){
-  .noxia-top-right{grid-template-columns:1fr}
-  .noxia-credit-card,.noxia-bonus-card{min-height:0}
-  .noxia-special-card{grid-template-columns:1fr;padding:18px}
-  .noxia-streak-day span:not(.noxia-streak-check){font-size:9px}
-  .noxia-value-strip{grid-template-columns:1fr}
+  .gladys-top-right{grid-template-columns:1fr}
+  .gladys-credit-card,.gladys-bonus-card{min-height:0}
+  .gladys-special-card{grid-template-columns:1fr;padding:18px}
+  .gladys-streak-day span:not(.gladys-streak-check){font-size:9px}
+  .gladys-value-strip{grid-template-columns:1fr}
 }
 @media(max-width:380px){
-  .noxia-module-grid{grid-template-columns:1fr}
-  .noxia-hero-copy h1{font-size:22px}.noxia-hero-copy>span{font-size:12px}
-  .noxia-credit-number{font-size:42px}
-  .noxia-streak-day{padding:6px 0}
+  .gladys-module-grid{grid-template-columns:1fr}
+  .gladys-hero-copy h1{font-size:22px}.gladys-hero-copy>span{font-size:12px}
+  .gladys-credit-number{font-size:42px}
+  .gladys-streak-day{padding:6px 0}
 }
 
 
@@ -237,8 +237,8 @@ body{background:#050812;color:#eef2f8}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-pop{background:#fff;border-color:rgba(52,76,120,.18);box-shadow:0 18px 40px rgba(32,52,88,.18)}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-pop a,:is(.noxia-theme-light,.gladys-theme-light) .noxia-signout{color:#34425b}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-premium-mini{background:linear-gradient(135deg,#f3edff,#e8f1ff)}
-:is(.noxia-theme-light,.gladys-theme-light) .noxia-dashboard .noxia-credit-card,
-:is(.noxia-theme-light,.gladys-theme-light) .noxia-dashboard .noxia-bonus-card{background:linear-gradient(160deg,#fff,#eef4ff)}
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-dashboard .gladys-credit-card,
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-dashboard .gladys-bonus-card{background:linear-gradient(160deg,#fff,#eef4ff)}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell .noxia-silver{color:#172033}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell section.bg-noxia-night,
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell .bg-noxia-night{background:#fff!important}
@@ -476,7 +476,7 @@ html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-send:not(:disa
 
 
 /* Lueur néon violette au survol des cartes (cartes du tableau de bord et panneaux du chat). */
-.noxia-credit-card:hover,.noxia-bonus-card:hover,.noxia-module-card:hover,.noxia-special-card:hover,.noxia-streak-card:hover,.noxia-creations-card:hover,.noxia-hero-card:hover,.gladys-premium-mini:hover,.nx-new-chat:hover,.nx-chip:hover{border-color:rgba(168,85,247,.3);box-shadow:0 10px 40px -12px rgba(168,85,247,.25)}
+.gladys-credit-card:hover,.gladys-bonus-card:hover,.gladys-module-card:hover,.gladys-special-card:hover,.gladys-streak-card:hover,.gladys-creations-card:hover,.gladys-hero-card:hover,.gladys-premium-mini:hover,.nx-new-chat:hover,.nx-chip:hover{border-color:rgba(168,85,247,.3);box-shadow:0 10px 40px -12px rgba(168,85,247,.25)}
 .noxia-gradient-btn,.nx-send{background-image:linear-gradient(to right,#9333ea,#4f46e5)!important}
 .gladys-side-link.is-active{background:linear-gradient(to right,#9333ea,#4f46e5);border-color:rgba(192,132,252,.5);box-shadow:0 0 24px rgba(147,51,234,.35)}
 .noxia-app-shell,.nx-shell{background:radial-gradient(circle at 85% 0,rgba(168,85,247,.16),transparent 45%),radial-gradient(circle at 5% 100%,rgba(79,70,229,.14),transparent 50%),#050812}

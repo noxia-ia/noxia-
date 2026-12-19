@@ -59,22 +59,22 @@ export default async function DashboardOverview() {
   const recent = await fetchCreations(supabase, "all", null, 4);
   const latest: Creation[] = recent.ok ? recent.items.slice(0, 4) : [];
 
-  return <div className="noxia-dashboard">
-    <section className="noxia-welcome-grid">
-      <div className="noxia-hero-card">
-        <div className="noxia-hero-art" aria-hidden />
-        <div className="noxia-hero-copy">
+  return <div className="gladys-dashboard">
+    <section className="gladys-welcome-grid">
+      <div className="gladys-hero-card">
+        <div className="gladys-hero-art" aria-hidden />
+        <div className="gladys-hero-copy">
           <p>Bonjour {firstName} <span aria-hidden>👋</span></p>
           <h1>Crée, imagine, explore…<br />avec <b>NOXIA</b></h1>
           <span>Ton assistant IA tout-en-un pour générer des images, des vidéos, parler, et bien plus encore.</span>
           <Link href="/dashboard/image" className="noxia-gradient-btn">Découvrir NOXIA <Icon name="arrow" size={14} /></Link>
         </div>
-        <p className="noxia-hero-quote">« Chaque idée<br />est une nouvelle<br />création. »</p>
+        <p className="gladys-hero-quote">« Chaque idée<br />est une nouvelle<br />création. »</p>
       </div>
-      <div className="noxia-top-right">
-        <aside className="noxia-credit-card">
-          <div className="noxia-credit-top"><span className="noxia-round-icon"><Icon name="coin" size={20} /></span><strong>Mes crédits</strong></div>
-          <div className="noxia-credit-number"><LiveCreditBalance userId={user.id} initialCredits={credits} />{earnedToday > 0 && <span className="noxia-credit-plus" title="Gagnés aujourd’hui">+{earnedToday}</span>}</div>
+      <div className="gladys-top-right">
+        <aside className="gladys-credit-card">
+          <div className="gladys-credit-top"><span className="gladys-round-icon"><Icon name="coin" size={20} /></span><strong>Mes crédits</strong></div>
+          <div className="gladys-credit-number"><LiveCreditBalance userId={user.id} initialCredits={credits} />{earnedToday > 0 && <span className="gladys-credit-plus" title="Gagnés aujourd’hui">+{earnedToday}</span>}</div>
           <small>Crédits disponibles</small>
           <CreditExpiry status={creditStatus} className="mt-1" />
           <Link href="/dashboard/credits" className="noxia-gradient-btn">Acheter des crédits</Link>
@@ -83,39 +83,39 @@ export default async function DashboardOverview() {
       </div>
     </section>
 
-    {status === "expired" && <div role="alert" className="noxia-alert">Votre abonnement a expiré. <Link href="/dashboard/abonnements">Renouveler</Link></div>}
+    {status === "expired" && <div role="alert" className="gladys-alert">Votre abonnement a expiré. <Link href="/dashboard/abonnements">Renouveler</Link></div>}
 
-    <section className="noxia-content-grid">
-      <div className="noxia-main-column">
-        <div className="noxia-section-heading"><h2>Choisis ton module</h2></div>
-        <div className="noxia-module-grid">{moduleCards.map(card => (
-          <Link key={card.href} href={card.href} className={`noxia-module-card ${card.tone}`}>
-            <div className="noxia-module-visual" />
-            <div className="noxia-module-icon"><Icon name={card.icon} size={22} /></div>
+    <section className="gladys-content-grid">
+      <div className="gladys-main-column">
+        <div className="gladys-section-heading"><h2>Choisis ton module</h2></div>
+        <div className="gladys-module-grid">{moduleCards.map(card => (
+          <Link key={card.href} href={card.href} className={`gladys-module-card ${card.tone}`}>
+            <div className="gladys-module-visual" />
+            <div className="gladys-module-icon"><Icon name={card.icon} size={22} /></div>
             <h3>{card.title}</h3>
             <p>{card.desc}</p>
             <span className="noxia-gradient-btn">{card.cta} <Icon name="arrow" size={14} /></span>
           </Link>
         ))}</div>
-        <div className="noxia-special-card">
-          <div className="noxia-special-copy">
+        <div className="gladys-special-card">
+          <div className="gladys-special-copy">
             <small><Icon name="crown" size={18} /> Offre spéciale</small>
             <h2>Deviens Premium dès maintenant !</h2>
             <p>Plus de crédits, des modèles exclusifs, des outils avancés et bien plus encore.</p>
             <Link href="/dashboard/abonnements" className="noxia-gradient-btn">Découvrir les avantages</Link>
           </div>
           <ul>{perks.map(p => <li key={p}><span><Icon name="check" size={12} /></span>{p}</li>)}</ul>
-          <div className="noxia-gift" aria-hidden />
+          <div className="gladys-gift" aria-hidden />
         </div>
       </div>
-      <aside className="noxia-right-column">
+      <aside className="gladys-right-column">
         <DailyCreditStreak day={day} />
-        <div className="noxia-creations-card">
-          <div className="noxia-side-heading"><h3>Dernières créations</h3><Link href="/dashboard/creations">Voir tout <Icon name="arrow" size={12} /></Link></div>
-          {latest.length === 0 && <p className="noxia-empty">Rien ici pour l’instant. <Link href="/dashboard/image">Crée ta première image</Link>.</p>}
+        <div className="gladys-creations-card">
+          <div className="gladys-side-heading"><h3>Dernières créations</h3><Link href="/dashboard/creations">Voir tout <Icon name="arrow" size={12} /></Link></div>
+          {latest.length === 0 && <p className="gladys-empty">Rien ici pour l’instant. <Link href="/dashboard/image">Crée ta première image</Link>.</p>}
           {latest.map((c, i) => (
-            <Link href={c.openHref ?? "/dashboard/creations"} className="noxia-creation-row" key={c.key}>
-              <div className={`noxia-thumb t${i}`}>
+            <Link href={c.openHref ?? "/dashboard/creations"} className="gladys-creation-row" key={c.key}>
+              <div className={`gladys-thumb t${i}`}>
                 {c.mediaKind === "image" && c.mediaUrl
                   ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={c.mediaUrl} alt="" loading="lazy" />
                   : <Icon name={CATEGORY_ICON[c.category] ?? "sparkle"} size={18} />}
@@ -128,8 +128,8 @@ export default async function DashboardOverview() {
       </aside>
     </section>
 
-    <footer className="noxia-value-strip">{values.map(v => (
-      <div key={v.title}><span className="noxia-value-icon"><Icon name={v.icon} size={20} /></span><b>{v.title}</b><small>{v.text}</small></div>
+    <footer className="gladys-value-strip">{values.map(v => (
+      <div key={v.title}><span className="gladys-value-icon"><Icon name={v.icon} size={20} /></span><b>{v.title}</b><small>{v.text}</small></div>
     ))}</footer>
   </div>;
 }
