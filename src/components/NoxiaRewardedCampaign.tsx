@@ -143,3 +143,6 @@ export function NoxiaRewardedCampaign({ campaign, alreadyRewarded = false, start
     </section>
   );
 }
+
+/** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
+export const GladysRewardedCampaign = NoxiaRewardedCampaign;
