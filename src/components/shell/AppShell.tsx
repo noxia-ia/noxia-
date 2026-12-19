@@ -22,6 +22,8 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/dashboard/rewards", label: "Gagner des crédits", icon: "gift" },
   { href: "/dashboard/parrainage", label: "Parrainage", icon: "user" },
   { href: "/dashboard/settings", label: "Paramètres", icon: "settings" },
+  { href: "/contact", label: "Aide & Support", icon: "chat" },
+  { href: "/about", label: "À propos", icon: "sparkle" },
 ];
 
 // Pages au design Glassmorphism sombre (voir .nx-ui2 dans globals.css) : chat / agents, image, vidéo.
