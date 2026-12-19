@@ -130,6 +130,10 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
   const matches = finding && q ? messages.filter(m => m.status === "completed" && m.content.toLowerCase().includes(q)).map(m => m.id) : [];
   useEffect(() => { const id = matches[hit]; if (id) bubbles.current.get(id)?.scrollIntoView({ block: "center", behavior: "smooth" }); }, [hit, q]); // eslint-disable-line react-hooks/exhaustive-deps
   function closeFind() { setFinding(false); setQuery(""); setHit(0); }
+  async function copyMessage(content: string) {
+    try { await navigator.clipboard.writeText(content); setNotice({ kind: "error", text: "Réponse copiée." }); }
+    catch { setNotice({ kind: "error", text: "Impossible de copier cette réponse." }); }
+  }
   async function share() {
     const url = window.location.href;
     try { if (navigator.share) { await navigator.share({ title: "Discussion GLADYS", url }); return; } } catch (e) { if ((e as Error).name === "AbortError") return; }
@@ -174,6 +178,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
                 <div ref={el => { if (el) bubbles.current.set(m.id, el); else bubbles.current.delete(m.id); }} className={`nx-bubble ${m.status === "failed" ? "is-failed" : ""} ${matches.includes(m.id) ? (matches[hit] === m.id ? "is-hit-current" : "is-hit") : ""}`}>
                   {m.status === "pending" ? "Réponse en cours…" : m.status === "failed" ? `Échec : ${m.error ?? "GLADYS n’a pas répondu."} Aucun crédit n’a été débité.` : <MessageContent text={m.content} />}
                 </div>
+                {m.role === "assistant" && m.status === "completed" && <div className="nx-message-actions"><button type="button" onClick={() => void copyMessage(m.content)} aria-label="Copier la réponse"><Icon name="copy" size={15} /><span>Copier</span></button></div>}
                 {m.role === "user" && m.status === "completed" && conversationId && agentId && <MemoryButton agentId={agentId} conversationId={conversationId} content={m.content} />}
               </div>
             ))}
