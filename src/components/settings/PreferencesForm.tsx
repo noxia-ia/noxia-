@@ -19,8 +19,28 @@ function applyTheme(theme: UserPreferences["theme"]) {
 export function PreferencesForm({ labels, initial }: { labels: Labels; initial: UserPreferences }) {
   const [state, action, pending] = useActionState(savePreferencesAction, idle);
   const [theme, setTheme] = useState(initial.theme);
+  const [gladysTheme, setGladysTheme] = useState<"lavender" | "mint" | "sky">("lavender");
+  function chooseGladysTheme(value: "lavender" | "mint" | "sky") {
+    setGladysTheme(value);
+    setTheme("light");
+    applyTheme("light");
+    const root = document.documentElement;
+    root.classList.remove("gladys-theme-dark", "gladys-theme-light", "gladys-theme-lavender", "gladys-theme-mint", "gladys-theme-sky");
+    root.classList.add("gladys-theme-light", `gladys-theme-${value}`);
+    try { localStorage.setItem("gladys-theme", value); } catch { /* stockage indisponible */ }
+  }
 
-  useEffect(() => { applyTheme(initial.theme); }, [initial.theme]);
+  useEffect(() => {
+    applyTheme(initial.theme);
+    let stored = "";
+    try { stored = localStorage.getItem("gladys-theme") ?? ""; } catch { /* stockage indisponible */ }
+    const selected = ["lavender", "mint", "sky"].includes(stored) ? stored as "lavender" | "mint" | "sky" : "lavender";
+    setGladysTheme(selected);
+    if (initial.theme !== "dark") {
+      const root = document.documentElement;
+      root.classList.add("gladys-theme-light", `gladys-theme-${selected}`);
+    }
+  }, [initial.theme]);
   useEffect(() => {
     if (theme === "system") {
       const media = window.matchMedia("(prefers-color-scheme: light)");
@@ -39,14 +59,23 @@ export function PreferencesForm({ labels, initial }: { labels: Labels; initial: 
         applyTheme(next);
       }
     }} className="space-y-5">
-      <div>
-        <label className="block text-sm text-noxia-ash">{labels["settings.theme"]}
-          <select name="theme" defaultValue={initial.theme} className={input}>
-            <option value="dark">{labels["settings.themeDark"]}</option>
-            <option value="light">{labels["settings.themeLight"]}</option>
-            <option value="system">{labels["settings.themeSystem"]}</option>
-          </select>
-        </label>
+      <div className="gladys-theme-settings">
+        <p className="mb-3 text-sm font-semibold text-noxia-silver">Apparence de GLADYS</p>
+        <div className="grid grid-cols-3 gap-3">
+          {([
+            { id: "lavender", label: "Lavande", description: "Doux et élégant" },
+            { id: "mint", label: "Menthe", description: "Naturel et frais" },
+            { id: "sky", label: "Ciel", description: "Clair et apaisant" },
+          ] as const).map(item => (
+            <button key={item.id} type="button" onClick={() => chooseGladysTheme(item.id)} aria-pressed={gladysTheme === item.id} className={`gladys-theme-choice gladys-theme-choice-${item.id} ${gladysTheme === item.id ? "is-selected" : ""}`}>
+              <span className="gladys-theme-swatch" aria-hidden="true"><i /><i /><i /></span>
+              <strong>{item.label}</strong>
+              <small>{item.description}</small>
+            </button>
+          ))}
+        </div>
+        <input type="hidden" name="theme" value="light" />
+        <p className="mt-2 text-xs text-noxia-ash">Ton thème est conservé sur cet appareil. Tu peux le modifier à tout moment.</p>
       </div>
 
       <label className="flex min-h-12 items-center justify-between gap-4 border-t border-noxia-silver/10 pt-4">
