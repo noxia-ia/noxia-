@@ -16,10 +16,11 @@ import { MessageContent, stripChatImages } from "@/components/chat/MessageConten
 import { ChatOptionsMenu, type ChatOptionHandlers } from "@/components/chat/ChatOptionsMenu";
 import { classifyFile, folderToZip, SERVER_SUPPORT, UNSUPPORTED_MESSAGE, type PickKind } from "@/lib/attachments/client";
 
-const QUICK: { href: string; label: string; icon: IconName }[] = [
-  { href: "/dashboard/image", label: "Créer une image", icon: "image" },
-  { href: "/dashboard/video", label: "Créer une vidéo", icon: "video" },
-  { href: "/dashboard/code", label: "Écrire du code", icon: "code" },
+const QUICK: { prompt: string; label: string; detail: string; icon: IconName }[] = [
+  { prompt: "Aide-moi à générer un contenu : texte, image ou code.", label: "Générer du contenu", detail: "Texte, image, code…", icon: "sparkle" },
+  { prompt: "Aide-moi à analyser cette idée ou ce document.", label: "Analyser une idée", detail: "Comprendre et structurer", icon: "file" },
+  { prompt: "Trouve des solutions claires à la question suivante : ", label: "Trouver des solutions", detail: "Réponses et conseils", icon: "lightbulb" },
+  { prompt: "Je veux créer, innover et explorer une nouvelle idée.", label: "Créer et explorer", detail: "Faisons émerger une idée", icon: "compass" },
 ];
 
 // L'affichage vient UNIQUEMENT de la base (props). Aucune réponse n'est jamais fabriquée côté client.
@@ -158,7 +159,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
       <div className="nx-chat-body">
         {empty ? (
           <div className="nx-welcome">
-            <div className="nx-welcome-brand" aria-label="GLADYS AI">
+            <div className="nx-welcome-brand" aria-label="Gladys HUMAN AI">
               <Logo compact />
               <span className="nx-welcome-brand-name">GLADYS <i>AI</i></span>
               <span className="nx-welcome-brand-caption">TON ESPACE INTELLIGENT</span>
@@ -167,7 +168,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
             <p>Bonjour {firstName}. Je suis GLADYS, prête à t’accompagner.</p>
             <div className="nx-quick" role="group" aria-label="Choisir un mode">
               <button type="button" className="nx-chip is-on" onClick={() => box.current?.focus()}><Icon name="chat" size={18} /> Discuter</button>
-              {QUICK.map(q => <Link key={q.href} href={q.href} className="nx-chip"><Icon name={q.icon} size={18} /> {q.label}</Link>)}
+              {QUICK.map(q => <button key={q.label} type="button" className="nx-chip nx-quick-card" onClick={() => { setInput(q.prompt); box.current?.focus(); }}><Icon name={q.icon} size={18} /><span><strong>{q.label}</strong><small>{q.detail}</small></span></button>)}
               <button type="button" className="nx-chip" aria-pressed={voice} onClick={() => setVoice(v => !v)}><Icon name="mic" size={18} /> Voix</button>
             </div>
           </div>
@@ -215,7 +216,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
             onPickImages={files => addFiles(files)} onPickFiles={addFiles} onPickFolder={list => void addFolder(list)}
             plugins={plugins} onTogglePlugin={(id, on) => setPlugins(ps => ps.map(p => p.id === id ? { ...p, enabled: on } : p))} />
           {deepThink && <span className="nx-mode-chip"><Icon name="brain" size={14} /><span>Réflexion</span><button type="button" onClick={() => setDeepThink(false)} aria-label="Désactiver la réflexion approfondie"><Icon name="close" size={14} /></button></span>}
-          <textarea ref={box} value={input} onChange={e => setInput(e.target.value)} onKeyDown={onKey} rows={1} maxLength={4000} placeholder="Écris ici…" aria-label="Ton message" disabled={!active} />
+          <textarea ref={box} value={input} onChange={e => setInput(e.target.value)} onKeyDown={onKey} rows={1} maxLength={4000} placeholder="Écrivez votre message…" aria-label="Écrivez votre message" disabled={!active} />
           <button type="button" className="nx-icon-btn" aria-pressed={voice} aria-label="Parler à GLADYS" onClick={() => setVoice(v => !v)}><Icon name="mic" size={20} /></button>
           <button type="button" className="nx-send" onClick={() => send()} disabled={pending || uploading || !active || (!input.trim() && readyDrafts.length === 0)} aria-label="Envoyer"><Icon name="send" size={20} /></button>
         </div>
