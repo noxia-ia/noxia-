@@ -63,7 +63,7 @@ export function NoxiaAdminCampaignPanel({ initialCampaigns = [], onSave, onStatu
     <div className="grid gap-6 lg:grid-cols-[1fr_1.5fr]">
       <section className="rounded-2xl border border-white/10 bg-slate-950/80 p-5 text-white">
         <div className="mb-4 flex items-center justify-between">
-          <div><p className="text-xs uppercase tracking-[0.2em] text-violet-300">NOXIA Admin</p><h2 className="text-xl font-semibold">Campagnes</h2></div>
+          <div><p className="text-xs uppercase tracking-[0.2em] text-violet-300">GLADYS AI · Administration</p><h2 className="text-xl font-semibold">Campagnes</h2></div>
           <button onClick={newCampaign} className="min-h-11 rounded-xl bg-violet-600 px-4 py-2 text-sm">+ Nouvelle</button>
         </div>
         <div className="space-y-2">
