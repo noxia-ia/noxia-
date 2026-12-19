@@ -16,7 +16,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const sub = await getCurrentSubscription(supabase, user.id);
   const credit = await getCreditStatus(supabase, profile?.credits ?? 0); // retire les crédits échus (60 jours) avant l'affichage du solde
   const planId = effectiveStatus(sub) === "active" ? (sub?.plan ?? "free") : "free";
-  const planLabel = planId === "free" ? "Gratuit" : PLANS[planId].name.replace(/^NOXIA\s+/, "");
+  const planLabel = planId === "free" ? "Gratuit" : PLANS[planId].name.replace(/^GLADYS\s+/, "");
   const [{ data: prefs }, { data: convs }] = await Promise.all([
     supabase.from("user_preferences").select("theme").eq("user_id", user.id).maybeSingle(),
     supabase.from("agent_conversations").select("id,title,last_message").eq("user_id", user.id).eq("status", "active").order("last_message_at", { ascending: false }).limit(30),
