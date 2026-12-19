@@ -2,7 +2,7 @@ import type { NavItem } from "@/types";
 export const site = { name:"GLADYS AI", slogan:"Imaginez. Créez. Innovez." };
 export const mainNav: NavItem[] = [
   { label:"Accueil", href:"/#accueil" }, { label:"Fonctionnalités", href:"/#fonctionnalites" },
-  { label:"GLADYS", href:"/#noxia" }, { label:"Tarifs", href:"/pricing" }, { label:"Connexion", href:"/login" },
+  { label:"GLADYS", href:"/#accueil" }, { label:"Tarifs", href:"/pricing" }, { label:"Connexion", href:"/login" },
 ];
 export const footerLinks: NavItem[] = [
   ...mainNav.slice(0,4), { label:"Conditions", href:"#" }, { label:"Confidentialité", href:"#" }, { label:"Contact", href:"/contact" },
