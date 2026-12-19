@@ -83,7 +83,7 @@ export function NoxiaVoiceControls({
     try {
       const form = new FormData();
       const extension = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
-      form.append("file", blob, `noxia-voice.${extension}`);
+      form.append("file", blob, `gladys-voice.${extension}`);
       const r = await fetch("/api/voice/transcribe", { method: "POST", body: form, signal: controller.signal });
       const j = await r.json().catch(() => null);
       if (!r.ok) throw new Error(typeof j?.error === "string" ? j.error : "La transcription a échoué.");
@@ -315,7 +315,7 @@ export function NoxiaVoiceControls({
 
   return <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 backdrop-blur-md">
     {voiceMode && (
-      <div role="dialog" aria-label="Conversation vocale NOXIA" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-[#05050d]/85 p-6 backdrop-blur-md">
+      <div role="dialog" aria-label="Conversation vocale GLADYS" className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-[#05050d]/85 p-6 backdrop-blur-md">
         <VoiceOrb state={state} levelRef={levelRef} size={280} />
         <p className="text-lg font-medium text-white" role="status">{state === "listening" ? "Je t'écoute…" : state === "transcribing" ? "Je comprends…" : state === "thinking" ? "Je réfléchis…" : state === "speaking" ? "GLADYS parle" : "Parle quand tu veux"}</p>
         <button type="button" onClick={toggleVoiceMode} className="min-h-11 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 text-sm font-semibold text-white">Terminer la conversation</button>
