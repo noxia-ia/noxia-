@@ -17,9 +17,9 @@ export function Hero() {
             <Button href="#fonctionnalites" variant="ghost">Découvrir GLADYS</Button>
           </div>
         </div>
-        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-noxia-violet/25 bg-noxia-night/80 shadow-noxia" aria-label="Concept visuel NOXIA">
+        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-noxia-violet/25 bg-noxia-night/80 shadow-noxia" aria-label="Concept visuel GLADYS AI">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_40%,rgba(155,77,255,.28),transparent_48%),radial-gradient(circle_at_35%_70%,rgba(25,191,255,.18),transparent_50%)]" />
-          <Image src="/brand/noxia-logo-concept.png" alt="Concept visuel du logo NOXIA AI" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-cover opacity-90 mix-blend-screen" />
+          <Image src="/brand/gladys-ai.svg" alt="Logo GLADYS AI" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-cover opacity-90 mix-blend-screen" />
           <div className="absolute inset-0 bg-gradient-to-t from-noxia-night via-transparent to-transparent" />
           <div className="absolute bottom-5 left-5 rounded-full border border-white/10 bg-black/35 px-4 py-2 text-xs text-noxia-silver backdrop-blur">Une IA proche de l’humain</div>
         </div>
