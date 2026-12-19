@@ -44,5 +44,8 @@ jobs:
       - name: Responsive contract
         run: node tests/responsive-contract.test.mjs
 
+      - name: GLADYS theme contract
+        run: node tests/gladys-themes-contract.test.mjs
+
       - name: Production build
         run: npm run build
