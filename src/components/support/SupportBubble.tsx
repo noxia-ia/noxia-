@@ -78,7 +78,7 @@ export function SupportBubble() {
       {open && (
         <section role="dialog" aria-label="Support et partenariats" className={`absolute ${below ? "top-[calc(100%+12px)]" : "bottom-[calc(100%+12px)]"} ${alignRight ? "right-0" : "left-0"} w-[min(92vw,22rem)] max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b0b14]/90 p-4 shadow-2xl shadow-purple-500/10 backdrop-blur-md`}>
           <div className="mb-3 flex items-start justify-between gap-3">
-            <div><h2 className="text-base font-semibold text-white">Support & Partenariats</h2><p className="text-xs text-white/60">Réponse rapide de l'équipe NOXIA.</p></div>
+            <div><h2 className="text-base font-semibold text-white">Support & Partenariats</h2><p className="text-xs text-white/60">Réponse rapide de l'équipe GLADYS AI.</p></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Fermer" className="grid h-9 w-9 place-items-center rounded-lg text-white/70 hover:bg-white/10">✕</button>
           </div>
           {state.ok ? <p role="status" className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3 text-sm text-emerald-200">{state.message}</p> : (
