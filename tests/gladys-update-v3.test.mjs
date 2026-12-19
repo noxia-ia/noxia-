@@ -54,8 +54,8 @@ const img = read("src/lib/ai/providers/image/pollinations.ts");
 assert.match(img, /optimizeImagePrompt/); assert.match(img, /enhance: "false"/); assert.match(img, /Authorization: `Bearer/);
 
 // 6) Orbe vocale + design verre.
-assert.match(read("src/components/voice/GladysVoiceControls.tsx"), /<VoiceOrb state=\{state\} levelRef=\{levelRef\}/);
-assert.match(read("src/components/voice/GladysVoiceControls.tsx"), /speechSynthesis/);
+assert.match(read("src/components/voice/NoxiaVoiceControls.tsx"), /<VoiceOrb state=\{state\} levelRef=\{levelRef\}/);
+assert.match(read("src/components/voice/NoxiaVoiceControls.tsx"), /speechSynthesis/);
 assert.match(read("src/styles/globals.css"), /\.nx-orb-core/);
 assert.match(read("src/styles/globals.css"), /rgba\(255,255,255,\.03\)/);
 assert.match(read("src/components/shell/AppShell.tsx"), /nx-ui2/);
