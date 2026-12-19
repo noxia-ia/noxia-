@@ -26,3 +26,5 @@ Aucun déploiement de production n'est effectué dans le cadre de cette migratio
 - Les chemins historiques des composants, les noms de migrations Supabase et les anciennes images restent présents volontairement tant que leurs références et leur historique n'ont pas été vérifiés.
 - Le renommage des tokens Tailwind `noxia-*` n'est pas encore effectué : il nécessite de migrer tous les usages JSX en même temps pour éviter de casser l'interface.
 - La branche de travail est toujours divergente de `main` (84 commits en avance, 28 en retard au dernier contrôle). Aucun merge ni déploiement n'a été effectué.
+
+- Le dernier usage visuel `shadow-noxia` du Hero a été remplacé par `shadow-gladys`. Les alias et sélecteurs CSS historiques encore présents sont conservés jusqu'à vérification de tous leurs consommateurs.

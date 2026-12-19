@@ -17,7 +17,7 @@ export function Hero() {
             <Button href="#fonctionnalites" variant="ghost">Découvrir GLADYS</Button>
           </div>
         </div>
-        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-gladys-violet/25 bg-gladys-night/80 shadow-noxia" aria-label="Concept visuel GLADYS AI">
+        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-gladys-violet/25 bg-gladys-night/80 shadow-gladys" aria-label="Concept visuel GLADYS AI">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_40%,rgba(155,77,255,.28),transparent_48%),radial-gradient(circle_at_35%_70%,rgba(25,191,255,.18),transparent_50%)]" />
           <Image src="/brand/gladys-ai.svg" alt="Logo GLADYS AI" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-cover opacity-90 mix-blend-screen" />
           <div className="absolute inset-0 bg-gradient-to-t from-gladys-night via-transparent to-transparent" />
