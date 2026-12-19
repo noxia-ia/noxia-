@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { NOXIA_IDENTITY_BLOCK, NOXIA_CREATOR } from "../src/lib/ai/identity.ts";
+import { GLADYS_IDENTITY_BLOCK, GLADYS_CREATOR } from "../src/lib/ai/identity.ts";
 import { parseSupportTicket } from "../src/lib/support-ticket.ts";
 import { signJobBody, verifyJobSignature } from "../src/lib/jobs/sign.ts";
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 // 1) Identité : créateur, pseudos, origine, anniversaire ; communiqués seulement sur demande.
-for (const s of ["LYJC", "Zapparroo", "Dr Dark", "Togo", "23 octobre"]) assert.ok(NOXIA_IDENTITY_BLOCK.includes(s), `identité : ${s}`);
-assert.match(NOXIA_IDENTITY_BLOCK, /UNIQUEMENT lorsque l'utilisateur demande/);
-assert.equal(NOXIA_CREATOR.origin, "Togo");
-assert.match(read("src/lib/ai/providers/agents/shared.ts"), /NOXIA_IDENTITY_BLOCK/);
+for (const s of ["LYJC", "Zapparroo", "Dr Dark", "Togo", "23 octobre"]) assert.ok(GLADYS_IDENTITY_BLOCK.includes(s), `identité : ${s}`);
+assert.match(GLADYS_IDENTITY_BLOCK, /UNIQUEMENT lorsque l'utilisateur demande/);
+assert.equal(GLADYS_CREATOR.origin, "Togo");
+assert.match(read("src/lib/ai/providers/agents/shared.ts"), /GLADYS_IDENTITY_BLOCK/);
 
 // 2) Support : validation des tickets.
 const fd = o => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
@@ -48,7 +48,7 @@ assert.match(pol, /video-render-background/); assert.match(pol, /async getJob\(/
 assert.match(read("src/lib/providers/register.ts"), /id: "pollinations", name: "Pollinations", module: "video"[^\n]*supportsAsync: true, supportsPolling: true/);
 assert.match(read("src/components/video/VideoHistory.tsx"), /setInterval/);
 
-// 5) Image Pollinations : enregistrée, avec le Prompt Enhancer NOXIA et sans double enrichissement.
+// 5) Image Pollinations : enregistrée, avec le Prompt Enhancer GLADYS et sans double enrichissement.
 assert.match(read("src/lib/providers/register.ts"), /id: "pollinations", name: "Pollinations \(image\)", module: "image"/);
 const img = read("src/lib/ai/providers/image/pollinations.ts");
 assert.match(img, /optimizeImagePrompt/); assert.match(img, /enhance: "false"/); assert.match(img, /Authorization: `Bearer/);
