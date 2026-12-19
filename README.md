@@ -1,66 +1,55 @@
-# NOXIA — Livrable fusionné (fichiers + admin ZK + NSFW/marketing + menus)
+# GLADYS AI
 
-Ce ZIP regroupe (admin-dash + filegen + menus) :
+GLADYS AI est une application d’intelligence artificielle avec une interface de conversation, des outils de création multimédia, un espace utilisateur et une console d’administration.
 
-0. **Menus chat** (AttachMenu, ChatOptionsMenu, HomeChat, Icon, useDismiss, globals.css, package.json)
+## Stack technique
 
-1. **Analyse & génération de fichiers** (PDF / ZIP / RAR → digest IA ; génération ZIP/PDF téléchargeables)
-2. **Dashboard admin Zero-Knowledge** (stats macro, moteurs médias, compteur public d'inscrits)
-3. **NSFW & analytics marketing** (garde-fous âge, ROI / CAC / conversions par source)
+- Next.js 15, React 19 et TypeScript
+- Supabase pour l’authentification, les données applicatives et les migrations SQL
+- Cloudflare Workers avec OpenNext pour l’hébergement
+- Cloudflare R2 pour le stockage des médias et fichiers générés
+- Tests automatisés Node.js
 
-## Conflit résolu à la fusion
+## Démarrage local
 
-`src/lib/attachments/client.ts` existait en 2 versions (filegen / menus). Version retenue : **filegen** (`SERVER_SUPPORT.pdf/rar = true`, cohérent avec le serveur), avec `export` ajouté sur `crc32` (utilisé par `tests/attachments-client.test.mjs`). Le test a été mis à jour (PDF/RAR = true).
+Prérequis : Node.js 22.7 ou supérieur.
+
+```bash
+npm install
+cp .dev.vars.example .dev.vars
+npm run dev
+```
+
+Renseigner les variables nécessaires dans `.dev.vars` avant de tester les fonctionnalités connectées.
+
+## Vérifications
+
+```bash
+npm run typecheck
+npm run build
+npm run test:all
+```
+
+Certains tests nécessitent des variables d’environnement ou des services externes configurés.
+
+## Déploiement Cloudflare
+
+La configuration OpenNext/Workers est définie dans `wrangler.jsonc`. Consulter [docs/DEPLOY_CLOUDFLARE.md](docs/DEPLOY_CLOUDFLARE.md) avant tout déploiement.
+
+**Important :** le nom technique du Worker Cloudflare peut rester différent du nom commercial GLADYS. Ne pas le renommer sans vérifier le Worker déjà déployé et ses liaisons.
+
+## Données et médias
+
+- Supabase conserve l’authentification, les données applicatives et l’historique des migrations.
+- Cloudflare R2 est destiné aux médias et fichiers.
+- Ne pas supprimer, réécrire ou réordonner les migrations Supabase historiques dans le cadre d’un changement de marque.
 
 ## Structure
 
-```
-src/components/chat/     # AttachMenu, ChatOptionsMenu, HomeChat, Icon
-src/hooks/               # useDismiss
-src/styles/globals.css
-src/lib/attachments/     # sniff, pdf, rar, zip, service, generate, protocol IA
-src/lib/admin/           # analytics, nsfw, marketing
-src/app/api/chat/        # attachments + generated download
-src/app/api/public/      # signup-count
-src/app/admin/           # analytics, nsfw, marketing pages
-src/components/landing/  # PublicSignupCounter
-supabase/migrations/
-  0052_chat_files_pdf_rar_generated.sql
-  0053_admin_zk_analytics_nsfw_marketing.sql
-docs/
-tests/
-```
-
-## Installation rapide
-
-1. Exécuter les migrations SQL **dans l'ordre** (0052 puis 0053) dans Supabase SQL Editor.
-2. Copier les dossiers `src/`, `supabase/`, `docs/`, `tests/` dans le repo NOXIA.
-3. Voir les guides d'intégration :
-   - `docs/FILE_ANALYSIS_AND_GENERATION.md`
-   - `docs/ADMIN_ZK_DASHBOARD.md`
-4. Nav admin : ajouter les liens `/admin/nsfw` et `/admin/marketing`.
-5. Env : `CHAT_ATTACHMENTS_ENABLED=true`
-
-## Points d'intégration code
-
-### Fichiers (point 4)
-Dans `sendAgentMessageAction`, après la réponse IA :
-```ts
-import { processAiGeneratedFiles } from "@/lib/attachments/process-ai-files";
-const finalText = await processAiGeneratedFiles(user.id, rawAssistantText);
-```
-
-### Compteur public (point 5)
-```tsx
-import { PublicSignupCounter } from "@/components/landing/PublicSignupCounter";
-<PublicSignupCounter />
-```
-
-### Checkout NSFW (point 6)
-```ts
-const { data } = await supabase.rpc("user_payment_eligibility");
-```
-
-
-Aucune nouvelle dépendance npm.
-
+- `src/app/` : routes et pages Next.js
+- `src/components/` : composants d’interface
+- `src/lib/` : logique métier et intégrations
+- `public/brand/` : ressources visuelles de la marque
+- `supabase/migrations/` : migrations SQL historiques
+- `tests/` : tests automatisés
+- `docs/` : documentation technique
