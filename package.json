@@ -17,7 +17,6 @@
     "test:campaign-activation-watch-only": "node --experimental-strip-types --no-warnings ./tests/campaign-activation-watch-only.test.mjs",
     "test:ads-ticker-stats": "node --experimental-strip-types --no-warnings ./tests/ads-ticker-stats.test.mjs",
     "test:chat-image-voice-bubble": "node --experimental-strip-types --no-warnings ./tests/chat-image-voice-bubble.test.mjs",
-    "test:noxia-update-v3": "node --experimental-strip-types --no-warnings ./tests/noxia-update-v3.test.mjs",
     "test:credit-economy-v2": "node --experimental-strip-types --no-warnings ./tests/credit-economy-v2.test.mjs",
     "test:attachments-sniff-pdf": "node --experimental-strip-types --no-warnings ./tests/attachments-sniff-pdf.test.mjs",
     "test:attachments-client": "node --experimental-strip-types --no-warnings ./tests/attachments-client.test.mjs",
@@ -57,7 +56,7 @@
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "test:account-deletion-security": "node tests/account-deletion-security.test.mjs",
-    "test:gladys-update-v3": "node --experimental-strip-types --no-warnings ./tests/noxia-update-v3.test.mjs"
+    "test:gladys-update-v3": "node --experimental-strip-types --no-warnings ./tests/gladys-update-v3.test.mjs"
   },
   "dependencies": {
     "@fal-ai/client": "^1.10.1",
