@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "GLADYS AI, une intelligence artificielle bienveillante et à l'écoute.",
 };
 // Applique le thème clair AVANT l'affichage (pas de flash). Sombre par défaut. Le choix est mémorisé dans ce navigateur.
-const themeInit = `(function(){try{if(localStorage.getItem("noxia-theme")==="light"){document.documentElement.classList.add("noxia-theme-light")}}catch(e){}})();`;
+const themeInit = `(function(){try{if(localStorage.getItem("gladys-theme")==="light"){document.documentElement.classList.add("gladys-theme-light")}}catch(e){}})();`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="fr" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head><body>{children}<SupportBubble /></body></html>;
 }
