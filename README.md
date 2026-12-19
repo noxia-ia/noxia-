@@ -1,4 +1,4 @@
-# NOXIA — Livrable fusionné (fichiers + admin ZK + NSFW/marketing + menus)
+# GLADYS AI — Livrable fusionné (fichiers + admin ZK + NSFW/marketing + menus)
 
 Ce ZIP regroupe (admin-dash + filegen + menus) :
 
@@ -34,7 +34,7 @@ tests/
 ## Installation rapide
 
 1. Exécuter les migrations SQL **dans l'ordre** (0052 puis 0053) dans Supabase SQL Editor.
-2. Copier les dossiers `src/`, `supabase/`, `docs/`, `tests/` dans le repo NOXIA.
+2. Copier les dossiers `src/`, `supabase/`, `docs/`, `tests/` dans le dépôt GLADYS AI.
 3. Voir les guides d'intégration :
    - `docs/FILE_ANALYSIS_AND_GENERATION.md`
    - `docs/ADMIN_ZK_DASHBOARD.md`
