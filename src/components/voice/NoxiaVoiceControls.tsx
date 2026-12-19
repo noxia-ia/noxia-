@@ -336,3 +336,6 @@ export function NoxiaVoiceControls({
     {notice && <span role="alert" className="text-xs text-amber-300">{notice}</span>}
   </div>;
 }
+
+/** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
+export const GladysVoiceControls = NoxiaVoiceControls;
