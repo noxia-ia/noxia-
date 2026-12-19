@@ -330,9 +330,9 @@ export function NoxiaVoiceControls({
       </button>
       {state === "listening" && <span className="text-xs text-violet-300" role="status">GLADYS t’écoute…</span>}
       {state === "thinking" && <span className="text-xs text-violet-300" role="status">GLADYS prépare sa réponse…</span>}
-      {!supported && <span className="text-xs text-noxia-ash">Ce navigateur ne prend pas en charge la capture microphone serveur requise par NOXIA.</span>}
+      {!supported && <span className="text-xs text-noxia-ash">Ce navigateur ne prend pas en charge la capture microphone serveur requise par GLADYS.</span>}
     </div>
-    {voiceMode && <p className="text-xs text-noxia-ash" role="status">Mode vocal mains libres : parle après le signal d’écoute, le le silence peut terminer automatiquement la capture, puis NOXIA transcrit, répond et parle. Une capture est limitée à 30 secondes et chaque transcription serveur consomme le crédit vocal correspondant.</p>}
+    {voiceMode && <p className="text-xs text-noxia-ash" role="status">Mode vocal mains libres : parle après le signal d’écoute, le le silence peut terminer automatiquement la capture, puis GLADYS transcrit, répond et parle. Une capture est limitée à 30 secondes et chaque transcription serveur consomme le crédit vocal correspondant.</p>}
     {notice && <span role="alert" className="text-xs text-amber-300">{notice}</span>}
   </div>;
 }
