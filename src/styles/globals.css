@@ -45,7 +45,7 @@ body{background:#050812;color:#eef2f8}
 .noxia-topbar{height:84px;display:flex;align-items:center;gap:28px;padding:0 24px;border-bottom:1px solid rgba(132,150,190,.16);background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);backdrop-filter:blur(18px);position:sticky;top:0;z-index:40;transition:border-color .2s,box-shadow .2s,transform .2s}
 .noxia-topbar-logo{width:250px;flex:none}
 .noxia-logo{display:flex;align-items:center;width:max-content}
-.noxia-logo-image{height:74px;width:auto;object-fit:contain}
+.noxia-logo-image{height:68px;width:auto;max-width:100%;object-fit:contain}
 .noxia-search{height:48px;max-width:700px;flex:1;display:flex;align-items:center;gap:12px;padding:0 18px;border:1px solid rgba(104,139,211,.45);border-radius:999px;background:rgba(11,20,43,.78);color:#9ba7c2;box-shadow:inset 0 1px rgba(255,255,255,.03),0 0 18px rgba(63,90,255,.12)}
 .noxia-search input{width:100%;border:0;outline:0;background:transparent;color:#e8ecf5;font-size:14px}
 .noxia-search input::placeholder{color:#8a95ad}
@@ -563,3 +563,7 @@ html:not(.gladys-theme-light) .nx-ui2 .nx-send:not(:disabled):active{transform:s
 @media(prefers-reduced-motion:reduce){
   .nx-panel,.nx-chip,.nx-new-chat{transition:none!important}
 }
+
+
+/* Logo officiel GLADYS : proportions adaptées aux petits écrans. */
+@media (max-width:767px){.noxia-logo-image{height:58px}.noxia-topbar-logo{width:auto;max-width:132px}.noxia-intro__logo-wrap{width:min(88vw,420px)}.noxia-intro__logo{mix-blend-mode:normal}}
