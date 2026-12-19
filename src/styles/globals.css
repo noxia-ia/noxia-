@@ -240,8 +240,8 @@ body{background:#050812;color:#eef2f8}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-dashboard .gladys-credit-card,
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-dashboard .gladys-bonus-card{background:linear-gradient(160deg,#fff,#eef4ff)}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell .noxia-silver{color:#172033}
-:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell section.bg-noxia-night,.gladys-app-shell section.bg-gladys-night,
-:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell .bg-noxia-night,.gladys-app-shell .bg-gladys-night{background:#fff!important}
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell section.bg-noxia-night,:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell section.bg-gladys-night,
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell .bg-noxia-night,:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell .bg-gladys-night{background:#fff!important}
 
 
 /* ===== NOXIA — nouvelle structure : la discussion d'abord ===== */
@@ -346,9 +346,9 @@ body{background:#050812;color:#eef2f8}
 
 /* Thème clair : les pages construites avec les classes Tailwind NOXIA (formulaires, admin, outils) restent lisibles */
 :is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night,:is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night\/90,:is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night\/85{background-color:#fff!important}
-:is(.noxia-theme-light,.gladys-theme-light) .text-noxia-silver,.text-gladys-silver{color:#172033}
-:is(.noxia-theme-light,.gladys-theme-light) .text-noxia-ash,.text-gladys-ash{color:#566480}
-:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\/10,.border-gladys-silver\/10,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\/15,.border-gladys-silver\/15,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\/20,.border-gladys-silver\/20,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\/30,.border-gladys-silver\/30{border-color:rgba(52,76,120,.22)}
+:is(.noxia-theme-light,.gladys-theme-light) .text-noxia-silver,:is(.noxia-theme-light,.gladys-theme-light) .text-gladys-silver{color:#172033}
+:is(.noxia-theme-light,.gladys-theme-light) .text-noxia-ash,:is(.noxia-theme-light,.gladys-theme-light) .text-gladys-ash{color:#566480}
+:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\\/10,:is(.noxia-theme-light,.gladys-theme-light) .border-gladys-silver\\/10,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\\/15,:is(.noxia-theme-light,.gladys-theme-light) .border-gladys-silver\\/15,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\\/20,:is(.noxia-theme-light,.gladys-theme-light) .border-gladys-silver\\/20,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\\/30,:is(.noxia-theme-light,.gladys-theme-light) .border-gladys-silver\\/30{border-color:rgba(52,76,120,.22)}
 :is(.noxia-theme-light,.gladys-theme-light) a.hover\:text-white:hover:not([class*="bg-noxia-violet"]),:is(.noxia-theme-light,.gladys-theme-light) .hover\:text-white:hover:not([class*="bg-"]){color:#172033}
 :is(.noxia-theme-light,.gladys-theme-light) .text-amber-400{color:#a15c00}
 
