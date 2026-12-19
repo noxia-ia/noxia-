@@ -1,1 +1,3 @@
-Placez ici le logo : public/brand/logo.svg (ou .png), puis modifiez src/components/ui/Logo.tsx.
+Ressources visuelles de GLADYS AI.
+
+Le logo principal est stocké dans ce dossier. Le composant d’interface correspondant est src/components/ui/Logo.tsx.

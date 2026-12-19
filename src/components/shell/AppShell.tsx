@@ -49,7 +49,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
 
   return (
     <div className="nx-shell lg:flex">
-      <a href="#noxia-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-md focus:bg-noxia-night focus:px-4 focus:py-3 focus:text-sm focus:text-white">Aller au contenu</a>
+      <a href="#gladys-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-md focus:bg-noxia-night focus:px-4 focus:py-3 focus:text-sm focus:text-white">Aller au contenu</a>
       {open && <button type="button" className="nx-overlay" aria-label="Fermer le menu" onClick={() => setOpen(false)} />}
 
       <aside ref={panel} id="nx-panel" className={`nx-panel ${open ? "is-open" : ""}`} aria-label="Menu principal">
@@ -78,7 +78,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
 
         <Link href="/dashboard/abonnements" className="nx-premium"><Icon name="crown" size={18} /><span><b>GLADYS Premium</b><small>Plus de crédits et de puissance</small></span></Link>
         <div className="nx-panel-foot">
-          <Link href="/dashboard/settings" className="nx-who"><span className="noxia-avatar" aria-hidden>{initial}</span><span className="nx-who-text"><strong>{name}</strong><small>{planLabel}</small></span></Link>
+          <Link href="/dashboard/settings" className="nx-who"><span className="gladys-avatar" aria-hidden>{initial}</span><span className="nx-who-text"><strong>{name}</strong><small>{planLabel}</small></span></Link>
           <SignOutButton />
         </div>
       </aside>
@@ -90,10 +90,10 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
           <div className="nx-topbar-right">
             <Link href="/dashboard/credits" className="nx-credits" aria-label="Mes crédits"><Icon name="coin" size={16} /><LiveCreditBalance userId={userId} initialCredits={credits} /></Link>
             <ThemeToggle persist />
-            <Link href="/dashboard/settings" className="noxia-avatar nx-avatar-link" aria-label="Mon profil">{initial}</Link>
+            <Link href="/dashboard/settings" className="gladys-avatar nx-avatar-link" aria-label="Mon profil">{initial}</Link>
           </div>
         </header>
-        <div className="nx-scroll"><div id="noxia-main" className={GLASS_ROUTES.some(r => pathname === r || pathname.startsWith(`${r}/`)) ? "nx-ui2" : undefined}>{children}</div>
+        <div className="nx-scroll"><div id="gladys-main" className={GLASS_ROUTES.some(r => pathname === r || pathname.startsWith(`${r}/`)) ? "nx-ui2" : undefined}>{children}</div>
           {pathname !== "/dashboard" && <p className="nx-legal">GLADYS AI est réservé aux 15 ans et plus. Contenus sexuels, impliquant des mineurs ou des personnes réelles sans leur accord : interdits.</p>}
         </div>
       </div>

@@ -1,54 +1,43 @@
-# Déployer NOXIA sur Cloudflare (Workers + OpenNext)
+# Déployer GLADYS AI sur Cloudflare (Workers + OpenNext)
 
 ## 0. À savoir avant de commencer
-- **Formule Cloudflare : Workers Paid (≈ 5 $/mois) en pratique obligatoire.** À ma connaissance, la formule gratuite limite le temps de calcul à 10 ms par requête et la taille du Worker à 3 Mo compressés, ce qui est trop juste pour une application Next.js avec rendu serveur. Vérifie les limites actuelles sur developers.cloudflare.com/workers/platform/limits.
-- **Node 20 ou plus** (Codespaces : `node -v`).
-- **Vidéo** : la fonction de fond Netlify (`netlify/functions`) n'existe pas sur Cloudflare. Sans la variable `NOXIA_JOB_SECRET`, la vidéo repasse automatiquement en mode synchrone : elle fonctionne tant que la page reste ouverte pendant la création. La version en tâche de fond pour Cloudflare (Queues) n'est pas faite.
-- **Non testé** : cette configuration suit la documentation officielle OpenNext/Cloudflare, mais je n'ai pas pu déployer NOXIA sur Cloudflare depuis mon environnement. Le premier déploiement est le vrai test.
 
-## 1. Installer les outils (une seule fois, dans le dossier du projet)
-```
-npm i -D @opennextjs/cloudflare@latest wrangler@latest
-npm pkg set scripts.cf:preview="opennextjs-cloudflare build && opennextjs-cloudflare preview"
-npm pkg set scripts.cf:deploy="opennextjs-cloudflare build && opennextjs-cloudflare deploy"
-```
-Ces commandes ajoutent les deux paquets et deux scripts sans toucher au reste de `package.json`.
+- Vérifie les limites et tarifs Cloudflare Workers en vigueur avant de choisir une formule.
+- Utilise Node.js 22.7 ou supérieur, conformément au champ `engines` de `package.json`.
+- La fonction vidéo historique sous `netlify/functions` n'est pas automatiquement exécutée par Cloudflare Workers. Le traitement vidéo en arrière-plan doit être validé séparément avant migration.
+- Cette configuration doit être testée avec un déploiement de prévisualisation avant toute mise en production.
 
-## 2. Vérifier en local
-```
+**Nom du Worker :** `wrangler.jsonc` contient encore l’identifiant technique historique `noxia`. Il est volontairement conservé pour éviter de créer un nouveau Worker ou de rompre les liaisons existantes. Le nom visible de l’application est GLADYS AI. Ne change pas le champ `name` sans vérifier le Worker existant dans le tableau de bord Cloudflare.
+
+## 1. Installer et vérifier
+
+```bash
+npm install
 npm run typecheck
 npm run cf:preview
 ```
-(`cf:preview` lit `.dev.vars` : copie `.dev.vars.example` en `.dev.vars` et remplis-le.)
 
-## 3A. Déployer depuis Cloudflare, sans rien compiler chez toi (recommandé)
-1. dash.cloudflare.com > **Workers & Pages** > **Create** > **Import a repository** > choisis ton dépôt GitHub.
-2. Nom du projet : `noxia` (doit être identique à `name` dans `wrangler.jsonc`).
-3. **Build command** : `npx opennextjs-cloudflare build`
-4. **Deploy command** : `npx wrangler deploy`
-5. **Build variables** (Settings > Build > Variables) : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Les variables `NEXT_PUBLIC_…` sont intégrées au code **à la compilation** : elles doivent exister ici, pas seulement à l'exécution.
-6. **Variables and Secrets** (Settings > Variables and Secrets) : toutes les autres du fichier `.dev.vars.example` (clés en « Secret »).
+Copie `.dev.vars.example` vers `.dev.vars` et renseigne les variables nécessaires à l’environnement local.
 
-## 3B. Déployer depuis ton terminal
-```
-npx wrangler login
-npm run cf:deploy
-```
-Dans un Codespace, `wrangler login` ne peut pas ouvrir de navigateur : crée plutôt un jeton API (Cloudflare > My Profile > API Tokens > modèle « Edit Cloudflare Workers »), puis :
-```
-export CLOUDFLARE_API_TOKEN=...
-export CLOUDFLARE_ACCOUNT_ID=...
-npm run cf:deploy
-```
-Ajoute les secrets un par un : `npx wrangler secret put SUPABASE_SECRET_KEY`, etc.
+## 2. Déployer depuis Cloudflare
 
-## 4. Après le premier déploiement (indispensable)
-Ton site a une nouvelle adresse (`https://noxia.<ton-compte>.workers.dev`).
-- **Supabase > Authentication > URL Configuration** : mets cette adresse dans « Site URL » et ajoute-la aux « Redirect URLs ». Sans ça, la connexion et la confirmation d'e-mail échouent.
-- Vérifie : connexion, image, envoi d'un fichier, bulle de support.
+1. Ouvre Cloudflare Dashboard > Workers & Pages.
+2. Sélectionne le Worker existant ou importe le dépôt GitHub si c’est un premier déploiement.
+3. Build command : `npx opennextjs-cloudflare build`.
+4. Deploy command : `npx wrangler deploy`.
+5. Configure les variables publiques Supabase au moment du build.
+6. Configure les autres clés comme secrets Cloudflare, jamais dans le dépôt Git.
 
-## 5. Si quelque chose échoue
-- « No such module / node: » : vérifie `compatibility_flags` dans `wrangler.jsonc`.
-- Erreur 1102 (limite de calcul) ou taille dépassée : formule Workers Paid.
-- Logo ou images cassés : supprime le bloc `images` de `wrangler.jsonc`, ou mets `images: { unoptimized: true }` dans `next.config.mjs`.
-- Copie le message d'erreur complet : ne le résume pas.
+## 3. Stockage
+
+- Les médias, images et fichiers générés doivent utiliser Cloudflare R2.
+- Supabase reste utilisé pour l’authentification et les données applicatives.
+- Ne pas déplacer les migrations SQL ni supprimer les tables historiques pendant le changement de marque.
+
+## 4. Après déploiement
+
+Vérifie au minimum : connexion, redirections d’authentification Supabase, affichage du logo, téléversement et lecture des médias R2, génération et téléchargement de fichiers, ainsi que la bulle de support.
+
+## 5. En cas d’échec
+
+Conserve le message d’erreur complet et les journaux du déploiement. Ne modifie pas les secrets ou les ressources de production à l’aveugle.

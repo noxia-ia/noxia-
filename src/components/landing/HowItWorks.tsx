@@ -1,4 +1,4 @@
-const steps = ["Choisis ce dont tu as besoin","Explique simplement ce que tu veux faire","Laisse NOXIA t’accompagner"];
+const steps = ["Choisis ce dont tu as besoin","Explique simplement ce que tu veux faire","Laisse GLADYS t’accompagner"];
 export function HowItWorks() {
   return (
     <section id="tarifs" className="mx-auto max-w-6xl px-5 py-20">

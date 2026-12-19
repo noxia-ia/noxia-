@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/auth";
-import { NoxiaAdminCampaignPanel } from "@/components/NoxiaAdminCampaignPanel";
+import { GladysAdminCampaignPanel } from "@/components/GladysAdminCampaignPanel";
 import { rowToConfig, type CampaignRow } from "@/lib/admin/campaign-types";
 import { internalVerifierEnabled } from "@/lib/campaigns/registry";
 import { saveCampaignAction, setCampaignStatusAction } from "./actions";
@@ -18,7 +18,7 @@ export default async function AdminCampaignsPage() {
         La récompense Phase 1 dépend uniquement du visionnage complet validé côté serveur. Les colonnes d’action sociales historiques restent conservées pour compatibilité.
       </p>
       <div className="mt-6">
-        <NoxiaAdminCampaignPanel initialCampaigns={(data ?? []).map(rowToConfig)} onSave={saveCampaignAction} onStatusChange={setCampaignStatusAction} />
+        <GladysAdminCampaignPanel initialCampaigns={(data ?? []).map(rowToConfig)} onSave={saveCampaignAction} onStatusChange={setCampaignStatusAction} />
       </div>
     </>
   );

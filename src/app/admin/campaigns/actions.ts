@@ -5,7 +5,7 @@ import { UUID_RE } from "@/lib/validation";
 import { validateCampaign } from "@/lib/admin/campaign-types";
 import type { CampaignConfig, CampaignStatus } from "@/lib/admin/campaign-types";
 import { getVerificationRegistry, providerForPlatform } from "@/lib/campaigns/registry";
-import type { AdminResult } from "@/components/NoxiaAdminCampaignPanel";
+import type { AdminResult } from "@/components/GladysAdminCampaignPanel";
 
 const STATUSES: CampaignStatus[] = ["draft", "active", "paused", "ended"];
 const PLATFORMS = ["tiktok", "youtube", "instagram", "facebook", "other"];
