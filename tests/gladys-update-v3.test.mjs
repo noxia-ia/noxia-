@@ -59,4 +59,4 @@ assert.match(read("src/components/voice/NoxiaVoiceControls.tsx"), /speechSynthes
 assert.match(read("src/styles/globals.css"), /\.nx-orb-core/);
 assert.match(read("src/styles/globals.css"), /rgba\(255,255,255,\.03\)/);
 assert.match(read("src/components/shell/AppShell.tsx"), /nx-ui2/);
-console.log("noxia-update-v3: OK");
+console.log("gladys-update-v3: OK");
