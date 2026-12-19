@@ -1,5 +1,5 @@
 {
-  // Configuration Cloudflare Workers pour NOXIA (adaptateur OpenNext). Le nom doit être identique à celui du projet dans Cloudflare : « noxia ».
+  // Configuration Cloudflare Workers pour GLADYS AI (adaptateur OpenNext). Le nom doit être identique à celui du projet dans Cloudflare : « gladys-ai ».
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "noxia",
   "main": ".open-next/worker.js",
