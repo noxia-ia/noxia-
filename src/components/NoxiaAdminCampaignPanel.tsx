@@ -117,3 +117,6 @@ export function NoxiaAdminCampaignPanel({ initialCampaigns = [], onSave, onStatu
     </div>
   );
 }
+
+/** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
+export const GladysAdminCampaignPanel = NoxiaAdminCampaignPanel;
