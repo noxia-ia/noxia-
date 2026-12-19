@@ -54,7 +54,7 @@ body{background:#050812;color:#eef2f8}
 .noxia-profile-menu{position:relative}
 .noxia-profile{display:flex;align-items:center;gap:10px;padding-left:18px;border-left:1px solid rgba(132,150,190,.18);cursor:pointer;list-style:none;color:#9ba7c2}
 .noxia-profile::-webkit-details-marker{display:none}
-.noxia-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#8b5cf6,#172c6b 70%);border:1px solid rgba(161,108,255,.55);box-shadow:0 0 20px rgba(103,63,255,.28);font-weight:700;color:#fff}
+.gladys-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#8b5cf6,#172c6b 70%);border:1px solid rgba(161,108,255,.55);box-shadow:0 0 20px rgba(103,63,255,.28);font-weight:700;color:#fff}
 .noxia-profile-text{min-width:80px;max-width:160px}
 .noxia-profile-text strong{font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .noxia-profile-text small{color:#9ba7c2;margin-top:2px}
