@@ -41,7 +41,7 @@ export default async function AdminAnalyticsPage() {
   const campaignUsers = campaignStats.reduce((sum, c) => sum + Number(c.claims || 0), 0);
   return <>
     <div className="flex flex-wrap items-end justify-between gap-3">
-      <div><h1 className="font-display text-3xl text-noxia-silver">Analytics NOXIA</h1><p className="mt-2 text-sm text-noxia-ash">Vue réservée à l’administration. Les répartitions d’audience sont agrégées et ne révèlent aucune donnée individuelle.</p></div>
+      <div><h1 className="font-display text-3xl text-noxia-silver">Analytics GLADYS</h1><p className="mt-2 text-sm text-noxia-ash">Vue réservée à l’administration. Les répartitions d’audience sont agrégées et ne révèlent aucune donnée individuelle.</p></div>
       <span className="rounded-sm border border-noxia-violet/30 bg-noxia-violet/10 px-3 py-2 text-xs text-noxia-silver">Admin uniquement</span>
     </div>
     <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
