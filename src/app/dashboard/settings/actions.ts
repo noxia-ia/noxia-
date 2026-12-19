@@ -12,6 +12,8 @@ export type SettingsState = { status: "idle" } | { status: "ok"; key: MessageKey
 
 export type UserPreferences = {
   theme: "dark" | "light" | "system";
+  brand_theme: "lavender" | "mint" | "sky";
+  dark_mode: boolean;
   notifications_enabled: boolean;
   voice_preset: "nova" | "calm" | "warm" | "energetic";
   voice_speed: number;
@@ -76,7 +78,10 @@ export async function savePreferencesAction(_prev: SettingsState, fd: FormData):
   const allowedThemes = ["dark", "light", "system"] as const;
   const allowedVoices = ["nova", "calm", "warm", "energetic"] as const;
   const allowedStyles = ["balanced", "concise", "creative", "professional", "friendly"] as const;
-  const theme = String(fd.get("theme") ?? "dark") as UserPreferences["theme"];
+  const theme = String(fd.get("theme") ?? "light") as UserPreferences["theme"];
+  const brand_theme = String(fd.get("brand_theme") ?? "lavender") as UserPreferences["brand_theme"];
+  const dark_mode = fd.get("dark_mode") === "on";
+  const locale = String(fd.get("locale") ?? "fr");
   const voice_preset = String(fd.get("voice_preset") ?? "nova") as UserPreferences["voice_preset"];
   const response_style = String(fd.get("response_style") ?? "balanced") as UserPreferences["response_style"];
   const voice_speed = Number(fd.get("voice_speed") ?? 1);
@@ -84,7 +89,7 @@ export async function savePreferencesAction(_prev: SettingsState, fd: FormData):
   const voice_autoplay = fd.get("voice_autoplay") === "on";
   const memory_enabled = fd.get("memory_enabled") === "on";
 
-  if (!allowedThemes.includes(theme) || !allowedVoices.includes(voice_preset) || !allowedStyles.includes(response_style) ||
+  if (!allowedThemes.includes(theme) || !["lavender","mint","sky"].includes(brand_theme) || !["fr","en"].includes(locale) || !allowedVoices.includes(voice_preset) || !allowedStyles.includes(response_style) ||
       !Number.isFinite(voice_speed) || voice_speed < 0.5 || voice_speed > 2) {
     return fail("Préférences invalides.");
   }
@@ -102,6 +107,8 @@ export async function savePreferencesAction(_prev: SettingsState, fd: FormData):
     console.error("savePreferencesAction failed", error.code);
     return failKey();
   }
+  const { error: appearanceError } = await supabase.from("user_preferences").upsert({ user_id: user.id, brand_theme, dark_mode, locale, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+  if (appearanceError) { console.error("save appearance preferences failed", appearanceError.code); return failKey(); }
   revalidatePath("/dashboard", "layout");
   revalidatePath("/dashboard/settings");
   return { status: "ok", key: "settings.preferencesSaved" };
