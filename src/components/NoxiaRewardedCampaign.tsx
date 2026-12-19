@@ -37,7 +37,7 @@ function youtubeEmbed(url: string): string | null {
   } catch { return null; }
 }
 
-export function NoxiaRewardedCampaign({ campaign, alreadyRewarded = false, start, heartbeat, complete, claim }: Props) {
+export function GladysRewardedCampaign({ campaign, alreadyRewarded = false, start, heartbeat, complete, claim }: Props) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>(alreadyRewarded ? "done" : "idle");
   const [remaining, setRemaining] = useState(campaign.durationSeconds);
@@ -102,7 +102,7 @@ export function NoxiaRewardedCampaign({ campaign, alreadyRewarded = false, start
 
   return (
     <section className="rounded-2xl border border-violet-400/20 bg-slate-950/90 p-5 text-white shadow-xl">
-      <p className="text-xs uppercase tracking-[0.2em] text-violet-300">NOXIA Reward · {campaign.platform}</p>
+      <p className="text-xs uppercase tracking-[0.2em] text-violet-300">GLADYS Reward · {campaign.platform}</p>
       <h3 className="mt-1 text-lg font-semibold">{campaign.title}</h3>
       <p className="mt-1 text-sm text-slate-300">+2 crédits · {campaign.durationSeconds}s · visionnage complet requis</p>
 
@@ -143,3 +143,7 @@ export function NoxiaRewardedCampaign({ campaign, alreadyRewarded = false, start
     </section>
   );
 }
+
+
+/** @deprecated Utiliser GladysRewardedCampaign. */
+export const NoxiaRewardedCampaign = GladysRewardedCampaign;
