@@ -1,6 +1,6 @@
-# NOXIA — mémoire contrôlée
+# GLADYS — mémoire contrôlée
 
-La mémoire NOXIA reste **explicite** : une information n'entre dans `agent_memories` que lorsque l'utilisateur demande de la mémoriser.
+La mémoire GLADYS reste **explicite** : une information n'entre dans `agent_memories` que lorsque l'utilisateur demande de la mémoriser.
 
 ## Contexte intelligent
 

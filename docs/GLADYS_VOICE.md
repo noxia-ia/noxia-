@@ -1,8 +1,8 @@
-# NOXIA Voice — conversation mains libres
+# GLADYS Voice — conversation mains libres
 
-La Voice NOXIA reste séparée de l'ASMR et utilise le pipeline serveur :
+La Voice GLADYS reste séparée de l'ASMR et utilise le pipeline serveur :
 
-`microphone → capture → STT serveur → conversation NOXIA → TTS serveur → lecture`
+`microphone → capture → STT serveur → conversation GLADYS → TTS serveur → lecture`
 
 ## Mode conversation vocale
 
@@ -12,7 +12,7 @@ Le bouton « Conversation vocale » active un mode mains libres lorsque `MediaRe
 - arrêt après environ 1,2 s de silence suivant le début de la parole ;
 - durée maximale d'une capture : 12 s ;
 - chaque capture est envoyée au endpoint STT serveur, donc la facturation/limite STT existante reste appliquée ;
-- après le TTS, la capture suivante est réarmée avec un court délai pour éviter de reprendre immédiatement la voix de NOXIA ;
+- après le TTS, la capture suivante est réarmée avec un court délai pour éviter de reprendre immédiatement la voix de GLADYS ;
 - désactiver le mode vocal arrête immédiatement capture et lecture.
 
 ## Sécurité
