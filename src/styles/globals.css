@@ -249,8 +249,8 @@ body{background:#050812;color:#eef2f8}
 :is(.noxia-theme-light,.gladys-theme-light){--nx-bg:#f4f6fb;--nx-panel:#ffffff;--nx-surface:#ffffff;--nx-surface-2:#e8edf9;--nx-line:rgba(52,76,120,.2);--nx-text:#172033;--nx-muted:#566480;--nx-hover:rgba(112,72,230,.1);--nx-danger:#c0283f}
 :is(.noxia-theme-light,.gladys-theme-light) body{background:var(--nx-bg);color:var(--nx-text)}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell{background:var(--nx-bg)}
-/* Le logo a un fond transparent pensé pour le sombre : en thème clair, il reste net dans un petit cadre sombre arrondi. */
-:is(.noxia-theme-light,.gladys-theme-light) .gladys-logo{background:#070d1c;border-radius:12px;padding:4px 12px}
+/* Le logo GLADYS reste transparent dans tous les thèmes. */
+.gladys-logo{background:transparent!important;border-radius:0!important;padding:0!important;}
 
 .nx-shell{height:100dvh;display:flex;background:var(--nx-bg);color:var(--nx-text)}
 .nx-shell a{text-decoration:none}
