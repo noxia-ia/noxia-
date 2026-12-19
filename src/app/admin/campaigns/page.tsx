@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/auth";
-import { NoxiaAdminCampaignPanel } from "@/components/GladysAdminCampaignPanel";
+import { GladysAdminCampaignPanel } from "@/components/GladysAdminCampaignPanel";
 import { rowToConfig, type CampaignRow } from "@/lib/admin/campaign-types";
 import { internalVerifierEnabled } from "@/lib/campaigns/registry";
 import { saveCampaignAction, setCampaignStatusAction } from "./actions";
