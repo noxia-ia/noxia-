@@ -8,7 +8,7 @@ export default async function SeriesPage() {
   const { data: episodes } = ids.length ? await supabase.from("series_episodes").select("id,series_id,season_number,episode_number,title,synopsis,status,generation_id").in("series_id", ids).eq("user_id", user.id).order("season_number").order("episode_number") : { data: [] };
   const { data: characters } = ids.length ? await supabase.from("series_characters").select("id,series_id,name,description,traits").in("series_id", ids).eq("user_id", user.id).order("created_at") : { data: [] };
   return <main className="mx-auto max-w-5xl p-5 md:p-10">
-    <h1 className="font-display text-3xl tracking-widest text-noxia-silver">NOXIA MINI-SERIES</h1>
+    <h1 className="font-display text-3xl tracking-widest text-noxia-silver">GLADYS MINI-SERIES</h1>
     <p className="mt-2 max-w-3xl text-noxia-ash">Crée des séries et dramas suivis dans le temps : personnages, bible, épisodes, saisons et continuité narrative restent attachés à ta série.</p>
     <p className="mt-4 inline-block rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Crédits disponibles : {profile?.credits ?? 0}</p>
     <section className="mt-8 rounded-md border border-noxia-silver/15 bg-noxia-night p-5">
@@ -33,7 +33,7 @@ export default async function SeriesPage() {
           {chars.length > 0 && <p className="mt-3 text-xs text-noxia-ash">Personnages : {chars.map(c => c.name).join(" · ")}</p>}
           <div className="mt-5 rounded-sm border border-noxia-violet/20 bg-noxia-violet/5 p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div><h3 className="text-sm font-medium text-noxia-silver">Planifier une saison avec NOXIA</h3><p className="mt-1 text-xs text-noxia-ash">Crée automatiquement les synopsis et notes de continuité des épisodes manquants. Les épisodes restent en brouillon jusqu’à leur génération vidéo.</p></div>
+              <div><h3 className="text-sm font-medium text-noxia-silver">Planifier une saison avec GLADYS</h3><p className="mt-1 text-xs text-noxia-ash">Crée automatiquement les synopsis et notes de continuité des épisodes manquants. Les épisodes restent en brouillon jusqu’à leur génération vidéo.</p></div>
               <span className="text-xs text-noxia-ash">0 crédit (quota de messages)</span>
             </div>
             <form action={async (fd: FormData) => { "use server"; await planSeasonAction(fd); }} className="mt-3 grid gap-2 sm:grid-cols-[100px_120px_1fr_auto]">
@@ -51,7 +51,7 @@ export default async function SeriesPage() {
                 </select>
               </label>
               <button className="min-h-11 rounded-sm border border-noxia-violet/60 px-4 text-xs font-medium text-noxia-silver">Générer la saison par lots de 3</button>
-              <span className="text-xs text-noxia-ash">NOXIA avance dans l’ordre et s’arrête si un épisode est encore en traitement.</span>
+              <span className="text-xs text-noxia-ash">GLADYS avance dans l’ordre et s’arrête si un épisode est encore en traitement.</span>
             </form>
           </div>
           <div className="mt-5 grid gap-3 rounded-sm border border-noxia-silver/10 p-4 sm:grid-cols-2">
