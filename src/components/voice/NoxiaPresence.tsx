@@ -22,4 +22,4 @@ export function GladysPresence({ state }: { state: PresenceState }) {
 }
 
 /** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysPresence = GladysPresence;
+export const NoxiaPresence = GladysPresence;
