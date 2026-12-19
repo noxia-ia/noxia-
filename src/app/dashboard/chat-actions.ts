@@ -12,13 +12,16 @@ const DEFAULT_AGENT_NAME = "GLADYS";
 const LEGACY_DEFAULT_AGENT_NAME = "NOXIA";
 
 async function ensureGladysAgent(supabase: SupabaseClient, userId: string): Promise<string | null> {
-  const { data: current } = await supabase.from("agents").select("id,status").eq("user_id", userId).eq("name", DEFAULT_AGENT_NAME)
-    .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string }>();
-  const { data: legacy } = current ? { data: null } : await supabase.from("agents").select("id,status").eq("user_id", userId).eq("name", LEGACY_DEFAULT_AGENT_NAME)
-    .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string }>();
+  const { data: current } = await supabase.from("agents").select("id,status,instructions").eq("user_id", userId).eq("name", DEFAULT_AGENT_NAME)
+    .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string; instructions: string }>();
+  const { data: legacy } = current ? { data: null } : await supabase.from("agents").select("id,status,instructions").eq("user_id", userId).eq("name", LEGACY_DEFAULT_AGENT_NAME)
+    .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string; instructions: string }>();
   const found = current ?? legacy;
   if (found) {
-    if (legacy) await supabase.from("agents").update({ name: DEFAULT_AGENT_NAME }).eq("id", found.id).eq("user_id", userId);
+    if (legacy) {
+      const migratedInstructions = legacy.instructions.replace("Tu es NOXIA,", "Tu es GLADYS,");
+      await supabase.from("agents").update({ name: DEFAULT_AGENT_NAME, instructions: migratedInstructions }).eq("id", found.id).eq("user_id", userId);
+    }
     if (found.status !== "active") await supabase.from("agents").update({ status: "active" }).eq("id", found.id).eq("user_id", userId);
     return found.id;
   }
