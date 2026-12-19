@@ -13,27 +13,17 @@ export function NoxiaIntro() {
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(media.matches);
-
-    if (sessionStorage.getItem(INTRO_KEY) === "1" || media.matches) {
-      setVisible(false);
-      return;
-    }
-
+    if (sessionStorage.getItem(INTRO_KEY) === "1" || media.matches) { setVisible(false); return; }
     const timers = [
       window.setTimeout(() => setPhase(1), 650),
       window.setTimeout(() => setPhase(2), 1500),
       window.setTimeout(() => setPhase(3), 2400),
       window.setTimeout(() => finish(), 4000),
     ];
-
     return () => timers.forEach(window.clearTimeout);
   }, []);
 
-  function finish() {
-    sessionStorage.setItem(INTRO_KEY, "1");
-    setVisible(false);
-  }
-
+  function finish() { sessionStorage.setItem(INTRO_KEY, "1"); setVisible(false); }
   if (!visible || reducedMotion) return null;
 
   return (
@@ -42,34 +32,16 @@ export function NoxiaIntro() {
       <div className="noxia-intro__orbit noxia-intro__orbit--one" />
       <div className="noxia-intro__orbit noxia-intro__orbit--two" />
       <div className="noxia-intro__core" aria-hidden="true" />
-
       <div className="noxia-intro__content">
         <div className="noxia-intro__logo-wrap">
-          <Image
-            src="/brand/gladys-ai.svg"
-            alt="GLADYS AI"
-            width={900}
-            height={260}
-            priority
-            className="noxia-intro__logo"
-          />
+          <Image src="/brand/gladys-human-ai.svg" alt="GLADYS — Human AI" width={512} height={512} priority className="noxia-intro__logo" />
         </div>
-
         <div className="noxia-intro__copy" aria-live="polite">
-          <p className={`noxia-intro__line ${phase >= 1 ? "is-visible" : ""}`}>
-            Je suis <strong>GLADYS</strong>.
-          </p>
-          <p className={`noxia-intro__line ${phase >= 2 ? "is-visible" : ""}`}>
-            Je peux t&apos;écouter, réfléchir, créer et avancer avec toi.
-          </p>
-          <p className={`noxia-intro__line noxia-intro__line--accent ${phase >= 3 ? "is-visible" : ""}`}>
-            Imagine. Crée. Innove.
-          </p>
+          <p className={"noxia-intro__line " + (phase >= 1 ? "is-visible" : "")}>Je suis <strong>GLADYS</strong>.</p>
+          <p className={"noxia-intro__line " + (phase >= 2 ? "is-visible" : "")}>Je peux t&apos;écouter, réfléchir, créer et avancer avec toi.</p>
+          <p className={"noxia-intro__line noxia-intro__line--accent " + (phase >= 3 ? "is-visible" : "")}>Imagine. Crée. Innove.</p>
         </div>
-
-        <button type="button" onClick={finish} className="noxia-intro__skip">
-          Passer l&apos;introduction
-        </button>
+        <button type="button" onClick={finish} className="noxia-intro__skip">Passer l&apos;introduction</button>
       </div>
     </div>
   );
