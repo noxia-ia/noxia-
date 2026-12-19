@@ -18,7 +18,7 @@ async function runFfmpeg(input: string, output: string): Promise<void> {
   await new Promise<void>((resolve, reject) => {
     const args = [
       "-y", "-i", input,
-      "-vf", "drawtext=text='NOXIA AI - Filingram':fontcolor=white@0.58:fontsize=28:box=1:boxcolor=black@0.25:boxborderw=10:x=w-tw-24:y=h-th-24",
+      "-vf", "drawtext=text='GLADYS AI - Filingram':fontcolor=white@0.58:fontsize=28:box=1:boxcolor=black@0.25:boxborderw=10:x=w-tw-24:y=h-th-24",
       "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
       "-c:a", "copy", "-movflags", "+faststart", output,
     ];
@@ -68,7 +68,7 @@ export async function GET(request: Request) {
   const paid = canDownloadWithoutFilingram(sub);
   const wantsUnwatermarked = filingramParam === "0";
   if (wantsUnwatermarked && !paid) {
-    return NextResponse.json({ code: "SUBSCRIPTION_REQUIRED", message: "Un téléchargement sans Filingram nécessite un abonnement NOXIA actif." }, { status: 402 });
+    return NextResponse.json({ code: "SUBSCRIPTION_REQUIRED", message: "Un téléchargement sans Filingram nécessite un abonnement GLADYS AI actif." }, { status: 402 });
   }
 
   // filingram=1 is the default for every Free download. Paid users may explicitly choose filingram=0.
@@ -107,7 +107,7 @@ export async function GET(request: Request) {
       status: 200,
       headers: {
         "Content-Type": "video/mp4",
-        "Content-Disposition": `attachment; filename="NOXIA-Filingram-${asset.id}.mp4"`,
+        "Content-Disposition": `attachment; filename="GLADYS-Filingram-${asset.id}.mp4"`,
         "Cache-Control": "private, no-store",
       },
     });
