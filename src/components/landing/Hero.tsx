@@ -4,7 +4,7 @@ import { site } from "@/lib/config";
 export function Hero() {
   return (
     <section id="accueil" className="relative overflow-hidden">
-      <div id="noxia" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-32">
         <div>
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-noxia-blue">Une IA proche de l'humain</p>
           <h1 className="font-display text-5xl tracking-[0.08em] text-white sm:text-6xl">{site.name}</h1>
