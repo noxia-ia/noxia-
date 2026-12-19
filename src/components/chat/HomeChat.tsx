@@ -7,6 +7,7 @@ import { chatMessageCreditCost } from "@/lib/generation-costs";
 import type { ChatMessageView } from "@/modules/agents/types";
 import type { PublicBanner } from "@/lib/banners";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { Logo } from "@/components/ui/Logo";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { MemoryButton } from "@/components/agents/MemoryButton";
 import { NoxiaVoiceControls } from "@/components/voice/NoxiaVoiceControls";
@@ -153,8 +154,13 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
       <div className="nx-chat-body">
         {empty ? (
           <div className="nx-welcome">
-            <h1>Je suis GLADYS.</h1>
-            <p>Bonjour {firstName}. Comment puis-je t’aider aujourd’hui ?</p>
+            <div className="nx-welcome-brand" aria-label="GLADYS AI">
+              <Logo compact />
+              <span className="nx-welcome-brand-name">GLADYS <i>AI</i></span>
+              <span className="nx-welcome-brand-caption">TON ESPACE INTELLIGENT</span>
+            </div>
+            <h1>Une idée en tête ?</h1>
+            <p>Bonjour {firstName}. Je suis GLADYS, prête à t’accompagner.</p>
             <div className="nx-quick" role="group" aria-label="Choisir un mode">
               <button type="button" className="nx-chip is-on" onClick={() => box.current?.focus()}><Icon name="chat" size={18} /> Discuter</button>
               {QUICK.map(q => <Link key={q.href} href={q.href} className="nx-chip"><Icon name={q.icon} size={18} /> {q.label}</Link>)}
