@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const INTRO_KEY = "gladys-intro-seen";
 
-export function NoxiaIntro() {
+export function GladysIntro() {
   const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -27,25 +27,25 @@ export function NoxiaIntro() {
   if (!visible || reducedMotion) return null;
 
   return (
-    <div className="noxia-intro" role="dialog" aria-label="Introduction de GLADYS" aria-modal="true">
-      <div className="noxia-intro__backdrop" />
-      <div className="noxia-intro__orbit noxia-intro__orbit--one" />
-      <div className="noxia-intro__orbit noxia-intro__orbit--two" />
-      <div className="noxia-intro__core" aria-hidden="true" />
-      <div className="noxia-intro__content">
-        <div className="noxia-intro__logo-wrap">
-          <Image src="/brand/gladys-human-ai.svg" alt="GLADYS — Human AI" width={512} height={512} priority className="noxia-intro__logo" />
+    <div className="gladys-intro" role="dialog" aria-label="Introduction de GLADYS" aria-modal="true">
+      <div className="gladys-intro__backdrop" />
+      <div className="gladys-intro__orbit gladys-intro__orbit--one" />
+      <div className="gladys-intro__orbit gladys-intro__orbit--two" />
+      <div className="gladys-intro__core" aria-hidden="true" />
+      <div className="gladys-intro__content">
+        <div className="gladys-intro__logo-wrap">
+          <Image src="/brand/gladys-human-ai.svg" alt="GLADYS — Human AI" width={512} height={512} priority className="gladys-intro__logo" />
         </div>
-        <div className="noxia-intro__copy" aria-live="polite">
-          <p className={"noxia-intro__line " + (phase >= 1 ? "is-visible" : "")}>Je suis <strong>GLADYS</strong>.</p>
-          <p className={"noxia-intro__line " + (phase >= 2 ? "is-visible" : "")}>Je peux t&apos;écouter, réfléchir, créer et avancer avec toi.</p>
-          <p className={"noxia-intro__line noxia-intro__line--accent " + (phase >= 3 ? "is-visible" : "")}>Imagine. Crée. Innove.</p>
+        <div className="gladys-intro__copy" aria-live="polite">
+          <p className={"gladys-intro__line " + (phase >= 1 ? "is-visible" : "")}>Je suis <strong>GLADYS</strong>.</p>
+          <p className={"gladys-intro__line " + (phase >= 2 ? "is-visible" : "")}>Je peux t&apos;écouter, réfléchir, créer et avancer avec toi.</p>
+          <p className={"gladys-intro__line gladys-intro__line--accent " + (phase >= 3 ? "is-visible" : "")}>Imagine. Crée. Innove.</p>
         </div>
-        <button type="button" onClick={finish} className="noxia-intro__skip">Passer l&apos;introduction</button>
+        <button type="button" onClick={finish} className="gladys-intro__skip">Passer l&apos;introduction</button>
       </div>
     </div>
   );
 }
 
 /** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysIntro = NoxiaIntro;
+export const GladysIntro = GladysIntro;
