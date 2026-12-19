@@ -761,3 +761,18 @@ html.gladys-theme-lavender .noxia-app-shell .nx-legal,html.gladys-theme-mint .no
 .nx-theme-dot.is-mint{background:#299b79;box-shadow:0 0 0 3px rgba(41,155,121,.13)}
 .nx-theme-dot.is-sky{background:#438bd9;box-shadow:0 0 0 3px rgba(67,139,217,.13)}
 @media(max-width:420px){.gladys-theme-choice{padding:8px 4px}.gladys-theme-choice small{font-size:9px}.gladys-theme-swatch{height:44px}.nx-theme-toggle span{display:none}.nx-theme-toggle{padding:0 8px}}
+
+
+/* Gladys HUMAN AI — surfaces pastel et composants d'accueil */
+.nx-quick-card{display:flex;align-items:flex-start;gap:12px;text-align:left;min-width:0}
+.nx-quick-card>span{display:grid;gap:3px}
+.nx-quick-card strong{font-size:.88rem;font-weight:650}
+.nx-quick-card small{font-size:.74rem;opacity:.72}
+.nx-brand-pill,.nx-pro-pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:6px 11px;font-size:10px;font-weight:750;letter-spacing:.12em}
+.nx-brand-pill{border:1px solid rgba(157,123,234,.28);background:rgba(157,123,234,.09);color:#9D7BEA}
+.nx-pro-pill{border:1px solid rgba(157,123,234,.35);background:linear-gradient(110deg,rgba(255,151,166,.18),rgba(157,123,234,.2),rgba(125,190,255,.18));color:inherit;letter-spacing:.04em}
+.gladys-theme-light .nx-quick-card{border-color:rgba(111,91,161,.16);background:rgba(255,255,255,.72);color:#37314b;box-shadow:0 8px 24px rgba(87,76,126,.06)}
+.gladys-theme-light .nx-quick-card:hover{border-color:rgba(157,123,234,.55);background:#fff}
+.gladys-theme-light .nx-brand-pill{color:#7254b4;background:rgba(157,123,234,.1)}
+.gladys-theme-dark .nx-quick-card{background:rgba(23,24,43,.72);border-color:rgba(191,174,235,.16);color:#f3efff}
+.gladys-theme-dark .nx-brand-pill{color:#c5a9ff}
