@@ -14,7 +14,7 @@ const toLocalInput = (iso: string | null) => (iso ? new Date(iso).toISOString().
 const fromLocalInput = (v: string) => (v ? new Date(v + "Z").toISOString() : null);
 const field = "mt-1 w-full rounded-lg bg-white/5 p-2 text-base";
 
-export function NoxiaAdminCampaignPanel({ initialCampaigns = [], onSave, onStatusChange }: Props) {
+export function GladysAdminCampaignPanel({ initialCampaigns = [], onSave, onStatusChange }: Props) {
   const [campaigns, setCampaigns] = useState(initialCampaigns);
   const [persisted, setPersisted] = useState(() => new Set(initialCampaigns.map((c) => c.id)));
   const [selected, setSelected] = useState<CampaignConfig | null>(null);
@@ -63,7 +63,7 @@ export function NoxiaAdminCampaignPanel({ initialCampaigns = [], onSave, onStatu
     <div className="grid gap-6 lg:grid-cols-[1fr_1.5fr]">
       <section className="rounded-2xl border border-white/10 bg-slate-950/80 p-5 text-white">
         <div className="mb-4 flex items-center justify-between">
-          <div><p className="text-xs uppercase tracking-[0.2em] text-violet-300">NOXIA Admin</p><h2 className="text-xl font-semibold">Campagnes</h2></div>
+          <div><p className="text-xs uppercase tracking-[0.2em] text-violet-300">GLADYS Admin</p><h2 className="text-xl font-semibold">Campagnes</h2></div>
           <button onClick={newCampaign} className="min-h-11 rounded-xl bg-violet-600 px-4 py-2 text-sm">+ Nouvelle</button>
         </div>
         <div className="space-y-2">
@@ -117,3 +117,7 @@ export function NoxiaAdminCampaignPanel({ initialCampaigns = [], onSave, onStatu
     </div>
   );
 }
+
+
+/** @deprecated Utiliser GladysAdminCampaignPanel. */
+export const NoxiaAdminCampaignPanel = GladysAdminCampaignPanel;
