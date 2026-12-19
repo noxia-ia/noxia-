@@ -2,7 +2,7 @@
 
 type PresenceState = "idle" | "listening" | "transcribing" | "thinking" | "speaking";
 
-export function NoxiaPresence({ state }: { state: PresenceState }) {
+export function GladysPresence({ state }: { state: PresenceState }) {
   const label = state === "listening" ? "GLADYS écoute" : state === "transcribing" ? "GLADYS comprend" : state === "thinking" ? "GLADYS réfléchit" : state === "speaking" ? "GLADYS parle" : "GLADYS est prête";
   const active = state !== "idle";
 
@@ -20,3 +20,6 @@ export function NoxiaPresence({ state }: { state: PresenceState }) {
     </div>
   );
 }
+
+/** @deprecated Utiliser GladysPresence. */
+export const NoxiaPresence = GladysPresence;
