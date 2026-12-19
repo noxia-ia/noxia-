@@ -12,7 +12,7 @@ export async function POST(request: Request) {
 
   const cf = cloudflareVoiceConfig();
   if (!cf || !ttsModel()) {
-    return NextResponse.json({ error: "La voix NOXIA n'est pas encore configurée." }, { status: 503 });
+    return NextResponse.json({ error: "La voix GLADYS AI n'est pas encore configurée." }, { status: 503 });
   }
 
   let body: unknown;
@@ -54,8 +54,8 @@ export async function POST(request: Request) {
     headers: {
       "content-type": mime,
       "cache-control": "no-store",
-      "x-noxia-voice-cost": String(voiceCost),
-      "x-noxia-voice-url": storedUrl,
+      "x-gladys-voice-cost": String(voiceCost),
+      "x-gladys-voice-url": storedUrl,
     },
   });
 }
