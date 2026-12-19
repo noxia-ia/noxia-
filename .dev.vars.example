@@ -8,8 +8,9 @@ CODE_PROVIDER=cloudflare
 IMAGE_PROVIDER=pollinations
 VIDEO_PROVIDER=pollinations
 MUSIC_PROVIDER=elevenlabs
-# Choisir r2 après création du bucket gladys-media dans Cloudflare ; les anciens médias Supabase restent lisibles.
-STORAGE_PROVIDER=supabase-storage
+# R2 stocke les octets des médias et pièces jointes ; Supabase conserve les comptes, conversations et métadonnées.
+# Les anciens médias Supabase restent lisibles grâce au fournisseur enregistré dans leurs métadonnées.
+STORAGE_PROVIDER=r2
 CLOUDFLARE_API_TOKEN=
 CLOUDFLARE_ACCOUNT_ID=
 CLOUDFLARE_MODEL_AGENT=
