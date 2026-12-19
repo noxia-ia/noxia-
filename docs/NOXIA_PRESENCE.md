@@ -1,9 +1,9 @@
-# Présence NOXIA
+# Présence GLADYS AI
 
 La présence visuelle accompagne le pipeline vocal sans créer un second moteur de conversation.
 
 États :
-- `idle` : NOXIA est prête.
+- `idle` : GLADYS AI est prête.
 - `listening` : le microphone est actif.
 - `transcribing` : l'audio est envoyé au serveur pour transcription.
 - `thinking` : la réponse conversationnelle est en cours.
