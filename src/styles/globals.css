@@ -265,6 +265,13 @@ body{background:#050812;color:#eef2f8}
 .nx-panel-head .noxia-logo-image{height:46px}
 .nx-new-chat{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--nx-text);font-size:15px;font-weight:600;transition:border-color .2s,box-shadow .2s,transform .2s}
 .nx-new-chat:hover{border-color:var(--nx-violet)}
+.nx-history-search{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 12px;border:1px solid var(--nx-line);border-radius:12px;background:rgba(255,255,255,.035);color:var(--nx-muted)}
+.nx-history-search:focus-within{border-color:var(--nx-violet);box-shadow:0 0 0 3px rgba(155,77,255,.12)}
+.nx-history-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--nx-text);font:inherit;font-size:13px}
+.nx-history-search input::placeholder{color:var(--nx-muted);opacity:.85}
+.nx-history-search button{display:grid;place-items:center;width:26px;height:26px;flex:none;border:0;border-radius:7px;background:transparent;color:var(--nx-muted);cursor:pointer}
+.nx-history-search button:hover{background:var(--nx-hover);color:var(--nx-text)}
+
 .nx-history{flex:1;min-height:110px;overflow-y:auto}
 .nx-history ul{list-style:none;margin:0;padding:0}
 .nx-panel-title{margin:4px 10px 6px;font-size:12px;color:var(--nx-muted)}
