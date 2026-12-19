@@ -1,3 +1,4 @@
-Logo officiel GLADYS AI : public/brand/gladys-ai.svg.
-Le composant d'affichage est src/components/ui/Logo.tsx.
-Les anciens fichiers de concept NOXIA sont conservés temporairement comme archives ; ne pas les utiliser dans la nouvelle interface.
+Logo officiel GLADYS AI : public/brand/gladys-human-ai.svg (emblème sans arrière-plan).
+Logo horizontal de présentation : public/brand/gladys-ai.svg.
+Les fichiers de concept GLADYS sont conservés comme ressources de marque.
+Aucun ancien visuel NOXIA ne doit être utilisé.

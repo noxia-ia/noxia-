@@ -46,7 +46,7 @@ export function GladysIntro() {
       <div className="gladys-intro__content">
         <div className="gladys-intro__logo-wrap">
           <Image
-            src="/brand/gladys-ai.svg"
+            src="/brand/gladys-human-ai.svg"
             alt="GLADYS AI"
             width={900}
             height={260}
