@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { NoxiaModule } from "@/types";
-export function ModuleCard({ m, linked = true }: { m: NoxiaModule; linked?: boolean }) {
+import type { GladysModule } from "@/types";
+export function ModuleCard({ m, linked = true }: { m: GladysModule; linked?: boolean }) {
   const card = (
     <article className="h-full rounded-md border border-gladys-silver/15 bg-gladys-night p-6 transition-colors hover:border-violet-400/60">
       <div className="text-3xl" aria-hidden>{m.icon}</div>

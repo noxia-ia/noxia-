@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { sendAgentMessageAction } from "@/app/dashboard/agents/actions";
 import { AGENT_NOT_CONFIGURED_MESSAGE } from "@/modules/agents/config";
 import type { ChatMessageView } from "@/modules/agents/types";
-import { NoxiaVoiceControls } from "@/components/voice/NoxiaVoiceControls";
+import { GladysVoiceControls } from "@/components/voice/GladysVoiceControls";
 import { MemoryButton } from "@/components/agents/MemoryButton";
 
 // L'affichage vient UNIQUEMENT de la base (props). Aucune réponse n'est jamais fabriquée côté client.
@@ -52,7 +52,7 @@ export function ChatPanel({ agentId, conversationId, messages, engineReady, acti
       </div>
       {!active && <p role="status" className="text-sm text-amber-400">Cet agent est inactif. Active-le pour discuter.</p>}
       {notice && <p role={notice.kind === "error" ? "alert" : "status"} className={`text-sm ${notice.kind === "error" ? "text-gladys-violet" : "text-amber-400"}`}>{notice.text}</p>}
-      <NoxiaVoiceControls text={latestAssistant} onTranscript={setInput} onVoiceSubmit={(value) => send(value)} thinking={pending} disabled={!active || pending} />
+      <GladysVoiceControls text={latestAssistant} onTranscript={setInput} onVoiceSubmit={(value) => send(value)} thinking={pending} disabled={!active || pending} />
       <textarea value={input} onChange={e => setInput(e.target.value)} rows={3} maxLength={4000} placeholder="Écris ton message…" aria-label="Message" disabled={!active}
         className="w-full rounded-sm border border-gladys-silver/20 bg-gladys-night px-4 py-3 text-base text-gladys-silver placeholder:text-gladys-ash/50 focus:border-gladys-violet disabled:opacity-60" />
       <button onClick={() => send()} disabled={pending || !active || !input.trim()} className="min-h-12 w-full rounded-sm bg-gladys-violet px-6 text-sm font-medium text-white shadow-glow hover:bg-gladys-violet disabled:opacity-60 sm:w-auto">{pending ? "Envoi…" : "Envoyer"}</button>
