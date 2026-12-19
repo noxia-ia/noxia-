@@ -1,4 +1,4 @@
-# NOXIA — améliorations (audit, Cloudflare, Pollinations, pièces jointes)
+# GLADYS AI — améliorations (audit, Cloudflare, Pollinations, pièces jointes)
 
 Branche de travail : `amelioration-pieces-jointes`. État d'origine conservé : tag Git `sauvegarde-avant-ameliorations` (voir « Retour arrière »).
 **Aucun prix, crédit d'abonnement, règle de facturation ni donnée de production n'a été modifié.** Le barème existant est inchangé ; seul le prix d'un message portant une image ou un ZIP a été ajouté (2 crédits, décision du propriétaire).
@@ -18,7 +18,7 @@ Branche de travail : `amelioration-pieces-jointes`. État d'origine conservé : 
 | 9 | Prix | 2 crédits pour un message avec image ou ZIP (à la place de 1, jamais cumulés), calculé par le serveur. |
 | 10 | Admin | Contrôle serveur vérifié ; SQL de promotion fourni (§6). |
 
-## 2. Fichiers modifiés (liste exacte vs. NOXIA_9)
+## 2. Fichiers modifiés (liste exacte vs. GLADYS AI_9)
 
 **Ajoutés** : `src/lib/ai/providers/cloudflare-client.ts`, `…/agents/cloudflare.ts`, `…/agents/shared.ts`, `…/voice/cloudflare-voice.ts`, `…/video/pollinations.ts`, `…/asmr/pollinations-video.ts`, `src/lib/attachments/{zip,sniff,service}.ts`, `src/app/api/chat/attachments/route.ts`, `supabase/migrations/0050_chat_attachments.sql` (+ `0049_ad_banners.sql` de votre mise à jour), `supabase/admin/promouvoir-administrateur.sql`, `tests/provider-harness/cloudflare.mjs`, `tests/attachments-zip.test.mjs`, `tests/attachments-wiring.test.mjs`, ce document ; plus les fichiers de votre mise à jour (`HomeChat`, `chat-actions`, `AppShell`, admin bannières…).
 **Modifiés (mes changements)** : `src/lib/providers/register.ts`, `src/lib/ai/providers/agents/openrouter.ts`, `src/lib/ai/agents/types.ts`, `src/lib/ai/video/types.ts`, `src/lib/ai/asmr/types.ts`, `src/lib/generation-costs.ts`, `src/lib/agent-chat.ts`, `src/app/dashboard/agents/actions.ts`, `…/video/actions.ts`, `…/asmr/actions.ts`, `…/series/actions.ts`, `…/settings/actions.ts`, `src/app/api/voice/{tts,transcribe}/route.ts`, `src/app/dashboard/page.tsx`, `src/app/dashboard/chat-actions.ts`, `src/components/chat/HomeChat.tsx`, `src/styles/globals.css` (CSS **ajouté en fin de fichier**), `.env.example`, `package.json`, `tests/credit-economics.test.mjs`.
@@ -79,7 +79,7 @@ Si vous êtes renvoyé vers `/dashboard`, le rôle n'est pas « admin » ; vers 
 - **Aucun appel réel** n'a été fait : les formes de requête Cloudflare (texte, vision `image_url`, TTS) et Pollinations (`/video/{prompt}?model&duration&aspectRatio`) reposent sur la documentation et des sources tierces ; à confirmer avec un vrai essai et le modèle choisi.
 - **Vidéo Pollinations = réponse synchrone** (30 s à plusieurs minutes). Les fonctions Netlify standard s'arrêtent bien avant (10 s par défaut, ~26 s au maximum) : **les vidéos risquent d'échouer sur Netlify** tant que l'exécution n'est pas déplacée (fonction en arrière-plan, ou hébergeur à durée plus longue). À décider avec vous.
 - **Retouche d'image : non implémentée.** Le prix (2 crédits) est défini, mais aucun modèle d'édition vérifié n'est branché ; l'interface ne la promet pas.
-- **Modification d'un ZIP et nouvelle archive : non implémentée.** NOXIA analyse et propose des corrections, il ne modifie ni ne renvoie de fichiers.
+- **Modification d'un ZIP et nouvelle archive : non implémentée.** GLADYS AI analyse et propose des corrections, il ne modifie ni ne renvoie de fichiers.
 - **Musique via ElevenLabs : non branchée** (le module existe mais aucun fournisseur n'est enregistré ; ASMR audio ElevenLabs inchangé).
 - Envoi limité à 4 Mo par fichier (corps de requête Netlify ~6 Mo) ; 3 images et 1 ZIP par message au maximum.
 - Les images envoyées ne passent pas par la modération de texte existante.
@@ -106,7 +106,7 @@ Si vous êtes renvoyé vers `/dashboard`, le rôle n'est pas « admin » ; vers 
 - Testé sur un vrai PostgreSQL (PGlite, 8 groupes, dont 9 demandes simultanées sous plafond 5 → exactement 5 acceptées). Le test a révélé et fait corriger un conflit de noms de colonnes. Limite : PGlite n'a qu'une connexion, le vrai parallélisme reste à valider sur Supabase.
 
 **Prompts anti-hallucination (`src/lib/ai/agents/anti-hallucination.ts`, ajoutés à tous les fournisseurs de texte).** Dix règles : pas d'invention (faits, chiffres, citations, URL, sources), obligation de reconnaître ses limites, pas d'action prétendue (recherche, exécution, modification, analyse), précision demandée en cas d'ambiguïté, prudence santé/droit/finance, pas de flatterie. Placés après les règles de sécurité et avant les instructions de l'agent.
-**Recherche web obligatoire : non applicable aujourd'hui.** NOXIA n'a aucun outil de recherche web branché. Tant que c'est le cas, le prompt impose de dire « je ne peux pas vérifier » et interdit de prétendre avoir cherché. Le jour où un outil existe, il suffit de passer `searchAvailable` à `true` dans `agents/shared.ts` : le prompt devient « tu DOIS chercher avant de répondre et citer les sources ». Un prompt réduit les inventions, il ne les supprime pas.
+**Recherche web obligatoire : non applicable aujourd'hui.** GLADYS AI n'a aucun outil de recherche web branché. Tant que c'est le cas, le prompt impose de dire « je ne peux pas vérifier » et interdit de prétendre avoir cherché. Le jour où un outil existe, il suffit de passer `searchAvailable` à `true` dans `agents/shared.ts` : le prompt devient « tu DOIS chercher avant de répondre et citer les sources ». Un prompt réduit les inventions, il ne les supprime pas.
 
 **Paramètres médias (`src/lib/ai/media-params.ts`).** Étapes FLUX schnell selon la qualité : standard 4, hd 6, ultra 8 (plage 1–8) ; prompt optimisé automatiquement (netteté, proportions, mains et anatomie seulement s'il y a un personnage, pas de filigrane ni de texte parasite sauf si du texte est demandé). Grille de résolutions (≈ 1 mégapixel, multiples de 64) fournie pour les fournisseurs qui acceptent largeur/hauteur. **FLUX schnell sur Cloudflare n'accepte ni résolution ni prompt négatif** : la résolution n'y est donc pas réglable. Ces réglages réduisent les défauts courants, ils ne les éliminent pas. Plus d'étapes consomme plus de quota Cloudflare (le prix en crédits ne change pas).
 **Crédits synchronisés avec la livraison :** déjà le cas (débit uniquement à la finalisation d'un résultat validé, remboursement sinon). Contrôlé par `test:cloudflare` (I1 : image invalide → rien livré, rien stocké, rien débité) et `test:generation-gateway`.
