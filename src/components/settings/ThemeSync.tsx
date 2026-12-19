@@ -8,8 +8,8 @@ export function ThemeSync({ theme, hasPref = true, brandTheme = "lavender", dark
     let savedTheme = "";
     let savedDark = "";
     try { savedTheme = localStorage.getItem("gladys-theme") ?? ""; savedDark = localStorage.getItem("gladys-dark-mode") ?? ""; } catch { /* stockage indisponible */ }
-    const selected = (["lavender","mint","sky"].includes(savedTheme) ? savedTheme : brandTheme) as BrandTheme;
-    const dark = savedDark === "true" ? true : savedDark === "false" ? false : darkMode;
+    const selected = (hasPref ? brandTheme : (["lavender","mint","sky"].includes(savedTheme) ? savedTheme : brandTheme)) as BrandTheme;
+    const dark = hasPref ? darkMode : (savedDark === "true" ? true : savedDark === "false" ? false : darkMode);
     root.classList.remove("gladys-theme-dark","gladys-theme-light","gladys-theme-lavender","gladys-theme-mint","gladys-theme-sky");
     root.classList.add(`gladys-theme-${selected}`, dark ? "gladys-theme-dark" : "gladys-theme-light");
     root.dataset.gladysTheme = selected;
