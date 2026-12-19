@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 import { SupportBubble } from "@/components/support/SupportBubble";
 export const metadata: Metadata = {
   title: "GLADYS AI",
-  description: "GLADYS AI, une intelligence artificielle bienveillante et à l&apos;écoute.",
+  description: "GLADYS AI, une intelligence artificielle bienveillante et à l'écoute.",
   icons: { icon: "/brand/gladys-human-ai.svg", apple: "/brand/gladys-human-ai.svg" },
 };
 // Applique le thème clair AVANT l’affichage (pas de flash). Sombre par défaut. Le choix est mémorisé dans ce navigateur.
