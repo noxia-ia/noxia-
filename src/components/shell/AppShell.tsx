@@ -31,6 +31,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
   const params = useSearchParams();
   const activeConv = pathname === "/dashboard" ? params.get("c") : null;
   const [open, setOpen] = useState(false);
+  const [historyQuery, setHistoryQuery] = useState("");
   const menuBtn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
 
@@ -58,12 +59,18 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
           <button type="button" className="nx-icon-btn nx-only-mobile" onClick={() => { setOpen(false); menuBtn.current?.focus(); }} aria-label="Fermer le menu"><Icon name="close" size={20} /></button>
         </div>
         <Link href="/dashboard" className="nx-new-chat"><Icon name="plus" size={18} /> Nouvelle discussion</Link>
+        <label className="nx-history-search">
+          <Icon name="search" size={17} />
+          <input type="search" value={historyQuery} onChange={e => setHistoryQuery(e.target.value)} placeholder="Rechercher une discussion" aria-label="Rechercher dans les discussions" />
+          {historyQuery && <button type="button" onClick={() => setHistoryQuery("")} aria-label="Effacer la recherche"><Icon name="close" size={15} /></button>}
+        </label>
 
         <nav className="nx-history" aria-label="Historique des discussions">
           <p className="nx-panel-title">Récent</p>
           {conversations.length === 0 && <p className="nx-panel-empty">Tes discussions apparaîtront ici.</p>}
+          {historyQuery.trim() && conversations.length > 0 && !conversations.some(c => c.title.toLowerCase().includes(historyQuery.trim().toLowerCase())) && <p className="nx-panel-empty">Aucune discussion trouvée.</p>}
           <ul>
-            {conversations.map(c => (
+            {conversations.filter(c => c.title.toLowerCase().includes(historyQuery.trim().toLowerCase())).map(c => (
               <li key={c.id}><Link href={`/dashboard?c=${c.id}`} aria-current={activeConv === c.id ? "page" : undefined} className={`nx-conv ${activeConv === c.id ? "is-active" : ""}`}><span>{c.title || "Discussion"}</span></Link></li>
             ))}
           </ul>
