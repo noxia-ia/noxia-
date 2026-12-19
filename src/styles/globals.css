@@ -658,3 +658,11 @@ html:not(.gladys-theme-light) .nx-ui2 .nx-send:not(:disabled):active{transform:s
  .nx-composer-wrap .nx-legal{font-size:9px;padding-top:6px}
 }
 @media(prefers-reduced-motion:reduce){.nx-typing:before{animation:none}}
+
+
+/* Actions discrètes sous les réponses de GLADYS. */
+.nx-message-actions{display:flex;gap:8px;margin-top:8px}
+.nx-message-actions button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--nx-muted);font:inherit;font-size:12px;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.nx-message-actions button:hover{border-color:rgba(167,139,250,.22);background:rgba(167,139,250,.08);color:var(--nx-text)}
+.nx-message-actions button:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+@media(max-width:767px){.nx-message-actions{margin-top:6px}.nx-message-actions button{min-height:36px;padding:0 10px}}
