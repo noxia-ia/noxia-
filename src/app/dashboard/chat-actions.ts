@@ -7,13 +7,18 @@ import { sendAgentMessageAction } from "@/app/dashboard/agents/actions";
 import type { ChatActionState } from "@/modules/agents/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-// Le compagnon par défaut de l'accueil : un agent « NOXIA » créé une seule fois pour chaque compte (modèle « noxia-companion »).
-const DEFAULT_AGENT_NAME = "NOXIA";
+// Le compagnon par défaut de l'accueil conserve l'identifiant historique du modèle, mais adopte le nom GLADYS.
+const DEFAULT_AGENT_NAME = "GLADYS";
+const LEGACY_DEFAULT_AGENT_NAME = "NOXIA";
 
-async function ensureNoxiaAgent(supabase: SupabaseClient, userId: string): Promise<string | null> {
-  const { data: found } = await supabase.from("agents").select("id,status").eq("user_id", userId).eq("name", DEFAULT_AGENT_NAME)
+async function ensureGladysAgent(supabase: SupabaseClient, userId: string): Promise<string | null> {
+  const { data: current } = await supabase.from("agents").select("id,status").eq("user_id", userId).eq("name", DEFAULT_AGENT_NAME)
     .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string }>();
+  const { data: legacy } = current ? { data: null } : await supabase.from("agents").select("id,status").eq("user_id", userId).eq("name", LEGACY_DEFAULT_AGENT_NAME)
+    .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string }>();
+  const found = current ?? legacy;
   if (found) {
+    if (legacy) await supabase.from("agents").update({ name: DEFAULT_AGENT_NAME }).eq("id", found.id).eq("user_id", userId);
     if (found.status !== "active") await supabase.from("agents").update({ status: "active" }).eq("id", found.id).eq("user_id", userId);
     return found.id;
   }
@@ -26,7 +31,7 @@ async function ensureNoxiaAgent(supabase: SupabaseClient, userId: string): Promi
   return error || !data ? null : data.id;
 }
 
-// Envoi depuis l'accueil. Conversation existante → on reste avec son agent. Sinon → agent NOXIA par défaut.
+// Envoi depuis l'accueil. Conversation existante → on reste avec son agent. Sinon → compagnon GLADYS par défaut.
 // Toute la sécurité (âge, modération, crédits, abonnement) est celle de sendAgentMessageAction : rien n'est contourné.
 export async function sendHomeMessageAction(conversationId: string | null, message: string, attachmentIds: string[] = []): Promise<ChatActionState> {
   const gate = await requireAgeVerifiedUser();
@@ -39,7 +44,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
     agentId = data?.agent_id ?? null;
     if (!agentId) return { status: "error", message: "Conversation introuvable." };
   } else {
-    agentId = await ensureNoxiaAgent(supabase, user.id);
+    agentId = await ensureGladysAgent(supabase, user.id);
     if (!agentId) return { status: "error", message: "Impossible de démarrer la discussion. Réessaie." };
   }
   return sendAgentMessageAction(agentId, conversationId, message, attachmentIds);
