@@ -563,3 +563,96 @@ html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-send:not(:disa
 @media(prefers-reduced-motion:reduce){
   .nx-panel,.nx-chip,.nx-new-chat{transition:none!important}
 }
+
+
+/* ───────── Correctifs de contraste GLADYS · thème clair ─────────
+   Ces règles sont volontairement placées en fin de fichier pour neutraliser
+   les anciennes déclarations sombres plus spécifiques du shell mobile. */
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-shell,
+:is(html.noxia-theme-light,html.gladys-theme-light) .gladys-app-shell{
+  background:var(--nx-bg)!important;
+  color:var(--nx-text)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-panel{
+  background:var(--nx-panel)!important;
+  border-color:var(--nx-line)!important;
+  box-shadow:8px 0 32px rgba(28,42,74,.12)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-topbar{
+  background:rgba(255,255,255,.92)!important;
+  border-color:var(--nx-line)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-new-chat,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-chip,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-composer,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-attach-menu button{
+  background:var(--nx-surface)!important;
+  border-color:var(--nx-line)!important;
+  color:var(--nx-text)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-composer-wrap{
+  background:linear-gradient(to top,var(--nx-bg) 84%,rgba(244,246,251,.88) 94%,transparent)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-conv,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-who,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-welcome h1,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-bubble,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-pop,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-modal{
+  color:var(--nx-text)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-nav-link,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-panel-title,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-panel-empty,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-who-text small,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-legal,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-typing,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-pop-note,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-pop-text small{
+  color:var(--nx-muted)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-pop,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-modal{
+  background:var(--nx-panel)!important;
+  border-color:var(--nx-line)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-composer textarea,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-find input,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 input:not([type="checkbox"]):not([type="radio"]),
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 textarea,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 select{
+  background:#fff!important;
+  color:#172033!important;
+  border-color:rgba(52,76,120,.24)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-composer textarea::placeholder,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-find input::placeholder,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 input::placeholder,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 textarea::placeholder{
+  color:#68758b!important;
+  opacity:1;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 .text-white,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 [class~="text-slate-100"],
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 [class~="text-slate-200"],
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 [class~="text-gray-100"],
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 [class~="text-gray-200"]{
+  color:#172033!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 button[class*="bg-noxia-violet"],
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ui2 button[class*="bg-gladys-violet"],
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-send,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ad-cta{
+  color:#fff!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-credits{
+  color:var(--nx-text)!important;
+  border-color:var(--nx-line)!important;
+  background:var(--nx-surface)!important;
+}
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-ad,
+:is(html.noxia-theme-light,html.gladys-theme-light) .nx-attach{
+  background:var(--nx-surface)!important;
+  border-color:var(--nx-line)!important;
+  color:var(--nx-text)!important;
+}
