@@ -48,4 +48,4 @@ export function GladysIntro() {
 }
 
 /** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysIntro = GladysIntro;
+export const NoxiaIntro = GladysIntro;
