@@ -673,3 +673,34 @@ html:not(.gladys-theme-light) .nx-ui2 .nx-send:not(:disabled):active{transform:s
 .nx-message-actions button:hover{border-color:rgba(167,139,250,.22);background:rgba(167,139,250,.08);color:var(--nx-text)}
 .nx-message-actions button:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 @media(max-width:767px){.nx-message-actions{margin-top:6px}.nx-message-actions button{min-height:36px;padding:0 10px}}
+
+
+/* GLADYS — trois ambiances lumineuses sélectionnables */
+html.gladys-theme-lavender{--gladys-accent:#9062d9;--gladys-accent-2:#b18be9;--gladys-tint:#f5efff;--gladys-bg:#faf7ff;--gladys-ink:#302744}
+html.gladys-theme-mint{--gladys-accent:#299b79;--gladys-accent-2:#64c5a5;--gladys-tint:#e9f8f1;--gladys-bg:#f5fcf8;--gladys-ink:#203d34}
+html.gladys-theme-sky{--gladys-accent:#438bd9;--gladys-accent-2:#82b9f0;--gladys-tint:#eaf4ff;--gladys-bg:#f5faff;--gladys-ink:#243a54}
+html.gladys-theme-lavender body,html.gladys-theme-mint body,html.gladys-theme-sky body{background:var(--gladys-bg);color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-shell,html.gladys-theme-mint .nx-shell,html.gladys-theme-sky .nx-shell{background:var(--gladys-bg);color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-panel,html.gladys-theme-mint .nx-panel,html.gladys-theme-sky .nx-panel{background:linear-gradient(180deg,#fff,var(--gladys-tint));border-color:color-mix(in srgb,var(--gladys-accent) 18%,white)}
+html.gladys-theme-lavender .nx-topbar,html.gladys-theme-mint .nx-topbar,html.gladys-theme-sky .nx-topbar{background:rgba(255,255,255,.88);border-color:color-mix(in srgb,var(--gladys-accent) 16%,white)}
+html.gladys-theme-lavender .nx-new-chat,html.gladys-theme-mint .nx-new-chat,html.gladys-theme-sky .nx-new-chat{background:var(--gladys-tint);border-color:color-mix(in srgb,var(--gladys-accent) 24%,white);color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-conv,html.gladys-theme-mint .nx-conv,html.gladys-theme-sky .nx-conv,html.gladys-theme-lavender .nx-nav-link,html.gladys-theme-mint .nx-nav-link,html.gladys-theme-sky .nx-nav-link{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-conv:hover,html.gladys-theme-lavender .nx-conv.is-active,html.gladys-theme-lavender .nx-nav-link:hover,html.gladys-theme-lavender .nx-nav-link.is-active{background:#eee4ff}
+html.gladys-theme-mint .nx-conv:hover,html.gladys-theme-mint .nx-conv.is-active,html.gladys-theme-mint .nx-nav-link:hover,html.gladys-theme-mint .nx-nav-link.is-active{background:#ddf3e9}
+html.gladys-theme-sky .nx-conv:hover,html.gladys-theme-sky .nx-conv.is-active,html.gladys-theme-sky .nx-nav-link:hover,html.gladys-theme-sky .nx-nav-link.is-active{background:#deedff}
+html.gladys-theme-lavender .nx-nav-link.is-active,html.gladys-theme-mint .nx-nav-link.is-active,html.gladys-theme-sky .nx-nav-link.is-active{box-shadow:inset 3px 0 0 var(--gladys-accent)}
+html.gladys-theme-lavender .nx-history-search,html.gladys-theme-mint .nx-history-search,html.gladys-theme-sky .nx-history-search{background:#fff;border-color:color-mix(in srgb,var(--gladys-accent) 20%,white);color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-history-search input,html.gladys-theme-mint .nx-history-search input,html.gladys-theme-sky .nx-history-search input{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-chat,html.gladys-theme-mint .nx-chat,html.gladys-theme-sky .nx-chat{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-composer,html.gladys-theme-mint .nx-composer,html.gladys-theme-sky .nx-composer{background:rgba(255,255,255,.94);border-color:color-mix(in srgb,var(--gladys-accent) 22%,white);box-shadow:0 8px 28px rgba(55,65,95,.08)}
+html.gladys-theme-lavender .nx-composer textarea,html.gladys-theme-mint .nx-composer textarea,html.gladys-theme-sky .nx-composer textarea{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-msg.is-user .nx-bubble,html.gladys-theme-mint .nx-msg.is-user .nx-bubble,html.gladys-theme-sky .nx-msg.is-user .nx-bubble{background:var(--gladys-tint);border-color:color-mix(in srgb,var(--gladys-accent) 18%,white);color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-send,html.gladys-theme-lavender .noxia-gradient-btn{background-image:linear-gradient(110deg,#a17be4,#7c9eea)!important}
+html.gladys-theme-mint .nx-send,html.gladys-theme-mint .noxia-gradient-btn{background-image:linear-gradient(110deg,#48b991,#78cbb0)!important}
+html.gladys-theme-sky .nx-send,html.gladys-theme-sky .noxia-gradient-btn{background-image:linear-gradient(110deg,#559de7,#78b8ed)!important}
+.nx-theme-toggle{width:auto!important;min-width:44px;padding:0 10px;gap:7px;font-size:12px;font-weight:650}
+.nx-theme-toggle span{white-space:nowrap}
+.nx-theme-dot{width:9px;height:9px;border-radius:50%;background:#9062d9;box-shadow:0 0 0 3px rgba(144,98,217,.13)}
+.nx-theme-dot.is-mint{background:#299b79;box-shadow:0 0 0 3px rgba(41,155,121,.13)}
+.nx-theme-dot.is-sky{background:#438bd9;box-shadow:0 0 0 3px rgba(67,139,217,.13)}
+@media(max-width:420px){.nx-theme-toggle span{display:none}.nx-theme-toggle{padding:0 8px}}
