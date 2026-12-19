@@ -9,7 +9,7 @@ import type { PublicBanner } from "@/lib/banners";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { MemoryButton } from "@/components/agents/MemoryButton";
-import { NoxiaVoiceControls } from "@/components/voice/NoxiaVoiceControls";
+import { GladysVoiceControls } from "@/components/voice/GladysVoiceControls";
 import { AttachMenu, type ChatPlugin } from "@/components/chat/AttachMenu";
 import { MessageContent, stripChatImages } from "@/components/chat/MessageContent";
 import { ChatOptionsMenu, type ChatOptionHandlers } from "@/components/chat/ChatOptionsMenu";
@@ -180,7 +180,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
 
       <div className="nx-composer-wrap">
         <AdBanner banners={banners} />
-        {voice && <div className="nx-voice"><NoxiaVoiceControls text={latestAssistant} onTranscript={setInput} onVoiceSubmit={v => send(v)} thinking={pending} disabled={!active || pending} /></div>}
+        {voice && <div className="nx-voice"><GladysVoiceControls text={latestAssistant} onTranscript={setInput} onVoiceSubmit={v => send(v)} thinking={pending} disabled={!active || pending} /></div>}
         {notice && (
           <p role="alert" className="nx-notice">{notice.text}{notice.kind === "credits" && <> <Link href="/dashboard/credits">Obtenir des crédits</Link></>}</p>
         )}

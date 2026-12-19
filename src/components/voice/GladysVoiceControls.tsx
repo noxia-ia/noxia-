@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { NoxiaPresence } from "@/components/voice/NoxiaPresence";
+import { GladysPresence } from "@/components/voice/GladysPresence";
 import { VoiceOrb } from "@/components/voice/VoiceOrb";
 
 type VoiceState = "idle" | "listening" | "transcribing" | "speaking" | "thinking";
@@ -9,7 +9,7 @@ const AUTO_SILENCE_MS = 1200;
 const AUTO_MAX_CAPTURE_MS = 30_000;
 const VOICE_REARM_DELAY_MS = 350;
 
-export function NoxiaVoiceControls({
+export function GladysVoiceControls({
   text,
   onTranscript,
   onVoiceSubmit,
@@ -321,7 +321,7 @@ export function NoxiaVoiceControls({
         <button type="button" onClick={toggleVoiceMode} className="min-h-11 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 text-sm font-semibold text-white">Terminer la conversation</button>
       </div>
     )}
-    <NoxiaPresence state={state} />
+    <GladysPresence state={state} />
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={listen} disabled={disabled || state === "transcribing" || state === "thinking" || !supported} aria-pressed={state === "listening"} className="min-h-11 rounded-sm border border-violet-400/30 bg-noxia-night px-4 text-sm text-noxia-silver hover:border-violet-400 disabled:opacity-50">{label}</button>
       <button type="button" onClick={speak} disabled={disabled || !text.trim() || state === "thinking" || state === "transcribing"} aria-pressed={state === "speaking"} className="min-h-11 rounded-sm border border-violet-400/30 bg-noxia-night px-4 text-sm text-noxia-silver hover:border-violet-400 disabled:opacity-50">{state === "speaking" ? "⏹ Arrêter la voix" : "🔊 Écouter GLADYS"}</button>
@@ -338,4 +338,5 @@ export function NoxiaVoiceControls({
 }
 
 /** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysVoiceControls = NoxiaVoiceControls;
+/** Alias historique conservé pendant la migration. */
+export const NoxiaVoiceControls = GladysVoiceControls;

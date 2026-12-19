@@ -37,7 +37,7 @@ function youtubeEmbed(url: string): string | null {
   } catch { return null; }
 }
 
-export function NoxiaRewardedCampaign({ campaign, alreadyRewarded = false, start, heartbeat, complete, claim }: Props) {
+export function GladysRewardedCampaign({ campaign, alreadyRewarded = false, start, heartbeat, complete, claim }: Props) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>(alreadyRewarded ? "done" : "idle");
   const [remaining, setRemaining] = useState(campaign.durationSeconds);
@@ -145,4 +145,5 @@ export function NoxiaRewardedCampaign({ campaign, alreadyRewarded = false, start
 }
 
 /** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysRewardedCampaign = NoxiaRewardedCampaign;
+/** Alias historique conservé pendant la migration. */
+export const NoxiaRewardedCampaign = GladysRewardedCampaign;

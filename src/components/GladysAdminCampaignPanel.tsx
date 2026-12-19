@@ -14,7 +14,7 @@ const toLocalInput = (iso: string | null) => (iso ? new Date(iso).toISOString().
 const fromLocalInput = (v: string) => (v ? new Date(v + "Z").toISOString() : null);
 const field = "mt-1 w-full rounded-lg bg-white/5 p-2 text-base";
 
-export function NoxiaAdminCampaignPanel({ initialCampaigns = [], onSave, onStatusChange }: Props) {
+export function GladysAdminCampaignPanel({ initialCampaigns = [], onSave, onStatusChange }: Props) {
   const [campaigns, setCampaigns] = useState(initialCampaigns);
   const [persisted, setPersisted] = useState(() => new Set(initialCampaigns.map((c) => c.id)));
   const [selected, setSelected] = useState<CampaignConfig | null>(null);
@@ -119,4 +119,5 @@ export function NoxiaAdminCampaignPanel({ initialCampaigns = [], onSave, onStatu
 }
 
 /** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysAdminCampaignPanel = NoxiaAdminCampaignPanel;
+/** Alias historique conservé pendant la migration. */
+export const NoxiaAdminCampaignPanel = GladysAdminCampaignPanel;

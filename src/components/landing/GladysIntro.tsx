@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const INTRO_KEY = "gladys-intro-seen";
 
-export function NoxiaIntro() {
+export function GladysIntro() {
   const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -76,4 +76,5 @@ export function NoxiaIntro() {
 }
 
 /** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysIntro = NoxiaIntro;
+/** Alias historique conservé pendant la migration. */
+export const NoxiaIntro = GladysIntro;
