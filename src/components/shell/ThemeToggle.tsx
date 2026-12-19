@@ -14,16 +14,20 @@ export function ThemeToggle({ persist = false, className = "" }: { persist?: boo
   const [theme, setTheme] = useState<GladysTheme>("lavender");
   const [, start] = useTransition();
 
-  useEffect(() => {
+  function apply(value: GladysTheme) {
     const root = document.documentElement;
-    const apply = (value: GladysTheme) => {
-      root.classList.remove("gladys-theme-dark", "gladys-theme-light", "gladys-theme-lavender", "gladys-theme-mint", "gladys-theme-sky");
-      root.classList.add("gladys-theme-light", `gladys-theme-${value}`);
-      setTheme(value);
-    };
-    const stored = localStorage.getItem("gladys-theme");
+    root.classList.remove("gladys-theme-dark", "gladys-theme-light", "gladys-theme-lavender", "gladys-theme-mint", "gladys-theme-sky");
+    root.classList.add("gladys-theme-light", `gladys-theme-${value}`);
+    try { localStorage.setItem("gladys-theme", value); } catch { /* stockage indisponible */ }
+    setTheme(value);
+  }
+
+  useEffect(() => {
+    let stored = "";
+    try { stored = localStorage.getItem("gladys-theme") ?? ""; } catch { /* stockage indisponible */ }
     const initial = THEMES.some(item => item.id === stored) ? stored as GladysTheme : "lavender";
     apply(initial);
+    const root = document.documentElement;
     const obs = new MutationObserver(() => {
       const active = THEMES.find(item => root.classList.contains(`gladys-theme-${item.id}`));
       if (active) setTheme(active.id);
@@ -34,11 +38,7 @@ export function ThemeToggle({ persist = false, className = "" }: { persist?: boo
 
   function cycleTheme() {
     const next = THEMES[(THEMES.findIndex(item => item.id === theme) + 1) % THEMES.length];
-    const root = document.documentElement;
-    root.classList.remove("gladys-theme-dark", "gladys-theme-light", "gladys-theme-lavender", "gladys-theme-mint", "gladys-theme-sky");
-    root.classList.add("gladys-theme-light", `gladys-theme-${next.id}`);
-    try { localStorage.setItem("gladys-theme", next.id); } catch { /* stockage indisponible */ }
-    setTheme(next.id);
+    apply(next.id);
     if (persist) start(() => { void setThemeAction("light"); });
   }
 
