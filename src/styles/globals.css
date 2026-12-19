@@ -223,34 +223,34 @@ body{background:#050812;color:#eef2f8}
 
 
 /* NOXIA preferences: light theme. Dark remains the default visual identity. */
-.noxia-theme-light{background:#eef3fb!important;color:#172033!important}
-.noxia-theme-light .noxia-topbar{background:rgba(245,248,255,.96);border-color:rgba(52,76,120,.16)}
-.noxia-theme-light .noxia-search{background:#fff;color:#53627b;border-color:rgba(72,102,160,.28)}
-.noxia-theme-light .noxia-search input{color:#172033}
-.noxia-theme-light .noxia-search input::placeholder{color:#68758b}
-.noxia-theme-light .noxia-sidebar{background:linear-gradient(180deg,#f7f9ff,#e9eef8);border-color:rgba(52,76,120,.14)}
-.noxia-theme-light .noxia-side-link{color:#34425b}
-.noxia-theme-light .noxia-side-link:hover{background:rgba(112,72,230,.09);color:#182238}
-.noxia-theme-light .noxia-main{background:#eef3fb}
-.noxia-theme-light .noxia-profile-text strong{color:#172033}
-.noxia-theme-light .noxia-profile-text small,.noxia-theme-light .noxia-profile{color:#58667d}
-.noxia-theme-light .noxia-profile-pop{background:#fff;border-color:rgba(52,76,120,.18);box-shadow:0 18px 40px rgba(32,52,88,.18)}
-.noxia-theme-light .noxia-profile-pop a,.noxia-theme-light .noxia-signout{color:#34425b}
-.noxia-theme-light .noxia-premium-mini{background:linear-gradient(135deg,#f3edff,#e8f1ff)}
-.noxia-theme-light .noxia-dashboard .noxia-credit-card,
-.noxia-theme-light .noxia-dashboard .noxia-bonus-card{background:linear-gradient(160deg,#fff,#eef4ff)}
-.noxia-theme-light .noxia-app-shell .noxia-silver{color:#172033}
-.noxia-theme-light .noxia-app-shell section.bg-noxia-night,
-.noxia-theme-light .noxia-app-shell .bg-noxia-night{background:#fff!important}
+:is(.noxia-theme-light,.gladys-theme-light){background:#eef3fb!important;color:#172033!important}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-topbar{background:rgba(245,248,255,.96);border-color:rgba(52,76,120,.16)}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-search{background:#fff;color:#53627b;border-color:rgba(72,102,160,.28)}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-search input{color:#172033}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-search input::placeholder{color:#68758b}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-sidebar{background:linear-gradient(180deg,#f7f9ff,#e9eef8);border-color:rgba(52,76,120,.14)}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-side-link{color:#34425b}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-side-link:hover{background:rgba(112,72,230,.09);color:#182238}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-main{background:#eef3fb}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-text strong{color:#172033}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-text small,:is(.noxia-theme-light,.gladys-theme-light) .noxia-profile{color:#58667d}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-pop{background:#fff;border-color:rgba(52,76,120,.18);box-shadow:0 18px 40px rgba(32,52,88,.18)}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-pop a,:is(.noxia-theme-light,.gladys-theme-light) .noxia-signout{color:#34425b}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-premium-mini{background:linear-gradient(135deg,#f3edff,#e8f1ff)}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-dashboard .noxia-credit-card,
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-dashboard .noxia-bonus-card{background:linear-gradient(160deg,#fff,#eef4ff)}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell .noxia-silver{color:#172033}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell section.bg-noxia-night,
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell .bg-noxia-night{background:#fff!important}
 
 
 /* ===== NOXIA — nouvelle structure : la discussion d'abord ===== */
 :root{--nx-bg:#050812;--nx-panel:#070d1c;--nx-surface:#0c1428;--nx-surface-2:#131d38;--nx-line:rgba(132,150,190,.2);--nx-text:#eef2f8;--nx-muted:#9aa6bf;--nx-violet:#9B4DFF;--nx-hover:rgba(155,77,255,.14);--nx-danger:#ff8da1}
-.noxia-theme-light{--nx-bg:#f4f6fb;--nx-panel:#ffffff;--nx-surface:#ffffff;--nx-surface-2:#e8edf9;--nx-line:rgba(52,76,120,.2);--nx-text:#172033;--nx-muted:#566480;--nx-hover:rgba(112,72,230,.1);--nx-danger:#c0283f}
-.noxia-theme-light body{background:var(--nx-bg);color:var(--nx-text)}
-.noxia-theme-light .noxia-app-shell{background:var(--nx-bg)}
+:is(.noxia-theme-light,.gladys-theme-light){--nx-bg:#f4f6fb;--nx-panel:#ffffff;--nx-surface:#ffffff;--nx-surface-2:#e8edf9;--nx-line:rgba(52,76,120,.2);--nx-text:#172033;--nx-muted:#566480;--nx-hover:rgba(112,72,230,.1);--nx-danger:#c0283f}
+:is(.noxia-theme-light,.gladys-theme-light) body{background:var(--nx-bg);color:var(--nx-text)}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell{background:var(--nx-bg)}
 /* Le logo a un fond transparent pensé pour le sombre : en thème clair, il reste net dans un petit cadre sombre arrondi. */
-.noxia-theme-light .noxia-logo{background:#070d1c;border-radius:12px;padding:4px 12px}
+:is(.noxia-theme-light,.gladys-theme-light) .noxia-logo{background:#070d1c;border-radius:12px;padding:4px 12px}
 
 .nx-shell{height:100dvh;display:flex;background:var(--nx-bg);color:var(--nx-text)}
 .nx-shell a{text-decoration:none}
@@ -345,12 +345,12 @@ body{background:#050812;color:#eef2f8}
 .nx-ad-close:hover{background:var(--nx-hover);color:var(--nx-text)}
 
 /* Thème clair : les pages construites avec les classes Tailwind NOXIA (formulaires, admin, outils) restent lisibles */
-.noxia-theme-light .bg-noxia-night,.noxia-theme-light .bg-noxia-night\/90,.noxia-theme-light .bg-noxia-night\/85{background-color:#fff!important}
-.noxia-theme-light .text-noxia-silver{color:#172033}
-.noxia-theme-light .text-noxia-ash{color:#566480}
-.noxia-theme-light .border-noxia-silver\/10,.noxia-theme-light .border-noxia-silver\/15,.noxia-theme-light .border-noxia-silver\/20,.noxia-theme-light .border-noxia-silver\/30{border-color:rgba(52,76,120,.22)}
-.noxia-theme-light a.hover\:text-white:hover:not([class*="bg-noxia-violet"]),.noxia-theme-light .hover\:text-white:hover:not([class*="bg-"]){color:#172033}
-.noxia-theme-light .text-amber-400{color:#a15c00}
+:is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night,:is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night\/90,:is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night\/85{background-color:#fff!important}
+:is(.noxia-theme-light,.gladys-theme-light) .text-noxia-silver{color:#172033}
+:is(.noxia-theme-light,.gladys-theme-light) .text-noxia-ash{color:#566480}
+:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\/10,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\/15,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\/20,:is(.noxia-theme-light,.gladys-theme-light) .border-noxia-silver\/30{border-color:rgba(52,76,120,.22)}
+:is(.noxia-theme-light,.gladys-theme-light) a.hover\:text-white:hover:not([class*="bg-noxia-violet"]),:is(.noxia-theme-light,.gladys-theme-light) .hover\:text-white:hover:not([class*="bg-"]){color:#172033}
+:is(.noxia-theme-light,.gladys-theme-light) .text-amber-400{color:#a15c00}
 
 /* ── Pièces jointes du chat (ajout) : mêmes variables et mêmes rayons que le compositeur existant ── */
 .nx-attach-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 auto 8px;padding:0}
@@ -455,24 +455,24 @@ body{background:#050812;color:#eef2f8}
 /* ───────── Design Glassmorphism sombre (chat, agents, image, vidéo) ─────────
    Mêmes valeurs que les classes Tailwind demandées : fond rgba(255,255,255,.03), flou 12 px (backdrop-blur-md), bordure white/10, coins 2xl (1rem),
    lueur violette au survol (shadow-purple-500/10 + border-purple-500/30), boutons en dégradé purple-600 → indigo-600. Thème sombre uniquement. */
-html:not(.noxia-theme-light) .nx-ui2 .bg-noxia-night{background-color:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-html:not(.noxia-theme-light) .nx-ui2 [class*="border-noxia-silver"]:not(input):not(textarea):not(select):not(button){border-color:rgba(255,255,255,.1)}
-html:not(.noxia-theme-light) .nx-ui2 form.rounded-md,html:not(.noxia-theme-light) .nx-ui2 section.rounded-md,html:not(.noxia-theme-light) .nx-ui2 li.rounded-md,html:not(.noxia-theme-light) .nx-ui2 article.rounded-md{border-radius:1rem;transition:box-shadow .2s,border-color .2s}
-html:not(.noxia-theme-light) .nx-ui2 form.rounded-md:hover,html:not(.noxia-theme-light) .nx-ui2 section.rounded-md:hover,html:not(.noxia-theme-light) .nx-ui2 li.rounded-md:hover,html:not(.noxia-theme-light) .nx-ui2 article.rounded-md:hover{border-color:rgba(168,85,247,.3);box-shadow:0 10px 40px -12px rgba(168,85,247,.18)}
-html:not(.noxia-theme-light) .nx-ui2 input:not([type="radio"]):not([type="checkbox"]),html:not(.noxia-theme-light) .nx-ui2 textarea,html:not(.noxia-theme-light) .nx-ui2 select{background-color:rgba(2,2,12,.55);border-color:rgba(255,255,255,.12);border-radius:.75rem;color:#f5f5fb}
-html:not(.noxia-theme-light) .nx-ui2 input:focus,html:not(.noxia-theme-light) .nx-ui2 textarea:focus,html:not(.noxia-theme-light) .nx-ui2 select:focus{outline:none;border-color:rgba(168,85,247,.6);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
-html:not(.noxia-theme-light) .nx-ui2 button[class*="bg-noxia-violet"]:not(:disabled){background-image:linear-gradient(to right,#9333ea,#4f46e5);background-color:transparent;font-weight:700;border:0;border-radius:.75rem;transition:transform .15s,box-shadow .2s,filter .2s}
-html:not(.noxia-theme-light) .nx-ui2 button[class*="bg-noxia-violet"]:not(:disabled):hover{filter:brightness(1.1);box-shadow:0 8px 30px -8px rgba(124,58,237,.6)}
-html:not(.noxia-theme-light) .nx-ui2 button[class*="bg-noxia-violet"]:not(:disabled):active{transform:scale(.97)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .bg-noxia-night{background-color:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 [class*="border-noxia-silver"]:not(input):not(textarea):not(select):not(button){border-color:rgba(255,255,255,.1)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 form.rounded-md,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 section.rounded-md,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 li.rounded-md,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 article.rounded-md{border-radius:1rem;transition:box-shadow .2s,border-color .2s}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 form.rounded-md:hover,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 section.rounded-md:hover,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 li.rounded-md:hover,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 article.rounded-md:hover{border-color:rgba(168,85,247,.3);box-shadow:0 10px 40px -12px rgba(168,85,247,.18)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 input:not([type="radio"]):not([type="checkbox"]),html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 textarea,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 select{background-color:rgba(2,2,12,.55);border-color:rgba(255,255,255,.12);border-radius:.75rem;color:#f5f5fb}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 input:focus,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 textarea:focus,html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 select:focus{outline:none;border-color:rgba(168,85,247,.6);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 button[class*="bg-noxia-violet"]:not(:disabled){background-image:linear-gradient(to right,#9333ea,#4f46e5);background-color:transparent;font-weight:700;border:0;border-radius:.75rem;transition:transform .15s,box-shadow .2s,filter .2s}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 button[class*="bg-noxia-violet"]:not(:disabled):hover{filter:brightness(1.1);box-shadow:0 8px 30px -8px rgba(124,58,237,.6)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 button[class*="bg-noxia-violet"]:not(:disabled):active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.nx-ui2 *{transition:none!important}}
 /* Chat d'accueil : compositeur et bulles en verre sombre, bouton d'envoi en dégradé. */
-html:not(.noxia-theme-light) .nx-ui2 .nx-composer{background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.1);border-radius:1.25rem;transition:box-shadow .2s,border-color .2s}
-html:not(.noxia-theme-light) .nx-ui2 .nx-composer:hover{border-color:rgba(168,85,247,.3);box-shadow:0 10px 40px -12px rgba(168,85,247,.18)}
-html:not(.noxia-theme-light) .nx-ui2 .nx-composer:focus-within{border-color:rgba(168,85,247,.6);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
-html:not(.noxia-theme-light) .nx-ui2 .nx-msg.is-user .nx-bubble{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-html:not(.noxia-theme-light) .nx-ui2 .nx-send:not(:disabled){background-image:linear-gradient(to right,#9333ea,#4f46e5);border:0;color:#fff;transition:transform .15s,box-shadow .2s}
-html:not(.noxia-theme-light) .nx-ui2 .nx-send:not(:disabled):hover{box-shadow:0 8px 30px -8px rgba(124,58,237,.6)}
-html:not(.noxia-theme-light) .nx-ui2 .nx-send:not(:disabled):active{transform:scale(.95)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-composer{background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.1);border-radius:1.25rem;transition:box-shadow .2s,border-color .2s}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-composer:hover{border-color:rgba(168,85,247,.3);box-shadow:0 10px 40px -12px rgba(168,85,247,.18)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-composer:focus-within{border-color:rgba(168,85,247,.6);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-msg.is-user .nx-bubble{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-send:not(:disabled){background-image:linear-gradient(to right,#9333ea,#4f46e5);border:0;color:#fff;transition:transform .15s,box-shadow .2s}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-send:not(:disabled):hover{box-shadow:0 8px 30px -8px rgba(124,58,237,.6)}
+html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-send:not(:disabled):active{transform:scale(.95)}
 
 
 /* Lueur néon violette au survol des cartes (cartes du tableau de bord et panneaux du chat). */
