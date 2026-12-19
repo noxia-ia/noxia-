@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/lib/config";
+
 export function Hero() {
   return (
     <section id="accueil" className="relative overflow-hidden">
@@ -16,7 +17,15 @@ export function Hero() {
           </div>
         </div>
         <div className="relative mx-auto aspect-square w-full max-w-md" aria-label="Logo officiel GLADYS Human AI">
-          <Image src="/brand/gladys-human-ai.svg" alt="Logo officiel GLADYS — Human AI" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-contain" />
+          <Image
+            src="/brand/gladys-human-ai.svg"
+            alt="Logo officiel GLADYS — Human AI"
+            fill
+            priority
+            unoptimized
+            sizes="(max-width: 768px) 90vw, 42vw"
+            className="object-contain"
+          />
         </div>
       </div>
     </section>
