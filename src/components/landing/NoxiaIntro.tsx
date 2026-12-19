@@ -48,8 +48,8 @@ export function NoxiaIntro() {
           <Image
             src="/brand/gladys-ai.svg"
             alt="GLADYS AI"
-            width={720}
-            height={480}
+            width={900}
+            height={260}
             priority
             className="noxia-intro__logo"
           />
