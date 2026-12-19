@@ -15,9 +15,8 @@ export function Hero() {
             <Button href="#fonctionnalites" variant="ghost">Découvrir GLADYS</Button>
           </div>
         </div>
-        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-noxia-violet/25 bg-noxia-night/80 shadow-noxia" aria-label="Logo officiel GLADYS Human AI">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_40%,rgba(155,77,255,.28),transparent_48%),radial-gradient(circle_at_35%_70%,rgba(25,191,255,.18),transparent_50%)]" />
-          <Image src="/brand/gladys-human-ai.svg" alt="Logo officiel GLADYS — Human AI" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-contain p-3" />
+        <div className="relative mx-auto aspect-square w-full max-w-md" aria-label="Logo officiel GLADYS Human AI">
+          <Image src="/brand/gladys-human-ai.svg" alt="Logo officiel GLADYS — Human AI" fill priority sizes="(max-width: 768px) 90vw, 42vw" className="object-contain" />
         </div>
       </div>
     </section>
