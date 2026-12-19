@@ -8,8 +8,9 @@ export function ThemeSync({ theme, hasPref = true }: { theme: "dark" | "light" |
     const root = document.documentElement;
     const apply = () => {
       const light = theme === "light" || (theme === "system" && window.matchMedia("(prefers-color-scheme: light)").matches);
-      root.classList.toggle("noxia-theme-light", light);
-      try { localStorage.setItem("noxia-theme", light ? "light" : "dark"); } catch { /* stockage indisponible */ }
+      root.classList.toggle("gladys-theme-light", light);
+      root.classList.remove("noxia-theme-light");
+      try { localStorage.setItem("gladys-theme", light ? "light" : "dark"); } catch { /* stockage indisponible */ }
     };
     apply();
     if (theme !== "system") return;
