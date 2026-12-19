@@ -776,3 +776,20 @@ html.gladys-theme-lavender .noxia-app-shell .nx-legal,html.gladys-theme-mint .no
 .gladys-theme-light .nx-brand-pill{color:#7254b4;background:rgba(157,123,234,.1)}
 .gladys-theme-dark .nx-quick-card{background:rgba(23,24,43,.72);border-color:rgba(191,174,235,.16);color:#f3efff}
 .gladys-theme-dark .nx-brand-pill{color:#c5a9ff}
+
+
+/* Gladys HUMAN AI — dark OLED and pastel surfaces */
+html.gladys-theme-dark{--nx-bg:#10111b;--nx-panel:#151625;--nx-surface:#1b1d2e;--nx-surface-2:#25273a;--nx-line:rgba(205,190,240,.16);--nx-text:#f4f0ff;--nx-muted:#b6afc9;--nx-hover:rgba(173,143,240,.14)}
+html.gladys-theme-dark body,html.gladys-theme-dark .nx-shell,html.gladys-theme-dark .nx-main{background:var(--nx-bg);color:var(--nx-text)}
+html.gladys-theme-dark .nx-panel{background:linear-gradient(180deg,#171827,#12131f);border-color:var(--nx-line)}
+html.gladys-theme-dark .nx-topbar{background:rgba(18,19,31,.88);border-color:var(--nx-line)}
+html.gladys-theme-dark .nx-new-chat,html.gladys-theme-dark .nx-chip,html.gladys-theme-dark .nx-quick-card{background:rgba(255,255,255,.045);border-color:var(--nx-line);color:var(--nx-text)}
+html.gladys-theme-dark .nx-composer,html.gladys-theme-dark textarea,html.gladys-theme-dark input,html.gladys-theme-dark select{color:var(--nx-text)}
+html.gladys-theme-dark .nx-brand-pill{color:#d1baff;background:rgba(157,123,234,.13);border-color:rgba(191,166,255,.28)}
+html.gladys-theme-dark .nx-welcome{background:radial-gradient(ellipse at 50% 15%,rgba(157,123,234,.13),transparent 52%),radial-gradient(ellipse at 15% 85%,rgba(110,165,255,.08),transparent 45%)}
+html.gladys-theme-light .nx-welcome{background:radial-gradient(ellipse at 50% 15%,rgba(157,123,234,.12),transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(110,165,255,.12),transparent 45%)}
+html.gladys-theme-mint.gladys-theme-dark{--gladys-accent:#67cba9;--gladys-accent-2:#8de0c5}
+html.gladys-theme-sky.gladys-theme-dark{--gladys-accent:#83b9f1;--gladys-accent-2:#a9d1ff}
+html.gladys-theme-lavender.gladys-theme-dark{--gladys-accent:#b69af1;--gladys-accent-2:#d0b9ff}
+.gladys-theme-settings .gladys-theme-choice{min-width:0}
+.gladys-theme-settings .gladys-theme-choice:focus-visible{outline:2px solid var(--gladys-accent,#9D7BEA);outline-offset:3px}
