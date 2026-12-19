@@ -13,8 +13,8 @@ type Props = { userId: string; name: string; planLabel: string; credits: number;
 
 const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/dashboard/overview", label: "Accueil", icon: "home" },
-  { href: "/dashboard/creations", label: "Bibliothèque d’images", icon: "folder" },
-  { href: "/dashboard/creations?tab=conversation", label: "Historique", icon: "chat" },
+  { href: "/dashboard/creations", label: "Bibliothèque", icon: "folder" },
+  { href: "/dashboard/creations?tab=conversation", label: "Mes conversations", icon: "chat" },
   { href: "/dashboard/credits", label: "Crédit journalier", icon: "coin" },
   { href: "/dashboard/agents", label: "Mes agents", icon: "chat" },
   { href: "/dashboard/tools", label: "Outils", icon: "sparkle" },
@@ -94,7 +94,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
         <header className="nx-topbar">
           <button ref={menuBtn} type="button" className="nx-icon-btn nx-only-mobile" onClick={() => setOpen(true)} aria-label="Ouvrir le menu" aria-expanded={open} aria-controls="nx-panel"><Icon name="menu" size={22} /></button>
           <div className="nx-topbar-logo nx-only-mobile"><Logo compact /></div>
-          <div className="nx-topbar-right">
+          <div className="nx-topbar-right">\n            <span className="nx-brand-pill" aria-label="Gladys HUMAN AI">HUMAN AI</span>\n            {planLabel.toLowerCase().includes("pro") && <span className="nx-pro-pill">Pro</span>}
             <Link href="/dashboard/credits" className="nx-credits" aria-label="Mes crédits"><Icon name="coin" size={16} /><LiveCreditBalance userId={userId} initialCredits={credits} /></Link>
             <ThemeToggle persist />
             <Link href="/dashboard/settings" className="noxia-avatar nx-avatar-link" aria-label="Mon profil">{initial}</Link>
