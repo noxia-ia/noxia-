@@ -9,7 +9,7 @@ export function ThemeToggle({ persist = false, className = "" }: { persist?: boo
   const [, start] = useTransition();
   useEffect(() => {
     const root = document.documentElement;
-    const read = () => setLight(root.classList.contains("noxia-theme-light"));
+    const read = () => setLight(root.classList.contains("gladys-theme-light"));
     read();
     const obs = new MutationObserver(read);
     obs.observe(root, { attributes: true, attributeFilter: ["class"] });
@@ -17,8 +17,8 @@ export function ThemeToggle({ persist = false, className = "" }: { persist?: boo
   }, []);
   function toggle() {
     const next = !light;
-    document.documentElement.classList.toggle("noxia-theme-light", next);
-    try { localStorage.setItem("noxia-theme", next ? "light" : "dark"); } catch { /* stockage indisponible */ }
+    document.documentElement.classList.toggle("gladys-theme-light", next);
+    try { localStorage.setItem("gladys-theme", next ? "light" : "dark"); } catch { /* stockage indisponible */ }
     setLight(next);
     if (persist) start(() => { void setThemeAction(next ? "light" : "dark"); });
   }
