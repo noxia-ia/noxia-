@@ -44,7 +44,7 @@ export default async function CreditsPage() {
           const credits = p.credits ?? 0;
           return (
             <article key={id} className={`flex flex-col rounded-md border bg-noxia-night p-5 ${id === "pro" ? "border-noxia-violet/60" : "border-noxia-silver/15"}`}>
-              <h2 className="font-display tracking-widest text-noxia-silver">{p.name.replace(/^NOXIA\s+/, "Pack ")}</h2>
+              <h2 className="font-display tracking-widest text-noxia-silver">{p.name.replace(/^GLADYS\s+/, "Pack ")}</h2>
               <p className="mt-3 text-3xl text-noxia-silver">{price ? priceLabel(price) : "Prix à définir"}</p>
               <p className="mt-1 text-lg text-noxia-violet">{credits} crédits</p>
               <ul className="mt-4 space-y-1 text-sm text-noxia-ash">
