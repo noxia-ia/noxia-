@@ -704,3 +704,47 @@ html.gladys-theme-sky .nx-send,html.gladys-theme-sky .noxia-gradient-btn{backgro
 .nx-theme-dot.is-mint{background:#299b79;box-shadow:0 0 0 3px rgba(41,155,121,.13)}
 .nx-theme-dot.is-sky{background:#438bd9;box-shadow:0 0 0 3px rgba(67,139,217,.13)}
 @media(max-width:420px){.nx-theme-toggle span{display:none}.nx-theme-toggle{padding:0 8px}}
+
+
+/* GLADYS HUMAN AI — finition professionnelle des trois thèmes lumineux. */
+html.gladys-theme-lavender,html.gladys-theme-mint,html.gladys-theme-sky{color-scheme:light}
+html.gladys-theme-lavender .nx-main,html.gladys-theme-mint .nx-main,html.gladys-theme-sky .nx-main{background:var(--gladys-bg);color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-scroll,html.gladys-theme-mint .nx-scroll,html.gladys-theme-sky .nx-scroll{background:var(--gladys-bg);color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-chat,html.gladys-theme-mint .nx-chat,html.gladys-theme-sky .nx-chat{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--gladys-accent) 10%,transparent),transparent 48%),var(--gladys-bg)}
+html.gladys-theme-lavender .nx-topbar,html.gladys-theme-mint .nx-topbar,html.gladys-theme-sky .nx-topbar{color:var(--gladys-ink);box-shadow:0 1px 0 rgba(40,50,80,.06)}
+html.gladys-theme-lavender .nx-chat-head,html.gladys-theme-mint .nx-chat-head,html.gladys-theme-sky .nx-chat-head{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-welcome h1,html.gladys-theme-mint .nx-welcome h1,html.gladys-theme-sky .nx-welcome h1{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-welcome-brand-name,html.gladys-theme-mint .nx-welcome-brand-name,html.gladys-theme-sky .nx-welcome-brand-name{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-welcome .nx-chip,html.gladys-theme-mint .nx-welcome .nx-chip,html.gladys-theme-sky .nx-welcome .nx-chip{background:rgba(255,255,255,.78);border-color:color-mix(in srgb,var(--gladys-accent) 18%,white);color:var(--gladys-ink);box-shadow:0 5px 18px rgba(45,55,85,.05)}
+html.gladys-theme-lavender .nx-welcome .nx-chip.is-on,html.gladys-theme-mint .nx-welcome .nx-chip.is-on,html.gladys-theme-sky .nx-welcome .nx-chip.is-on{background:var(--gladys-tint);border-color:color-mix(in srgb,var(--gladys-accent) 38%,white);color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-msg.is-bot .nx-bubble,html.gladys-theme-mint .nx-msg.is-bot .nx-bubble,html.gladys-theme-sky .nx-msg.is-bot .nx-bubble{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-composer-wrap,html.gladys-theme-mint .nx-composer-wrap,html.gladys-theme-sky .nx-composer-wrap{background:linear-gradient(to top,var(--gladys-bg) 78%,color-mix(in srgb,var(--gladys-bg) 88%,transparent) 92%,transparent)}
+html.gladys-theme-lavender .nx-composer textarea,html.gladys-theme-mint .nx-composer textarea,html.gladys-theme-sky .nx-composer textarea{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-composer textarea::placeholder,html.gladys-theme-mint .nx-composer textarea::placeholder,html.gladys-theme-sky .nx-composer textarea::placeholder{color:color-mix(in srgb,var(--gladys-ink) 48%,white)}
+html.gladys-theme-lavender .nx-composer .nx-icon-btn,html.gladys-theme-mint .nx-composer .nx-icon-btn,html.gladys-theme-sky .nx-composer .nx-icon-btn{color:var(--gladys-ink)}
+html.gladys-theme-lavender .nx-legal,html.gladys-theme-mint .nx-legal,html.gladys-theme-sky .nx-legal{color:color-mix(in srgb,var(--gladys-ink) 62%,white)}
+/* Le tiroir de navigation reste bleu nuit, comme une signature constante de GLADYS. */
+html.gladys-theme-lavender .nx-panel,html.gladys-theme-mint .nx-panel,html.gladys-theme-sky .nx-panel{background:linear-gradient(180deg,#10182d,#0b1224);border-color:rgba(148,163,184,.16);color:#f4f6fb}
+html.gladys-theme-lavender .nx-panel .nx-panel-title,html.gladys-theme-mint .nx-panel .nx-panel-title,html.gladys-theme-sky .nx-panel .nx-panel-title{color:#aab5ca}
+html.gladys-theme-lavender .nx-panel .nx-conv,html.gladys-theme-mint .nx-panel .nx-conv,html.gladys-theme-sky .nx-panel .nx-conv,html.gladys-theme-lavender .nx-panel .nx-nav-link,html.gladys-theme-mint .nx-panel .nx-nav-link,html.gladys-theme-sky .nx-panel .nx-nav-link{color:#e5eaf4}
+html.gladys-theme-lavender .nx-panel .nx-conv:hover,html.gladys-theme-mint .nx-panel .nx-conv:hover,html.gladys-theme-sky .nx-panel .nx-conv:hover,html.gladys-theme-lavender .nx-panel .nx-nav-link:hover,html.gladys-theme-mint .nx-panel .nx-nav-link:hover,html.gladys-theme-sky .nx-panel .nx-nav-link:hover{background:rgba(255,255,255,.07)}
+html.gladys-theme-lavender .nx-panel .nx-conv.is-active,html.gladys-theme-mint .nx-panel .nx-conv.is-active,html.gladys-theme-sky .nx-panel .nx-conv.is-active{background:rgba(148,112,230,.2);color:#fff}
+html.gladys-theme-lavender .nx-panel .nx-history-search,html.gladys-theme-mint .nx-panel .nx-history-search,html.gladys-theme-sky .nx-panel .nx-history-search{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);color:#f4f6fb}
+html.gladys-theme-lavender .nx-panel .nx-history-search input,html.gladys-theme-mint .nx-panel .nx-history-search input,html.gladys-theme-sky .nx-panel .nx-history-search input{color:#fff}
+html.gladys-theme-lavender .nx-panel .nx-history-search input::placeholder,html.gladys-theme-mint .nx-panel .nx-history-search input::placeholder,html.gladys-theme-sky .nx-panel .nx-history-search input::placeholder{color:#9ca9bf}
+html.gladys-theme-lavender .nx-panel .nx-panel-empty,html.gladys-theme-mint .nx-panel .nx-panel-empty,html.gladys-theme-sky .nx-panel .nx-panel-empty{color:#9ca9bf}
+html.gladys-theme-lavender .nx-panel .nx-premium,html.gladys-theme-mint .nx-panel .nx-premium,html.gladys-theme-sky .nx-panel .nx-premium{background:linear-gradient(120deg,rgba(147,92,226,.24),rgba(68,117,203,.16));border-color:rgba(178,147,240,.28);color:#fff}
+.gladys-theme-settings{padding:2px 0}
+.gladys-theme-choice{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;padding:10px 6px;border:1px solid rgba(148,163,184,.22);border-radius:14px;background:#fff;color:#253047;text-align:center;transition:border-color .18s,box-shadow .18s,transform .18s}
+.gladys-theme-choice:hover{transform:translateY(-2px)}
+.gladys-theme-choice.is-selected{border-color:#8c65d8;box-shadow:0 0 0 2px rgba(140,101,216,.15)}
+.gladys-theme-choice strong{font-size:13px}
+.gladys-theme-choice small{font-size:10px;color:#718096}
+.gladys-theme-swatch{display:flex;width:100%;height:54px;align-items:flex-end;gap:3px;padding:5px;border-radius:9px;overflow:hidden}
+.gladys-theme-swatch i{display:block;flex:1;height:70%;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.72)}
+.gladys-theme-swatch i:nth-child(2){height:92%}
+.gladys-theme-swatch i:nth-child(3){height:52%}
+.gladys-theme-choice-lavender .gladys-theme-swatch{background:linear-gradient(135deg,#f2eaff,#b99be9 58%,#7d8fe4)}
+.gladys-theme-choice-mint .gladys-theme-swatch{background:linear-gradient(135deg,#e4f8ee,#8dd7bd 58%,#319e8e)}
+.gladys-theme-choice-sky .gladys-theme-swatch{background:linear-gradient(135deg,#e7f3ff,#9cc8f2 58%,#4b91dc)}
+@media(max-width:420px){.gladys-theme-choice{padding:8px 4px}.gladys-theme-choice small{font-size:9px}.gladys-theme-swatch{height:44px}}
