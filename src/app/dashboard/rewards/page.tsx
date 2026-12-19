@@ -1,5 +1,5 @@
 import { getSessionProfile } from "@/lib/auth";
-import { GladysRewardedCampaign, type RewardedCampaignData } from "@/components/NoxiaRewardedCampaign";
+import { GladysRewardedCampaign, type RewardedCampaignData } from "@/components/GladysRewardedCampaign";
 import { LiveCreditBalance } from "@/components/dashboard/LiveCreditBalance";
 import { startRewardWatchAction, heartbeatRewardWatchAction, completeRewardWatchAction, claimRewardAction } from "./actions";
 
