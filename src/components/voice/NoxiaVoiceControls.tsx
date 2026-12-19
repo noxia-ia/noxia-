@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GladysPresence } from "@/components/voice/GladysPresence";
+import { GladysPresence } from "@/components/voice/NoxiaPresence";
 import { VoiceOrb } from "@/components/voice/VoiceOrb";
 
 type VoiceState = "idle" | "listening" | "transcribing" | "speaking" | "thinking";
@@ -337,5 +337,5 @@ export function GladysVoiceControls({
   </div>;
 }
 
-/** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
-export const GladysVoiceControls = GladysVoiceControls;
+/** Alias de compatibilité pour les imports historiques. */
+export const NoxiaVoiceControls = GladysVoiceControls;
