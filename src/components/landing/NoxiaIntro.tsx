@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const INTRO_KEY = "noxia-intro-seen";
+const INTRO_KEY = "gladys-intro-seen";
 
 export function NoxiaIntro() {
   const [visible, setVisible] = useState(true);
