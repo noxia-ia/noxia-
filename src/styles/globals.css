@@ -38,8 +38,8 @@ body{background:#050812;color:#eef2f8}
 @media (max-width:767px) { .gladys-intro__copy { min-height:120px; } .gladys-intro__logo-wrap { width:100vw; max-width:680px; } .gladys-intro__orbit { width:120vw; } .gladys-intro__orbit--two { width:90vw; } }
 
 /* GLADYS AI dashboard visual system — identité actuelle */
-.noxia-app-shell{min-height:100vh;background:#030712;color:#eef2f8;overflow-x:hidden}
-.noxia-app-shell a{text-decoration:none}
+.gladys-app-shell{min-height:100vh;background:#030712;color:#eef2f8;overflow-x:hidden}
+.gladys-app-shell a{text-decoration:none}
 
 /* Barre du haut */
 .noxia-topbar{height:84px;display:flex;align-items:center;gap:28px;padding:0 24px;border-bottom:1px solid rgba(132,150,190,.16);background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);backdrop-filter:blur(18px);position:sticky;top:0;z-index:40;transition:border-color .2s,box-shadow .2s,transform .2s}
@@ -78,7 +78,7 @@ body{background:#050812;color:#eef2f8}
 .gladys-sidebar-footer .gladys-logo-image{height:58px}
 
 /* Contenu */
-.noxia-main{min-width:0;flex:1}
+.gladys-main{min-width:0;flex:1}
 .gladys-dashboard{max-width:1440px;margin:0 auto;padding:22px 24px 30px}
 .gladys-welcome-grid,.gladys-content-grid{display:grid;grid-template-columns:minmax(0,1fr) 394px;gap:24px}
 .gladys-content-grid{margin-top:20px}
@@ -231,7 +231,7 @@ body{background:#050812;color:#eef2f8}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-sidebar{background:linear-gradient(180deg,#f7f9ff,#e9eef8);border-color:rgba(52,76,120,.14)}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-side-link{color:#34425b}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-side-link:hover{background:rgba(112,72,230,.09);color:#182238}
-:is(.noxia-theme-light,.gladys-theme-light) .noxia-main{background:#eef3fb}
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-main{background:#eef3fb}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-text strong{color:#172033}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-text small,:is(.noxia-theme-light,.gladys-theme-light) .noxia-profile{color:#58667d}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-profile-pop{background:#fff;border-color:rgba(52,76,120,.18);box-shadow:0 18px 40px rgba(32,52,88,.18)}
@@ -239,16 +239,16 @@ body{background:#050812;color:#eef2f8}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-premium-mini{background:linear-gradient(135deg,#f3edff,#e8f1ff)}
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-dashboard .gladys-credit-card,
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-dashboard .gladys-bonus-card{background:linear-gradient(160deg,#fff,#eef4ff)}
-:is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell .noxia-silver{color:#172033}
-:is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell section.bg-noxia-night,
-:is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell .bg-noxia-night{background:#fff!important}
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell .noxia-silver{color:#172033}
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell section.bg-noxia-night,
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell .bg-noxia-night{background:#fff!important}
 
 
 /* ===== NOXIA — nouvelle structure : la discussion d'abord ===== */
 :root{--nx-bg:#050812;--nx-panel:#070d1c;--nx-surface:#0c1428;--nx-surface-2:#131d38;--nx-line:rgba(132,150,190,.2);--nx-text:#eef2f8;--nx-muted:#9aa6bf;--nx-violet:#9B4DFF;--nx-hover:rgba(155,77,255,.14);--nx-danger:#ff8da1}
 :is(.noxia-theme-light,.gladys-theme-light){--nx-bg:#f4f6fb;--nx-panel:#ffffff;--nx-surface:#ffffff;--nx-surface-2:#e8edf9;--nx-line:rgba(52,76,120,.2);--nx-text:#172033;--nx-muted:#566480;--nx-hover:rgba(112,72,230,.1);--nx-danger:#c0283f}
 :is(.noxia-theme-light,.gladys-theme-light) body{background:var(--nx-bg);color:var(--nx-text)}
-:is(.noxia-theme-light,.gladys-theme-light) .noxia-app-shell{background:var(--nx-bg)}
+:is(.noxia-theme-light,.gladys-theme-light) .gladys-app-shell{background:var(--nx-bg)}
 /* Le logo a un fond transparent pensé pour le sombre : en thème clair, il reste net dans un petit cadre sombre arrondi. */
 :is(.noxia-theme-light,.gladys-theme-light) .gladys-logo{background:#070d1c;border-radius:12px;padding:4px 12px}
 
@@ -479,7 +479,7 @@ html:not(:is(.noxia-theme-light,.gladys-theme-light)) .nx-ui2 .nx-send:not(:disa
 .gladys-credit-card:hover,.gladys-bonus-card:hover,.gladys-module-card:hover,.gladys-special-card:hover,.gladys-streak-card:hover,.gladys-creations-card:hover,.gladys-hero-card:hover,.gladys-premium-mini:hover,.nx-new-chat:hover,.nx-chip:hover{border-color:rgba(168,85,247,.3);box-shadow:0 10px 40px -12px rgba(168,85,247,.25)}
 .noxia-gradient-btn,.nx-send{background-image:linear-gradient(to right,#9333ea,#4f46e5)!important}
 .gladys-side-link.is-active{background:linear-gradient(to right,#9333ea,#4f46e5);border-color:rgba(192,132,252,.5);box-shadow:0 0 24px rgba(147,51,234,.35)}
-.noxia-app-shell,.nx-shell{background:radial-gradient(circle at 85% 0,rgba(168,85,247,.16),transparent 45%),radial-gradient(circle at 5% 100%,rgba(79,70,229,.14),transparent 50%),#050812}
+.gladys-app-shell,.nx-shell{background:radial-gradient(circle at 85% 0,rgba(168,85,247,.16),transparent 45%),radial-gradient(circle at 5% 100%,rgba(79,70,229,.14),transparent 50%),#050812}
 
 /* Bande d'annonces défilante (de droite à gauche, boucle continue, pause au survol). */
 .nx-ad-ticker{padding:6px 6px 6px 0;overflow:hidden}
