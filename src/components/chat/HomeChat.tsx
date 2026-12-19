@@ -18,7 +18,7 @@ import { classifyFile, folderToZip, SERVER_SUPPORT, UNSUPPORTED_MESSAGE, type Pi
 
 const QUICK: { prompt: string; label: string; detail: string; icon: IconName }[] = [
   { prompt: "Aide-moi à générer un contenu : texte, image ou code.", label: "Générer du contenu", detail: "Texte, image, code…", icon: "sparkle" },
-  { prompt: "Aide-moi à analyser cette idée ou ce document.", label: "Analyser une idée", detail: "Comprendre et structurer", icon: "file" },
+  { prompt: "Aide-moi à analyser cette idée ou ce document.", label: "Analyser une idée", detail: "Comprendre et structurer", icon: "files" },
   { prompt: "Trouve des solutions claires à la question suivante : ", label: "Trouver des solutions", detail: "Réponses et conseils", icon: "lightbulb" },
   { prompt: "Je veux créer, innover et explorer une nouvelle idée.", label: "Créer et explorer", detail: "Faisons émerger une idée", icon: "compass" },
 ];
@@ -70,7 +70,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
     for (const file of incoming) {
       const kind = classifyFile(file);
       if (!kind) { addError(file, "image", "Type non pris en charge (image, ZIP)."); continue; }
-      if (!SERVER_SUPPORT[kind]) { addError(file, kind, UNSUPPORTED_MESSAGE[kind]); continue; } // PDF/RAR : refusés ici tant que le serveur ne les gère pas
+      if (!SERVER_SUPPORT[kind]) { addError(file, kind, UNSUPPORTED_MESSAGE[kind]); continue; }
       if (file.size > maxUploadMb * 1024 * 1024) { addError(file, kind, `Fichier trop volumineux (${maxUploadMb} Mo maximum).`); continue; }
       upload(file, kind);
     }
@@ -85,7 +85,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
   function upload(file: File, kind: PickKind) {
     const key = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     setDrafts(ds => [...ds, { key, kind, name: file.name, size: file.size, progress: 0, state: "uploading", preview: kind === "image" ? URL.createObjectURL(file) : undefined }]);
-    const xhr = new XMLHttpRequest(); // XMLHttpRequest : seul moyen d'afficher une vraie progression d'envoi
+    const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/chat/attachments");
     xhr.upload.onprogress = e => { if (e.lengthComputable) patchDraft(key, { progress: Math.round((e.loaded / e.total) * 100) }); };
     xhr.onerror = () => patchDraft(key, { state: "error", error: "Envoi impossible. Vérifie ta connexion." });
@@ -126,10 +126,9 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
   function onKey(e: KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); }
   }
-  // Recherche locale : uniquement dans les messages déjà affichés (rien n'est envoyé au serveur).
   const q = query.trim().toLowerCase();
   const matches = finding && q ? messages.filter(m => m.status === "completed" && m.content.toLowerCase().includes(q)).map(m => m.id) : [];
-  useEffect(() => { const id = matches[hit]; if (id) bubbles.current.get(id)?.scrollIntoView({ block: "center", behavior: "smooth" }); }, [hit, q]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const id = matches[hit]; if (id) bubbles.current.get(id)?.scrollIntoView({ block: "center", behavior: "smooth" }); }, [hit, q]);
   function closeFind() { setFinding(false); setQuery(""); setHit(0); }
   async function copyMessage(content: string) {
     try { await navigator.clipboard.writeText(content); setNotice({ kind: "error", text: "Réponse copiée." }); }
@@ -140,7 +139,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
     try { if (navigator.share) { await navigator.share({ title: "Discussion GLADYS", url }); return; } } catch (e) { if ((e as Error).name === "AbortError") return; }
     await navigator.clipboard.writeText(url); setNotice({ kind: "error", text: "Lien de la discussion copié." });
   }
-  const cost = chatMessageCreditCost(readyDrafts.map(d => d.kind as "image" | "zip")); // seuls image/zip peuvent être « prêts »
+  const cost = chatMessageCreditCost(readyDrafts.map(d => d.kind as "image" | "zip"));
 
   return (
     <div className="nx-chat">
