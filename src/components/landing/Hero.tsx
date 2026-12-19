@@ -16,15 +16,16 @@ export function Hero() {
             <Button href="#fonctionnalites" variant="ghost">Découvrir GLADYS</Button>
           </div>
         </div>
-        <div className="relative mx-auto aspect-square w-full max-w-md" aria-label="Logo officiel GLADYS Human AI">
+        <div className="mx-auto w-full max-w-[560px]" aria-label="Logo officiel GLADYS Human AI">
           <Image
-            src="/brand/gladys-human-ai.svg"
-            alt="Logo officiel GLADYS — Human AI"
-            fill
+            src="/brand/gladys-ai.svg"
+            alt="Logo officiel GLADYS — HUMAN AI"
+            width={900}
+            height={260}
             priority
             unoptimized
             sizes="(max-width: 768px) 90vw, 42vw"
-            className="object-contain"
+            className="block h-auto w-full object-contain"
           />
         </div>
       </div>
