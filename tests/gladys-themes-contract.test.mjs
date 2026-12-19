@@ -16,7 +16,7 @@ for (const theme of ["lavender", "mint", "sky"]) {
   assert.ok(css.includes(`html.gladys-theme-${theme}`), `Global styles are missing ${theme}.`);
 }
 assert.match(toggle, /localStorage\.setItem\("gladys-theme"/, "Theme selection must persist on the device.");
-assert.match(preferences, /aria-pressed=\{gladysTheme === item\.id\}/, "Theme selection must be accessible.");
+assert.match(preferences, /aria-pressed=\{theme === item\.id\}/, "Theme selection must be accessible.");
 assert.match(css, /\.nx-composer/, "The conversation composer must be themed.");
 assert.match(css, /\.nx-panel/, "The navigation panel must be themed.");
 assert.match(css, /bg-noxia-night/, "Settings and other dashboard surfaces must support light themes.");
