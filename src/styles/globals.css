@@ -8,7 +8,7 @@ body{background:#050812;color:#eef2f8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 
-.noxia-intro {
+.gladys-intro {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -16,26 +16,26 @@ body{background:#050812;color:#eef2f8}
   place-items: center;
   overflow: hidden;
   background: #02040a;
-  animation: noxiaIntroOut .8s 3.7s ease forwards;
+  animation: gladysIntroOut .8s 3.7s ease forwards;
 }
-.noxia-intro__backdrop { position:absolute; inset:0; background: radial-gradient(circle at 50% 45%, rgba(25,191,255,.12), transparent 34%), radial-gradient(circle at 50% 55%, rgba(155,77,255,.16), transparent 52%); }
-.noxia-intro__core { position:absolute; width:min(42vw,420px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.9) 0 1%,rgba(25,191,255,.35) 4%,rgba(155,77,255,.16) 24%,transparent 66%); filter:blur(1px); animation:noxiaCorePulse 2.8s ease-in-out infinite; }
-.noxia-intro__orbit { position:absolute; width:min(78vw,900px); aspect-ratio:1; border:1px solid rgba(155,77,255,.24); border-radius:50%; transform:rotate(-18deg); animation:noxiaOrbit 7s linear infinite; }
-.noxia-intro__orbit--two { width:min(56vw,680px); border-color:rgba(25,191,255,.22); transform:rotate(22deg); animation-duration:5s; animation-direction:reverse; }
-.noxia-intro__content { position:relative; z-index:2; display:flex; width:min(92vw,860px); flex-direction:column; align-items:center; text-align:center; }
-.noxia-intro__logo-wrap { width:min(82vw,760px); animation:noxiaLogoIn 1.25s cubic-bezier(.16,1,.3,1) both; }
-.noxia-intro__logo { display:block; width:100%; height:auto; object-fit:contain; mix-blend-mode:screen; }
-.noxia-intro__copy { min-height:90px; margin-top:-22px; }
-.noxia-intro__line { margin:8px 0 0; color:#DDE5F2; font-size:clamp(1rem,2vw,1.35rem); opacity:0; transform:translateY(12px); transition:opacity .65s ease, transform .65s ease; }
-.noxia-intro__line.is-visible { opacity:1; transform:translateY(0); }
-.noxia-intro__line--accent { color:#B98BFF; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
-.noxia-intro__skip { margin-top:24px; min-height:44px; padding:0 18px; border:1px solid rgba(221,229,242,.18); border-radius:999px; background:rgba(5,8,18,.55); color:#8D96A8; font-size:.8rem; backdrop-filter:blur(10px); transition:color .2s ease,border-color .2s ease; }
-.noxia-intro__skip:hover { color:#fff; border-color:rgba(155,77,255,.55); }
-@keyframes noxiaLogoIn { from { opacity:0; transform:scale(.92) translateY(18px); filter:blur(10px); } to { opacity:1; transform:scale(1) translateY(0); filter:blur(0); } }
-@keyframes noxiaCorePulse { 0%,100% { transform:scale(.9); opacity:.45; } 50% { transform:scale(1.12); opacity:.8; } }
-@keyframes noxiaOrbit { from { transform:rotate(-18deg) scale(.98); } to { transform:rotate(342deg) scale(.98); } }
-@keyframes noxiaIntroOut { to { opacity:0; visibility:hidden; pointer-events:none; } }
-@media (max-width:767px) { .noxia-intro__copy { min-height:120px; } .noxia-intro__logo-wrap { width:100vw; max-width:680px; } .noxia-intro__orbit { width:120vw; } .noxia-intro__orbit--two { width:90vw; } }
+.gladys-intro__backdrop { position:absolute; inset:0; background: radial-gradient(circle at 50% 45%, rgba(25,191,255,.12), transparent 34%), radial-gradient(circle at 50% 55%, rgba(155,77,255,.16), transparent 52%); }
+.gladys-intro__core { position:absolute; width:min(42vw,420px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.9) 0 1%,rgba(25,191,255,.35) 4%,rgba(155,77,255,.16) 24%,transparent 66%); filter:blur(1px); animation:gladysCorePulse 2.8s ease-in-out infinite; }
+.gladys-intro__orbit { position:absolute; width:min(78vw,900px); aspect-ratio:1; border:1px solid rgba(155,77,255,.24); border-radius:50%; transform:rotate(-18deg); animation:gladysOrbit 7s linear infinite; }
+.gladys-intro__orbit--two { width:min(56vw,680px); border-color:rgba(25,191,255,.22); transform:rotate(22deg); animation-duration:5s; animation-direction:reverse; }
+.gladys-intro__content { position:relative; z-index:2; display:flex; width:min(92vw,860px); flex-direction:column; align-items:center; text-align:center; }
+.gladys-intro__logo-wrap { width:min(82vw,760px); animation:gladysLogoIn 1.25s cubic-bezier(.16,1,.3,1) both; }
+.gladys-intro__logo { display:block; width:100%; height:auto; object-fit:contain;  }
+.gladys-intro__copy { min-height:90px; margin-top:-22px; }
+.gladys-intro__line { margin:8px 0 0; color:#DDE5F2; font-size:clamp(1rem,2vw,1.35rem); opacity:0; transform:translateY(12px); transition:opacity .65s ease, transform .65s ease; }
+.gladys-intro__line.is-visible { opacity:1; transform:translateY(0); }
+.gladys-intro__line--accent { color:#B98BFF; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.gladys-intro__skip { margin-top:24px; min-height:44px; padding:0 18px; border:1px solid rgba(221,229,242,.18); border-radius:999px; background:rgba(5,8,18,.55); color:#8D96A8; font-size:.8rem; backdrop-filter:blur(10px); transition:color .2s ease,border-color .2s ease; }
+.gladys-intro__skip:hover { color:#fff; border-color:rgba(155,77,255,.55); }
+@keyframes gladysLogoIn { from { opacity:0; transform:scale(.92) translateY(18px); filter:blur(10px); } to { opacity:1; transform:scale(1) translateY(0); filter:blur(0); } }
+@keyframes gladysCorePulse { 0%,100% { transform:scale(.9); opacity:.45; } 50% { transform:scale(1.12); opacity:.8; } }
+@keyframes gladysOrbit { from { transform:rotate(-18deg) scale(.98); } to { transform:rotate(342deg) scale(.98); } }
+@keyframes gladysIntroOut { to { opacity:0; visibility:hidden; pointer-events:none; } }
+@media (max-width:767px) { .gladys-intro__copy { min-height:120px; } .gladys-intro__logo-wrap { width:100vw; max-width:680px; } .gladys-intro__orbit { width:120vw; } .gladys-intro__orbit--two { width:90vw; } }
 
 /* GLADYS AI dashboard visual system — aligné sur la maquette validée */
 .noxia-app-shell{min-height:100vh;background:#030712;color:#eef2f8;overflow-x:hidden}
