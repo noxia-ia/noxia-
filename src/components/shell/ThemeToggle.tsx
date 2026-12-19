@@ -16,7 +16,9 @@ export function ThemeToggle({ persist = false, className = "" }: { persist?: boo
 
   function apply(value: GladysTheme) {
     const root = document.documentElement;
-    const dark = root.dataset.gladysDark === "true" || localStorage.getItem("gladys-dark-mode") === "true";
+    let storedDark = false;
+    try { storedDark = localStorage.getItem("gladys-dark-mode") === "true"; } catch { /* stockage indisponible */ }
+    const dark = root.dataset.gladysDark === "true" || storedDark;
     root.classList.remove("gladys-theme-dark", "gladys-theme-light", "gladys-theme-lavender", "gladys-theme-mint", "gladys-theme-sky");
     root.classList.add("gladys-theme-" + value, dark ? "gladys-theme-dark" : "gladys-theme-light");
     root.dataset.gladysTheme = value;
