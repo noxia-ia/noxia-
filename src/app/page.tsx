@@ -1,4 +1,4 @@
-import { NoxiaIntro } from "@/components/landing/NoxiaIntro";
+import { GladysIntro } from "@/components/landing/NoxiaIntro";
 import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { Modules } from "@/components/landing/Modules";
@@ -6,7 +6,7 @@ import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Footer } from "@/components/landing/Footer";
 export default function Home() {
   return <>
-    <NoxiaIntro />
+    <GladysIntro />
     <Header />
     <main>
       <Hero />
