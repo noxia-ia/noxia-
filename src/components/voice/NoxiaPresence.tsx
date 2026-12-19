@@ -20,3 +20,6 @@ export function NoxiaPresence({ state }: { state: PresenceState }) {
     </div>
   );
 }
+
+/** Nom de marque GLADYS AI ; alias conservé pour compatibilité interne. */
+export const GladysPresence = NoxiaPresence;
