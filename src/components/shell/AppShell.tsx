@@ -49,7 +49,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
 
   return (
     <div className="nx-shell lg:flex">
-      <a href="#gladys-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-md focus:bg-noxia-night focus:px-4 focus:py-3 focus:text-sm focus:text-white">Aller au contenu</a>
+      <a href="#gladys-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-md focus:bg-gladys-night focus:px-4 focus:py-3 focus:text-sm focus:text-white">Aller au contenu</a>
       {open && <button type="button" className="nx-overlay" aria-label="Fermer le menu" onClick={() => setOpen(false)} />}
 
       <aside ref={panel} id="nx-panel" className={`nx-panel ${open ? "is-open" : ""}`} aria-label="Menu principal">
