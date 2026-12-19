@@ -1,19 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
-<title id="title">Gladys AI</title><desc id="desc">Emblème G lumineux avec profil féminin et lettrage Gladys AI, signature Human AI.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+<title id="title">Gladys AI — HUMAN AI</title>
+<desc id="desc">Logo officiel Gladys : emblème G dégradé avec profil humain, nom Gladys AI et signature HUMAN AI.</desc>
 <defs>
- <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a9e"/><stop offset=".38" stop-color="#d946ef"/><stop offset=".72" stop-color="#6554ff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
- <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f0abfc"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
- <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a9e"/><stop offset=".38" stop-color="#d946ef"/><stop offset=".72" stop-color="#6554ff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f0abfc"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<g transform="translate(18 18)" filter="url(#glow)">
- <path d="M174 16C91 16 27 79 27 158c0 80 64 143 145 143 76 0 136-55 145-127h-96c-8 0-15-7-15-15s7-15 15-15h120c9 0 16 7 16 16 0 117-79 196-185 196C65 356-7 281-7 158-7 36 72-43 174-43c51 0 94 19 126 53l-62 65c-17-20-39-31-64-31z" fill="none" stroke="url(#g)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(20 0) scale(.88)"/>
- <path d="M156 55c-38 18-57 50-57 83 0 18 7 34 21 47l-17 17c-7 7-6 17 2 22l13 8-8 12 10 9-4 13c-3 11 5 21 17 21h35c28 0 48 10 65 28" fill="none" stroke="url(#g2)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M83 226c-24-22-37-54-37-88 0-56 35-103 87-124" fill="none" stroke="#ffb0a5" stroke-width="5" opacity=".8"/>
- <ellipse cx="177" cy="177" rx="174" ry="75" transform="rotate(-18 177 177)" fill="none" stroke="url(#g2)" stroke-width="5" opacity=".8"/>
+<g transform="translate(12 12) scale(.62)" filter="url(#glow)">
+  <path d="M174 16C91 16 27 79 27 158c0 80 64 143 145 143 76 0 136-55 145-127h-96c-8 0-15-7-15-15s7-15 15-15h120c9 0 16 7 16 16 0 117-79 196-185 196C65 356-7 281-7 158-7 36 72-43 174-43c51 0 94 19 126 53l-62 65c-17-20-39-31-64-31z" fill="none" stroke="url(#g)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(20 0) scale(.88)"/>
+  <path d="M156 55c-38 18-57 50-57 83 0 18 7 34 21 47l-17 17c-7 7-6 17 2 22l13 8-8 12 10 9-4 13c-3 11 5 21 17 21h35c28 0 48 10 65 28" fill="none" stroke="url(#g2)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M83 226c-24-22-37-54-37-88 0-56 35-103 87-124" fill="none" stroke="#ffb0a5" stroke-width="5" opacity=".8"/>
+  <ellipse cx="177" cy="177" rx="174" ry="75" transform="rotate(-18 177 177)" fill="none" stroke="url(#g2)" stroke-width="5" opacity=".8"/>
 </g>
-<g transform="translate(390 115)">
- <text x="0" y="0" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-5" fill="#fff">Gladys</text>
- <text x="390" y="0" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-5" fill="url(#g2)">AI</text>
- <path d="M8 37 Q240 12 490 37" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
- <text x="245" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="29" letter-spacing="12" fill="#b9b7ca">HUMAN AI</text>
-</g></svg>
+<g transform="translate(330 0)">
+  <text x="0" y="133" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-5" fill="#203f36">Gladys</text>
+  <text x="390" y="133" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-5" fill="url(#g2)">AI</text>
+  <path d="M8 166 Q240 142 490 166" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+  <text x="245" y="220" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="29" letter-spacing="12" fill="#667b75">HUMAN AI</text>
+</g>
+</svg>
