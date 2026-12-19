@@ -12,7 +12,7 @@ export default async function CodePage() {
   const history: HistoryItem[] = (data ?? []).map(g => ({ ...g, result: parseStoredResult(g.result) }));
   return (
     <main className="mx-auto max-w-4xl p-5 md:p-10">
-      <h1 className="font-display text-3xl tracking-widest text-noxia-silver">NOXIA CODE</h1>
+      <h1 className="font-display text-3xl tracking-widest text-noxia-silver">GLADYS CODE</h1>
       <p className="mt-2 text-noxia-ash">Décris ce que tu veux construire : site, API, dashboard, base de données ou correction de code.</p>
       <p className="mt-4 inline-block rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Crédits disponibles : {profile?.credits ?? 0}</p>
       <div className="mt-6"><CodeWorkspace credits={profile?.credits ?? 0} engineReady={getProvider() !== null} history={history} historyError={!!error} /></div>
