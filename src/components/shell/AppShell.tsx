@@ -97,7 +97,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
           <button ref={menuBtn} type="button" className="nx-icon-btn nx-only-mobile" onClick={() => setOpen(true)} aria-label="Ouvrir le menu" aria-expanded={open} aria-controls="nx-panel"><Icon name="menu" size={22} /></button>
           <div className="nx-topbar-logo nx-only-mobile"><Logo compact /></div>
           <div className="nx-topbar-right">
-          <span className="nx-brand-pill" aria-label="Gladys HUMAN AI">HUMAN AI</span>\n            {planLabel.toLowerCase().includes("pro") && <span className="nx-pro-pill">Pro</span>}
+            {planLabel.toLowerCase().includes("pro") && <span className="nx-pro-pill">Pro</span>}
             <Link href="/dashboard/credits" className="nx-credits" aria-label="Mes crédits"><Icon name="coin" size={16} /><LiveCreditBalance userId={userId} initialCredits={credits} /></Link>
             <ThemeToggle persist />
             <Link href="/dashboard/settings" className="noxia-avatar nx-avatar-link" aria-label="Mon profil">{initial}</Link>
