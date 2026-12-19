@@ -54,8 +54,8 @@ export async function POST(request: Request) {
     headers: {
       "content-type": mime,
       "cache-control": "no-store",
-      "x-gladys-voice-cost": String(voiceCost),
-      "x-gladys-voice-url": storedUrl,
+      "x-noxia-voice-cost": String(voiceCost),
+      "x-noxia-voice-url": storedUrl,
     },
   });
 }
