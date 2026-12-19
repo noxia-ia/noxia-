@@ -222,7 +222,7 @@ body{background:#050812;color:#eef2f8}
 }
 
 
-/* NOXIA preferences: light theme. Dark remains the default visual identity. */
+/* Gladys theme preferences: dark remains the default; NOXIA selectors stay as compatibility hooks. */
 :is(.noxia-theme-light,.gladys-theme-light){background:#eef3fb!important;color:#172033!important}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-topbar{background:rgba(245,248,255,.96);border-color:rgba(52,76,120,.16)}
 :is(.noxia-theme-light,.gladys-theme-light) .noxia-search{background:#fff;color:#53627b;border-color:rgba(72,102,160,.28)}
@@ -344,7 +344,7 @@ body{background:#050812;color:#eef2f8}
 .nx-ad-close{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--nx-muted);cursor:pointer}
 .nx-ad-close:hover{background:var(--nx-hover);color:var(--nx-text)}
 
-/* Thème clair : les pages construites avec les classes Tailwind NOXIA (formulaires, admin, outils) restent lisibles */
+/* Thème clair : les anciennes classes Tailwind NOXIA restent prises en charge pendant la migration GLADYS. */
 :is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night,:is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night\/90,:is(.noxia-theme-light,.gladys-theme-light) .bg-noxia-night\/85{background-color:#fff!important}
 :is(.noxia-theme-light,.gladys-theme-light) .text-noxia-silver,:is(.noxia-theme-light,.gladys-theme-light) .text-gladys-silver{color:#172033}
 :is(.noxia-theme-light,.gladys-theme-light) .text-noxia-ash,:is(.noxia-theme-light,.gladys-theme-light) .text-gladys-ash{color:#566480}
