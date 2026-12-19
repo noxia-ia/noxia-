@@ -37,25 +37,25 @@ export function ChatPanel({ agentId, conversationId, messages, engineReady, acti
   }
   return (
     <div className="space-y-3">
-      <div ref={logRef} role="log" aria-live="polite" className="max-h-[55vh] min-h-40 space-y-3 overflow-y-auto rounded-sm border border-noxia-silver/15 bg-noxia-night p-3">
-        {messages.length === 0 && !pending && <p className="text-sm text-noxia-ash">Aucun message pour le moment.</p>}
+      <div ref={logRef} role="log" aria-live="polite" className="max-h-[55vh] min-h-40 space-y-3 overflow-y-auto rounded-sm border border-gladys-silver/15 bg-gladys-night p-3">
+        {messages.length === 0 && !pending && <p className="text-sm text-gladys-ash">Aucun message pour le moment.</p>}
         {messages.map(m => (
           <div key={m.id} className={`max-w-[90%] ${m.role === "user" ? "ml-auto" : ""}`}>
-            <div className={`whitespace-pre-wrap break-words rounded-md px-3 py-2 text-sm ${m.role === "user" ? "bg-noxia-violet/25 text-white" : m.status === "failed" ? "border border-noxia-violet/50 text-noxia-violet" : "bg-noxia-night text-noxia-silver"}`}>
+            <div className={`whitespace-pre-wrap break-words rounded-md px-3 py-2 text-sm ${m.role === "user" ? "bg-gladys-violet/25 text-white" : m.status === "failed" ? "border border-gladys-violet/50 text-gladys-violet" : "bg-gladys-night text-gladys-silver"}`}>
               {m.status === "pending" ? "Réponse en cours…" : m.status === "failed" ? `Échec : ${m.error ?? "l'agent n'a pas répondu."} Aucun crédit n'a été débité.` : <MessageContent text={m.content} />}
             </div>
             {m.role === "user" && m.status === "completed" && conversationId && <MemoryButton agentId={agentId} conversationId={conversationId} content={m.content} />}
           </div>
         ))}
-        {pending && pendingText && <div className="ml-auto max-w-[90%] whitespace-pre-wrap break-words rounded-md bg-noxia-violet/15 px-3 py-2 text-sm text-white/80">{pendingText}</div>}
-        {pending && <p className="text-sm text-noxia-ash">L'agent réfléchit…</p>}
+        {pending && pendingText && <div className="ml-auto max-w-[90%] whitespace-pre-wrap break-words rounded-md bg-gladys-violet/15 px-3 py-2 text-sm text-white/80">{pendingText}</div>}
+        {pending && <p className="text-sm text-gladys-ash">L'agent réfléchit…</p>}
       </div>
       {!active && <p role="status" className="text-sm text-amber-400">Cet agent est inactif. Active-le pour discuter.</p>}
-      {notice && <p role={notice.kind === "error" ? "alert" : "status"} className={`text-sm ${notice.kind === "error" ? "text-noxia-violet" : "text-amber-400"}`}>{notice.text}</p>}
+      {notice && <p role={notice.kind === "error" ? "alert" : "status"} className={`text-sm ${notice.kind === "error" ? "text-gladys-violet" : "text-amber-400"}`}>{notice.text}</p>}
       <NoxiaVoiceControls text={latestAssistant} onTranscript={setInput} onVoiceSubmit={(value) => send(value)} thinking={pending} disabled={!active || pending} />
       <textarea value={input} onChange={e => setInput(e.target.value)} rows={3} maxLength={4000} placeholder="Écris ton message…" aria-label="Message" disabled={!active}
-        className="w-full rounded-sm border border-noxia-silver/20 bg-noxia-night px-4 py-3 text-base text-noxia-silver placeholder:text-noxia-ash/50 focus:border-noxia-violet disabled:opacity-60" />
-      <button onClick={() => send()} disabled={pending || !active || !input.trim()} className="min-h-12 w-full rounded-sm bg-noxia-violet px-6 text-sm font-medium text-white shadow-glow hover:bg-noxia-violet disabled:opacity-60 sm:w-auto">{pending ? "Envoi…" : "Envoyer"}</button>
+        className="w-full rounded-sm border border-gladys-silver/20 bg-gladys-night px-4 py-3 text-base text-gladys-silver placeholder:text-gladys-ash/50 focus:border-gladys-violet disabled:opacity-60" />
+      <button onClick={() => send()} disabled={pending || !active || !input.trim()} className="min-h-12 w-full rounded-sm bg-gladys-violet px-6 text-sm font-medium text-white shadow-glow hover:bg-gladys-violet disabled:opacity-60 sm:w-auto">{pending ? "Envoi…" : "Envoyer"}</button>
     </div>
   );
 }
