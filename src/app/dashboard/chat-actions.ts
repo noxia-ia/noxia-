@@ -106,7 +106,8 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       await releaseWindow();
       return err(img.message, convId);
     }
-    const done = await completeChatAssistantMessage(assistantId, img.reply.replace("NOXIA", "GLADYS"), cost);
+    await setChatMessageProvider(assistantId, "image");
+    const done = await completeChatAssistantMessage(assistantId, img.reply, cost);
     if (!done.ok) {
       await failChatAssistantMessage(assistantId, "Erreur d'enregistrement.");
       await releaseWindow();
