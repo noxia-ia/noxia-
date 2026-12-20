@@ -27,8 +27,8 @@ export function classifyFile(f: { name: string; type: string }): PickKind | null
 export const UNSUPPORTED_MESSAGE: Record<PickKind, string> = {
   image: "Format d'image non pris en charge (PNG, JPEG ou WebP).",
   zip: "Archive ZIP attendue.",
-  pdf: "PDF non pris en charge pour le moment.",
-  rar: "Archive RAR non prise en charge pour le moment.",
+  pdf: "PDF pris en charge.",
+  rar: "Archive RAR prise en charge.",
 };
 
 // ── Dossier → ZIP (méthode « stockée », sans compression) ─────────────────────────────────────────
