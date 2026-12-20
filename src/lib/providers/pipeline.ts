@@ -20,10 +20,14 @@ async function hasInFlightGeneration(supabase: SupabaseClient, userId: string, m
   // Une seule génération « en cours d'appel » à la fois (fenêtre 10 min > plus long timeout).
   // Le débit de requêtes lui-même est réservé atomiquement par consume_generation_rate_slot().
   const recent = new Date(Date.now() - 600_000).toISOString();
-  const p = module === "agents"
-    ? supabase.from("agent_messages").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("role", "assistant").eq("status", "pending").gte("created_at", recent)
-    : supabase.from("generations").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("module", module).eq("status", "pending").gte("created_at", recent);
-  const { count } = await p;
+  if (module === "agents") {
+    const [legacy, standalone] = await Promise.all([
+      supabase.from("agent_messages").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("role", "assistant").eq("status", "pending").gte("created_at", recent),
+      supabase.from("chat_messages").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("role", "assistant").eq("status", "pending").gte("created_at", recent),
+    ]);
+    return (legacy.count ?? 0) + (standalone.count ?? 0) >= 1;
+  }
+  const { count } = await supabase.from("generations").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("module", module).eq("status", "pending").gte("created_at", recent);
   return (count ?? 0) >= 1;
 }
 
