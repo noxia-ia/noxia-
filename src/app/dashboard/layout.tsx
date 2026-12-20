@@ -29,7 +29,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <div lang={normalizeLocale(profile?.locale)} data-noxia-theme={theme} className="noxia-app-shell md:block">
       <ThemeSync theme={theme} hasPref={!!prefs} brandTheme={brandTheme} darkMode={darkMode} />
       <Suspense fallback={null}>
-        <AppShell userId={user.id} name={name} planLabel={planLabel} credits={credit.balance} isAdmin={profile?.role === "admin"} conversations={conversations}>{children}</AppShell>
+        <AppShell userId={user.id} name={name} planLabel={planLabel} credits={credit.balance} conversations={conversations}>{children}</AppShell>
       </Suspense>
     </div>
   );
