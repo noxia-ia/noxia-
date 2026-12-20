@@ -12,3 +12,5 @@
 .noxia-app-shell section.rounded-md{background:#fff!important;border-color:#E2E8F0!important;border-radius:18px!important;box-shadow:0 8px 26px rgba(15,23,42,.035)}
 .noxia-app-shell section.rounded-md h2{color:#0F172A!important}
 .nx-panel .nx-new-chat{background:var(--gladys-signature)!important;color:#fff!important}
+
+.gladys-online{display:inline-flex;align-items:center;gap:7px;margin-right:auto;color:#475569;font-size:12px;font-weight:600}.gladys-online i{width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.12)}
