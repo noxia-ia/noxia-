@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import Link from "next/link";
 import { registerAction } from "@/app/register/actions";
 import { AGE_RESERVED } from "@/lib/safety/age";
@@ -15,8 +16,8 @@ export function RegisterForm({ initialRef = "" }: { initialRef?: string }) {
   if (state.status === "success") return <p role="status" className="mt-6 text-noxia-silver">{state.message} <Link href="/login" className="underline">Se connecter</Link></p>;
   return (
     <form action={formAction} className="mt-6 space-y-4">
-      <TextField id="name" label="Nom" autoComplete="name" />
-      <TextField id="email" label="Email" type="email" autoComplete="email" />
+      <TextField id="name" label="Nom complet" autoComplete="name" />
+      <TextField id="email" label="Adresse e-mail" type="email" autoComplete="email" />
       <TextField id="password" label="Mot de passe" type="password" autoComplete="new-password" />
       <TextField id="confirm" label="Confirmer le mot de passe" type="password" autoComplete="new-password" />
       <div>
@@ -37,8 +38,10 @@ export function RegisterForm({ initialRef = "" }: { initialRef?: string }) {
       <DobFields />
       <p className="text-sm text-noxia-ash">{AGE_RESERVED}</p>
       <AgeConfirm text="Je confirme avoir au moins 15 ans et avoir fourni une date de naissance exacte." />
+      <label className="flex items-start gap-3 text-sm leading-6 text-slate-600"><input type="checkbox" name="privacyZk" required className="mt-1 h-4 w-4 accent-violet-600" /><span>J’accepte la notice de confidentialité Zero-Knowledge et comprends le traitement de mes données.</span></label>
+      <GoogleAuthButton signup />
       {state.status === "error" && <p role="alert" className="text-sm text-noxia-violet">{state.message}</p>}
-      <button disabled={pending} className="min-h-12 w-full rounded-sm bg-noxia-violet px-6 text-sm font-medium text-white shadow-glow hover:bg-noxia-violet disabled:opacity-60">{pending ? "Création…" : "Créer mon compte"}</button>
+      <button disabled={pending} className="min-h-12 w-full rounded-sm bg-noxia-violet px-6 text-sm font-medium text-white shadow-glow hover:bg-noxia-violet disabled:opacity-60">{pending ? "Création…" : "S’inscrire"}</button>
       <p className="text-center text-sm text-noxia-ash">Déjà inscrit ? <Link href="/login" className="text-noxia-silver underline">Se connecter</Link></p>
     </form>
   );

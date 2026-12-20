@@ -19,6 +19,7 @@ export async function registerAction(_prev: AuthFormState, fd: FormData): Promis
   if (invalid) return err(invalid);
   const dob = parseDateParts(fd.get("dobDay"), fd.get("dobMonth"), fd.get("dobYear"));
   if (!dob) return err("Date de naissance invalide.");
+  if (fd.get("privacyZk") !== "on") return err("Tu dois accepter la notice de confidentialité Zero-Knowledge pour continuer.");
   if (fd.get("ageConfirm") !== "on") return err("Tu dois confirmer ton âge pour créer un compte.");
   if (getAgeStatus(dob) === "restricted") return err(UNDERAGE_REGISTER_MESSAGE); // aucun compte créé
 

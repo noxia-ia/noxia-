@@ -1,0 +1,39 @@
+/* Surfaces du dashboard : thème clair cohérent et contraste lisible. */
+.gladys-landing header{background:rgba(255,255,255,.92)!important;border-color:#E2E8F0!important}
+.noxia-app-shell [class~="bg-noxia-night"]{background:#fff!important}
+.noxia-app-shell [class~="text-noxia-silver"]{color:#0F172A!important}
+.noxia-app-shell [class~="text-noxia-ash"]{color:#475569!important}
+.noxia-app-shell [class*="border-noxia-silver"]{border-color:#E2E8F0!important}
+.noxia-app-shell input:not([type="checkbox"]):not([type="hidden"]),.noxia-app-shell select,.noxia-app-shell textarea{background:#fff!important;color:#0F172A!important;border-color:#E2E8F0!important}
+.noxia-app-shell input::placeholder,.noxia-app-shell textarea::placeholder{color:#94A3B8!important}
+.nx-panel .nx-premium{background:var(--gladys-tint)!important;border-color:var(--gladys-soft-border)!important;color:#0F172A!important}
+.nx-panel .nx-premium small{color:#475569!important}
+.nx-legal{color:#64748B!important}
+.noxia-app-shell section.rounded-md{background:#fff!important;border-color:#E2E8F0!important;border-radius:18px!important;box-shadow:0 8px 26px rgba(15,23,42,.035)}
+.noxia-app-shell section.rounded-md h2{color:#0F172A!important}
+.nx-panel .nx-new-chat{background:var(--gladys-signature)!important;color:#fff!important}
+
+/* Overrides à spécificité équivalente aux anciennes règles sombres, sans toucher aux assets. */
+html[data-theme] body,html[data-theme] .noxia-app-shell,html[data-theme] .nx-shell,html[data-theme] .nx-main,html[data-theme] .nx-scroll,html[data-theme] .nx-chat{background:var(--gladys-page)!important;color:var(--gladys-text)!important}
+html[data-theme] .nx-panel{background:#fff!important;border-color:#E2E8F0!important;color:#0F172A!important}
+html[data-theme] .nx-panel .nx-panel-title,html[data-theme] .nx-panel .nx-panel-empty{color:#475569!important}
+html[data-theme] .nx-panel .nx-conv,html[data-theme] .nx-panel .nx-nav-link{color:#0F172A!important}
+html[data-theme] .nx-panel .nx-conv:hover,html[data-theme] .nx-panel .nx-nav-link:hover,html[data-theme] .nx-panel .nx-conv.is-active,html[data-theme] .nx-panel .nx-nav-link.is-active{background:var(--gladys-tint)!important;color:#0F172A!important}
+html[data-theme] .nx-panel .nx-history-search{background:#fff!important;border-color:#E2E8F0!important;color:#0F172A!important}
+html[data-theme] .nx-panel .nx-history-search input{color:#0F172A!important}
+html[data-theme] .nx-panel .nx-premium{background:var(--gladys-tint)!important;border-color:var(--gladys-soft-border)!important;color:#0F172A!important}
+html[data-theme] .nx-panel .nx-premium small{color:#475569!important}
+html[data-theme] .nx-topbar{background:rgba(255,255,255,.94)!important;border-color:#E2E8F0!important;color:#0F172A!important}
+html[data-theme] .nx-chat .nx-welcome{background:radial-gradient(ellipse at 50% 8%,var(--gladys-tint),transparent 60%)!important}
+html[data-theme] .nx-welcome h1,html[data-theme] .nx-welcome p{color:#0F172A!important}
+html[data-theme] .nx-chip,html[data-theme] .nx-quick-card{background:#fff!important;border-color:#E2E8F0!important;color:#0F172A!important}
+html[data-theme] .nx-chip:hover,html[data-theme] .nx-quick-card:hover{background:var(--gladys-tint)!important;border-color:var(--gladys-soft-border)!important}
+html[data-theme] .nx-msg.is-bot .nx-bubble{background:#fff!important;border-color:#E2E8F0!important;color:#0F172A!important}
+html[data-theme] .nx-msg.is-user .nx-bubble{background:var(--gladys-tint)!important;border-color:var(--gladys-soft-border)!important;color:#0F172A!important}
+html[data-theme] .nx-composer{background:#fff!important;border-color:#E2E8F0!important}
+html[data-theme] .nx-composer textarea,html[data-theme] .nx-composer .nx-icon-btn{color:#0F172A!important}
+html[data-theme] .nx-send{background:var(--gladys-signature)!important;color:#fff!important}
+html[data-theme] .noxia-app-shell [class~="bg-noxia-night"]{background:#fff!important}
+html[data-theme] .noxia-app-shell [class~="text-noxia-silver"]{color:#0F172A!important}
+html[data-theme] .noxia-app-shell [class~="text-noxia-ash"]{color:#475569!important}
+html[data-theme] .noxia-app-shell [class*="border-noxia-silver"]{border-color:#E2E8F0!important}

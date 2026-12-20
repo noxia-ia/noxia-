@@ -3,20 +3,21 @@
 import { useActionState, useEffect, useState } from "react";
 import { savePreferencesAction, type SettingsState, type UserPreferences } from "@/app/dashboard/settings/actions";
 import type { MessageKey } from "@/lib/i18n/messages";
+import { applyGladysTheme, type GladysTheme } from "@/components/theme/ThemeProvider";
 
 type Labels = Record<MessageKey, string>;
 const input = "mt-1 min-h-11 w-full rounded-xl border border-noxia-silver/20 bg-noxia-night px-4 py-3 text-base text-noxia-silver focus:border-noxia-violet";
 const idle: SettingsState = { status: "idle" };
 type BrandTheme = "lavender" | "mint" | "sky";
+const THEME_MAP: Record<BrandTheme, GladysTheme> = { lavender:"peche", mint:"violet", sky:"cyan" };
 
 function applyAppearance(theme: BrandTheme, dark: boolean) {
   const root = document.documentElement;
-  root.classList.remove("gladys-theme-dark", "gladys-theme-light", "gladys-theme-lavender", "gladys-theme-mint", "gladys-theme-sky");
-  root.classList.add(`gladys-theme-${theme}`, dark ? "gladys-theme-dark" : "gladys-theme-light");
-  root.dataset.gladysTheme = theme;
+  applyGladysTheme(THEME_MAP[theme]);
+  root.classList.remove("gladys-theme-dark", "gladys-theme-light");
+  root.classList.add(dark ? "gladys-theme-dark" : "gladys-theme-light");
   root.dataset.gladysDark = dark ? "true" : "false";
   try {
-    localStorage.setItem("gladys-theme", theme);
     localStorage.setItem("gladys-dark-mode", dark ? "true" : "false");
   } catch { /* stockage indisponible */ }
 }
@@ -41,19 +42,19 @@ export function PreferencesForm({ labels, initial }: { labels: Labels; initial: 
     <form action={action} className="space-y-5">
       <section className="rounded-2xl border border-noxia-silver/15 bg-white/5 p-4">
         <div className="mb-4 flex items-center gap-3">
-          <div className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white/90">
-            <img src="/brand/gladys-human-ai.svg" alt="" className="h-11 w-11 object-contain" />
+          <div className="flex min-w-0 items-center">
+            <img src="/brand/gladys-logo.png" alt="GLADYS HUMAN AI" className="h-12 w-auto object-contain" />
           </div>
-          <div><strong className="block text-base text-noxia-silver">Gladys</strong><span className="text-xs tracking-[.18em] text-noxia-ash">HUMAN AI</span></div>
+          <div className="sr-only"><strong>Gladys</strong><span>HUMAN AI</span></div>
         </div>
         <p className="mb-3 text-sm font-semibold text-noxia-silver">Apparence</p>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {([
-            { id: "lavender", label: "Lavande", desc: "Doux et élégant", colors: "from-[#f2dfff] via-[#bca3f4] to-[#8bbdff]" },
-            { id: "mint", label: "Menthe", desc: "Frais et naturel", colors: "from-[#d8f5e9] via-[#8edbc0] to-[#62b8b7]" },
-            { id: "sky", label: "Ciel", desc: "Clair et apaisant", colors: "from-[#d9edff] via-[#9fcafa] to-[#7da6ed]" },
+            { id: "lavender", label: "Pêche", desc: "Doux et chaleureux", colors: "from-[#FFF5F5] via-[#F48C8E] to-[#FECDD3]" },
+            { id: "mint", label: "Violet", desc: "Créatif et apaisant", colors: "from-[#F5F3FF] via-[#7C5CFF] to-[#DDD6FE]" },
+            { id: "sky", label: "Cyan", desc: "Clair et frais", colors: "from-[#F0F9FF] via-[#38BDF8] to-[#BAE6FD]" },
           ] as const).map(item => (
-            <button key={item.id} type="button" onClick={() => chooseTheme(item.id)} aria-pressed={theme === item.id} className={`rounded-xl border p-2 text-left transition sm:p-3 ${theme === item.id ? "border-violet-400 bg-violet-500/10 ring-1 ring-violet-400/40" : "border-noxia-silver/15 bg-white/5"}`}>
+            <button key={item.id} type="button" onClick={() => chooseTheme(item.id)} aria-pressed={theme === item.id} className={`gladys-theme-choice gladys-theme-choice-${item.id === "lavender" ? "peche" : item.id === "mint" ? "violet" : "cyan"} rounded-xl border p-2 text-left transition sm:p-3 ${theme === item.id ? "border-violet-400 bg-violet-500/10 ring-1 ring-violet-400/40" : "border-noxia-silver/15 bg-white/5"}`}>
               <span className={`mb-2 block h-12 rounded-lg bg-gradient-to-br ${item.colors}`} />
               <span className="flex items-center justify-between gap-1 text-sm font-semibold text-noxia-silver">{item.label}{theme === item.id && <span aria-label="Sélectionné" className="text-violet-400">✓</span>}</span>
               <small className="block text-[10px] text-noxia-ash sm:text-xs">{item.desc}</small>
@@ -62,7 +63,7 @@ export function PreferencesForm({ labels, initial }: { labels: Labels; initial: 
         </div>
         <input type="hidden" name="brand_theme" value={theme} />
         <label className="mt-5 flex min-h-12 items-center justify-between gap-4 border-t border-noxia-silver/10 pt-4">
-          <span><strong className="block text-sm text-noxia-silver">Mode sombre</strong><small className="text-xs text-noxia-ash">Activer le mode sombre</small></span>
+          <span><strong className="block text-sm text-noxia-silver">Mode sombre (facultatif)</strong><small className="text-xs text-noxia-ash">Le mode clair reste activé par défaut</small></span>
           <input type="checkbox" name="dark_mode" checked={dark} onChange={e => toggleDark(e.target.checked)} className="h-5 w-5 accent-violet-500" />
         </label>
         <input type="hidden" name="locale" value="fr" />

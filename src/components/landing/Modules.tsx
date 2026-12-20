@@ -1,13 +1,6 @@
-import { modules } from "@/modules/registry";
-import { ModuleCard } from "@/components/ui/ModuleCard";
-export function Modules() {
-  return (
-    <section id="fonctionnalites" className="mx-auto max-w-6xl px-5 py-20">
-      <h2 className="font-display text-3xl text-noxia-silver">Les capacités de NOXIA</h2>
-      <p className="mt-2 text-noxia-ash">Crée, réfléchis, code et explore depuis un seul espace.</p>
-      <div id="agents" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {modules.map(m => <ModuleCard key={m.id} m={m} linked={false} />)}
-      </div>
-    </section>
-  );
-}
+const FEATURES = [
+  { icon: "▤", title: "Analyse PDF, ZIP et RAR", text: "Importez vos documents et archives pour en extraire l'essentiel et mieux comprendre vos fichiers." },
+  { icon: "◇", title: "Architecture Zero-Knowledge", text: "Une approche de confidentialité pensée pour limiter l'exposition des données personnelles." },
+  { icon: "✦", title: "Multi-outils IA", text: "Un même espace pour rédiger, imaginer, analyser, coder et explorer de nouvelles idées." },
+];
+export function Modules(){return <section id="fonctionnalites" className="mx-auto max-w-6xl px-5 py-12 md:py-16"><div className="max-w-2xl"><h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Une intelligence, plusieurs possibilités</h2><p className="mt-3 text-slate-600">Les outils essentiels réunis dans une expérience claire et cohérente.</p></div><div className="mt-8 grid gap-4 md:grid-cols-3">{FEATURES.map(item=><article key={item.title} className="gladys-landing-card"><span className="grid h-11 w-11 place-items-center rounded-2xl text-xl" style={{background:"var(--gladys-tint)",color:"var(--gladys-accent)"}} aria-hidden="true">{item.icon}</span><h3 className="mt-5 font-display text-lg font-semibold text-slate-900">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p></article>)}</div></section>}

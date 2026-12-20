@@ -18,9 +18,9 @@ import { classifyFile, folderToZip, SERVER_SUPPORT, UNSUPPORTED_MESSAGE, type Pi
 
 const QUICK: { prompt: string; label: string; detail: string; icon: IconName }[] = [
   { prompt: "Aide-moi à générer un contenu : texte, image ou code.", label: "Générer du contenu", detail: "Texte, image, code…", icon: "sparkle" },
-  { prompt: "Aide-moi à analyser cette idée ou ce document.", label: "Analyser une idée", detail: "Comprendre et structurer", icon: "files" },
-  { prompt: "Trouve des solutions claires à la question suivante : ", label: "Trouver des solutions", detail: "Réponses et conseils", icon: "brain" },
-  { prompt: "Je veux créer, innover et explorer une nouvelle idée.", label: "Créer et explorer", detail: "Faisons émerger une idée", icon: "star" },
+  { prompt: "Aide-moi à analyser cette idée ou ce document.", label: "Analyser un document", detail: "PDF, ZIP, RAR", icon: "files" },
+  { prompt: "Trouve des solutions claires à la question suivante : ", label: "Trouver des solutions à vos questions", detail: "Réponses claires et utiles", icon: "brain" },
+  { prompt: "Je veux créer, innover et explorer une nouvelle idée.", label: "Créer, innover, explorer...", detail: "Donnons vie à vos idées", icon: "star" },
 ];
 
 // L'affichage vient UNIQUEMENT de la base (props). Aucune réponse n'est jamais fabriquée côté client.
@@ -161,8 +161,8 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
             <div className="nx-welcome-brand" aria-label="Gladys HUMAN AI">
               <Logo />
             </div>
-            <h1>Une idée en tête ?</h1>
-            <p>Bonjour {firstName}. Je suis GLADYS, prête à t’accompagner.</p>
+            <h1>Bonjour ! Je suis Gladys, votre assistante IA.</h1>
+            <p>Bonjour {firstName} ! Comment puis-je vous aider aujourd’hui ?</p>
             <div className="nx-quick" role="group" aria-label="Choisir un mode">
               <button type="button" className="nx-chip is-on" onClick={() => box.current?.focus()}><Icon name="chat" size={18} /> Discuter</button>
               {QUICK.map(q => <button key={q.label} type="button" className="nx-chip nx-quick-card" onClick={() => { setInput(q.prompt); box.current?.focus(); }}><Icon name={q.icon} size={18} /><span><strong>{q.label}</strong><small>{q.detail}</small></span></button>)}

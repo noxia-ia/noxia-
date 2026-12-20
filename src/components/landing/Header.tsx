@@ -1,28 +1,14 @@
 "use client";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { mainNav } from "@/lib/config";
 import { useToggle } from "@/hooks/useToggle";
-import { ThemeToggle } from "@/components/shell/ThemeToggle";
-export function Header() {
-  const menu = useToggle();
-  return (
-    <header className="sticky top-0 z-50 border-b border-noxia-silver/10 bg-noxia-night/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Logo />
-        <nav className="hidden items-center gap-7 text-sm text-noxia-ash md:flex">
-          {mainNav.map(n => <Link key={n.label} href={n.href} className="hover:text-white">{n.label}</Link>)}
-          <Link href="/register" className="rounded-sm bg-noxia-violet px-4 py-2 text-white hover:bg-noxia-violet">Commencer</Link>
-          <ThemeToggle />
-        </nav>
-        <div className="flex items-center gap-1 md:hidden"><ThemeToggle /><button onClick={menu.toggle} className="min-h-11 min-w-11 text-noxia-silver" aria-expanded={menu.on} aria-label="Menu">{menu.on ? "✕" : "☰"}</button></div>
-      </div>
-      {menu.on && (
-        <nav className="flex flex-col gap-4 border-t border-noxia-silver/10 px-5 py-5 text-noxia-ash md:hidden">
-          {mainNav.map(n => <Link key={n.label} href={n.href} onClick={menu.close}>{n.label}</Link>)}
-          <Link href="/register" className="rounded-sm bg-noxia-violet px-4 py-3 text-center text-white">Commencer</Link>
-        </nav>
-      )}
-    </header>
-  );
+export function Header(){
+ const menu=useToggle();
+ return <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3"><Logo/>
+   <nav className="hidden items-center gap-6 text-sm text-slate-600 md:flex"><Link href="#fonctionnalites" className="hover:text-slate-950">Fonctionnalités</Link><Link href="/about" className="hover:text-slate-950">À propos</Link><Link href="/login" className="hover:text-slate-950">Se connecter</Link><Link href="/signup" className="rounded-full px-5 py-2.5 font-semibold text-white" style={{background:"var(--gladys-signature)"}}>Commencer gratuitement</Link></nav>
+   <div className="md:hidden"><button type="button" onClick={menu.toggle} className="min-h-11 min-w-11 rounded-full border border-slate-200 bg-white text-slate-700" aria-expanded={menu.on} aria-label="Ouvrir le menu">{menu.on?"✕":"☰"}</button></div>
+  </div>
+  {menu.on&&<nav className="flex flex-col gap-3 border-t border-slate-200 bg-white px-5 py-4 text-sm text-slate-700 md:hidden"><Link href="#fonctionnalites" onClick={menu.close}>Fonctionnalités</Link><Link href="/about" onClick={menu.close}>À propos</Link><Link href="/login" onClick={menu.close}>Se connecter</Link><Link href="/signup" onClick={menu.close} className="rounded-full px-5 py-3 text-center font-semibold text-white" style={{background:"var(--gladys-signature)"}}>Commencer gratuitement</Link></nav>}
+ </header>
 }

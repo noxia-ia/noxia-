@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { validateLogin, authErrorMessage } from "@/lib/validation";
 import { TextField } from "./TextField";
+import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 
 export function LoginForm({ notice }: { notice?: string }) {
   const router = useRouter();
@@ -25,7 +26,7 @@ export function LoginForm({ notice }: { notice?: string }) {
   }
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
-      <TextField id="email" label="Email" type="email" autoComplete="email" />
+      <TextField id="email" label="Adresse e-mail" type="email" autoComplete="email" />
       <TextField id="password" label="Mot de passe" type="password" autoComplete="current-password" />
       <p className="text-right text-sm"><Link href="/forgot-password" className="text-noxia-silver underline">Mot de passe oublié ?</Link></p>
       {notice && !error && <p role="status" className="text-sm text-noxia-silver">{notice}</p>}
@@ -33,7 +34,8 @@ export function LoginForm({ notice }: { notice?: string }) {
       <button disabled={loading} className="w-full rounded-sm bg-noxia-violet px-6 py-3 text-sm font-medium text-white shadow-glow hover:bg-noxia-violet disabled:opacity-60">
         {loading ? "Connexion…" : "Se connecter"}
       </button>
-      <p className="text-center text-sm text-noxia-ash">Pas encore de compte ? <Link href="/register" className="text-noxia-silver underline">Créer un compte</Link></p>
+      <GoogleAuthButton />
+      <p className="text-center text-sm text-noxia-ash">Pas encore de compte ? <Link href="/signup" className="text-noxia-silver underline">Créer un compte</Link></p>
     </form>
   );
 }
