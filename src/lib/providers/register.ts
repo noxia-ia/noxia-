@@ -45,7 +45,7 @@ export function registerAll(register: Register): void {
     create: ctx => new CloudflareCode(ctx.apiKey!, cloudflareAccountId(), ctx.model),
   });
   register("agents", {
-    config: { id: "groq", name: "Groq (Free Plan)", module: "agents", enabled: true, model: "openai/gpt-oss-120b", maxRetries: 1, timeoutMs: 60_000, supportsAsync: false, supportsPolling: false, apiKeyEnv: "GROQ_API_KEY", userSelectable: false },
+    config: { id: "groq", name: "Groq (Free Plan)", module: "agents", enabled: true, model: "openai/gpt-oss-20b", maxRetries: 0, timeoutMs: 25_000, supportsAsync: false, supportsPolling: false, apiKeyEnv: "GROQ_API_KEY", userSelectable: false },
     create: ctx => new GroqAgent(ctx.apiKey!),
   });
   register("agents", {
