@@ -4,7 +4,7 @@
   "name": "noxia",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-06-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "fetch_redirect_error"],
   "vars": {
     "CHAT_ATTACHMENTS_ENABLED": "true",
     "AGENT_PROVIDER": "groq"
