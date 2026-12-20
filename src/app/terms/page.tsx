@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 const sections: { title: string; body: string[]; bullets?: string[] }[] = [
+  { title: "Informations sur l’exploitant", body: ["GLADYS HUMAN AI est un service exploité à titre personnel par LARE Y. Jean de La Croix, personne physique de nationalité togolaise, établi à Lomé, Togo. Contact : Princezapparro@gmail.com. GLADYS HUMAN AI est le nom du service et ne désigne pas une société distincte."] },
   {
     title: "1. Objet et acceptation",
     body: [
@@ -136,7 +137,7 @@ export default function TermsPage() {
             <p>Notre équipe peut vous aider pour votre compte, vos crédits ou l’utilisation de GLADYS.</p>
             <Link href="/contact">Contacter l’équipe <span aria-hidden="true">↗</span></Link>
           </aside>
-          <p className="gladys-legal-disclaimer">Ce document constitue une base de conditions d’utilisation. Il doit être vérifié et complété avec les informations juridiques exactes de l’entité qui exploite GLADYS avant sa publication définitive.</p>
+          <p className="gladys-legal-disclaimer">Ces conditions décrivent le service exploité à titre personnel. Les informations opérationnelles et les obligations réglementaires applicables doivent être maintenues à jour.</p>
         </div>
       </main>
       <Footer />
