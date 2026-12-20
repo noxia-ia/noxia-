@@ -223,3 +223,32 @@ revoke all on function public.finalize_chat_message(uuid, text, text, integer, t
 grant execute on function public.create_pending_chat_message_atomic(uuid, uuid, text, integer) to service_role;
 grant execute on function public.finalize_chat_message(uuid, text, text, integer, text) to service_role;
 
+create or replace function public.append_chat_user_message(
+  p_conversation_id uuid,
+  p_user_id uuid,
+  p_content text
+) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare v_id uuid; v_seq bigint; v_text text := btrim(coalesce(p_content, ''));
+begin
+  if p_user_id is null or p_conversation_id is null or char_length(v_text) < 1 or char_length(v_text) > 20000 then
+    raise exception 'invalid_message';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended('chat_message:' || p_conversation_id::text, 0));
+  update public.chat_conversations
+    set title = case when title = '' then left(v_text, 100) else title end,
+        last_message = left(v_text, 120), last_message_at = now()
+    where id = p_conversation_id and user_id = p_user_id;
+  if not found then raise exception 'conversation_not_found'; end if;
+  select coalesce(max(seq), 0) + 1 into v_seq
+    from public.chat_messages where conversation_id = p_conversation_id;
+  insert into public.chat_messages
+    (conversation_id, seq, user_id, role, content, status)
+  values (p_conversation_id, v_seq, p_user_id, 'user', v_text, 'completed')
+  returning id into v_id;
+  return v_id;
+end; $$;
+
+revoke all on function public.append_chat_user_message(uuid, uuid, text) from public, anon, authenticated;
+grant execute on function public.append_chat_user_message(uuid, uuid, text) to service_role;
+
