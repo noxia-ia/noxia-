@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 export function Button({ href, children, variant="primary" }: { href: string; children: ReactNode; variant?: "primary"|"ghost" }) {
-  const base = "inline-flex items-center justify-center rounded-sm px-6 py-3 text-sm font-medium transition-colors";
+  const base = "inline-flex min-h-11 items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold transition-colors";
   const styles = variant==="primary"
-    ? "bg-noxia-violet text-white hover:bg-noxia-violet shadow-glow"
-    : "border border-noxia-silver/30 text-noxia-silver hover:border-noxia-violet hover:text-white";
+    ? "bg-[var(--gladys-accent)] text-white shadow-sm hover:opacity-90"
+    : "border border-slate-300 bg-white text-slate-700 hover:border-[var(--gladys-accent)] hover:text-slate-950";
   return <Link href={href} className={`${base} ${styles}`}>{children}</Link>;
 }
