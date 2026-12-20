@@ -1,5 +1,5 @@
 import { getSessionProfile } from "@/lib/auth";
-import { NoxiaRewardedCampaign, type RewardedCampaignData } from "@/components/NoxiaRewardedCampaign";
+import { GladysRewardedCampaign, type RewardedCampaignData } from "@/components/GladysRewardedCampaign";
 import { LiveCreditBalance } from "@/components/dashboard/LiveCreditBalance";
 import { startRewardWatchAction, heartbeatRewardWatchAction, completeRewardWatchAction, claimRewardAction } from "./actions";
 
@@ -24,7 +24,7 @@ export default async function RewardsPage() {
       <p className="mt-2 text-noxia-ash">Chaque publicité récompensée rapporte +2 crédits, avec un maximum de 5 publicités (+10 crédits) par jour. Regarde une campagne jusqu’au bout : aucune action sociale supplémentaire n’est nécessaire. Solde actuel : <strong className="text-noxia-silver"><LiveCreditBalance userId={user.id} initialCredits={profile?.credits ?? 0} /></strong> crédits.</p>
       <div className="mt-8 grid gap-5 lg:grid-cols-2">
         {campaigns.map(c => (
-          <NoxiaRewardedCampaign key={c.id} campaign={c} alreadyRewarded={rewarded.has(c.id)}
+          <GladysRewardedCampaign key={c.id} campaign={c} alreadyRewarded={rewarded.has(c.id)}
             start={startRewardWatchAction} heartbeat={heartbeatRewardWatchAction} complete={completeRewardWatchAction} claim={claimRewardAction} />
         ))}
         {!campaigns.length && <p className="text-noxia-ash">Aucune campagne disponible pour le moment. Reviens bientôt !</p>}
