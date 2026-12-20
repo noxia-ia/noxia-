@@ -5,7 +5,7 @@ export const mainNav: NavItem[] = [
   { label:"GLADYS", href:"/#gladys" }, { label:"Tarifs", href:"/pricing" }, { label:"Connexion", href:"/login" },
 ];
 export const footerLinks: NavItem[] = [
-  ...mainNav.slice(0,4), { label:"Conditions d’utilisation", href:"/terms" }, { label:"Confidentialité", href:"#" }, { label:"Contact", href:"/contact" },
+  ...mainNav.slice(0,4), { label:"Conditions d’utilisation", href:"/terms" }, { label:"Confidentialité", href:"/privacy" }, { label:"Contact", href:"/contact" },
 ];
 export const sidebarNav: NavItem[] = [
   { label:"Accueil", href:"/dashboard" }, { label:"Créer une image", href:"/dashboard/image" }, { label:"Créer une vidéo", href:"/dashboard/video" }, { label:"Mini-séries", href:"/dashboard/series" },
