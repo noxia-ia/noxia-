@@ -2,8 +2,6 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 const tools: { title: string; desc: string; href: string; icon: IconName }[] = [
-  { title: "Studio Audio GLADYS", desc: "Transforme un texte, un audio ou une vidéo en narration MP3.", href: "/dashboard/audio", icon: "wave" },
-  { title: "Audio créatif", desc: "Crée des concepts et ambiances sonores avec l’IA.", href: "/dashboard/asmr", icon: "music" },
   { title: "NOXIA Music", desc: "Compose des morceaux à partir d’une idée.", href: "/dashboard/music", icon: "music" },
   { title: "Mini-Series", desc: "Enchaîne plusieurs scènes pour raconter une histoire.", href: "/dashboard/series", icon: "tv" },
   { title: "NOXIA Code", desc: "Génère et explique du code.", href: "/dashboard/code", icon: "code" },
