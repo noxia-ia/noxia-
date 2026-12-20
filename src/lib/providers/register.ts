@@ -6,6 +6,7 @@ import type { ProviderModule } from "./types";
 import { OpenRouterCode } from "@/lib/ai/providers/code/openrouter";
 import { CloudflareCode } from "@/lib/ai/providers/code/cloudflare";
 import { OpenRouterAgent } from "@/lib/ai/providers/agents/openrouter";
+import { GroqAgent } from "@/lib/ai/providers/agents/groq";
 import { HuggingFaceImage } from "@/lib/ai/providers/image/huggingface";
 import { PollinationsImage } from "@/lib/ai/providers/image/pollinations";
 import { FalVideo } from "@/lib/ai/providers/video/fal";
@@ -16,7 +17,7 @@ import { PollinationsVideo } from "@/lib/ai/providers/video/pollinations";
 import { PollinationsASMRVideo } from "@/lib/ai/providers/asmr/pollinations-video";
 type Register = <M extends ProviderModule>(module: M, entry: ProviderEntry<ModuleProviders[M]>) => void;
 
-// ✅ SEUL endroit où brancher un fournisseur. VIDE : aucun fournisseur réel n'est connecté (et aucun fournisseur fictif n'existe).
+// ✅ SEUL endroit où brancher un fournisseur. VIDE : le chat GLADYS utilise Groq (modèle du Free Plan).
 // Pour en ajouter un (détails complets : docs/PROVIDERS.md) :
 //   1. écrire son implémentation dans src/lib/ai/providers/<module>/<id>.ts (code | image | video | asmr | agents).
 //      Elle implémente l'interface du module (AIProvider, ImageProvider, VideoProvider, ASMRProvider, AgentProvider), commence par `import "server-only"`,
@@ -42,6 +43,10 @@ export function registerAll(register: Register): void {
   register("code", {
     config: { id: "cloudflare", name: "Cloudflare Workers AI", module: "code", enabled: true, model: "", modelEnv: "CLOUDFLARE_MODEL_CODE", maxRetries: 1, supportsAsync: false, supportsPolling: false, apiKeyEnv: "CLOUDFLARE_API_TOKEN", userSelectable: false },
     create: ctx => new CloudflareCode(ctx.apiKey!, cloudflareAccountId(), ctx.model),
+  });
+  register("agents", {
+    config: { id: "groq", name: "Groq (Free Plan)", module: "agents", enabled: true, model: "openai/gpt-oss-120b", maxRetries: 1, timeoutMs: 60_000, supportsAsync: false, supportsPolling: false, apiKeyEnv: "GROQ_API_KEY", userSelectable: false },
+    create: ctx => new GroqAgent(ctx.apiKey!),
   });
   register("agents", {
     config: { id: "openrouter", name: "OpenRouter", module: "agents", enabled: true, model: "", modelEnv: "OPENROUTER_MODEL_AGENT", maxRetries: 1, supportsAsync: false, supportsPolling: false, apiKeyEnv: "OPENROUTER_API_KEY", userSelectable: false },
