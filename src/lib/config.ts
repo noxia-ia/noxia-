@@ -9,6 +9,6 @@ export const footerLinks: NavItem[] = [
 ];
 export const sidebarNav: NavItem[] = [
   { label:"Accueil", href:"/dashboard" }, { label:"Créer une image", href:"/dashboard/image" }, { label:"Créer une vidéo", href:"/dashboard/video" }, { label:"Mini-séries", href:"/dashboard/series" },
-  { label:"Parler avec GLADYS", href:"/dashboard/agents" }, { label:"Studio Audio", href:"/dashboard/audio" }, { label:"Mes créations", href:"/dashboard/creations" }, { label:"Mes crédits", href:"/dashboard/credits" },
+  { label:"Parler avec GLADYS", href:"/dashboard/agents" }, { label:"Mes créations", href:"/dashboard/creations" }, { label:"Mes crédits", href:"/dashboard/credits" },
   { label:"Récompenses", href:"/dashboard/rewards" }, { label:"Parrainage", href:"/dashboard/parrainage" }, { label:"Historique", href:"/dashboard/creations?tab=conversation" }, { label:"Paramètres", href:"/dashboard/settings" },
 ];
