@@ -40,6 +40,7 @@ export class GroqAgent implements AgentProvider {
         temperature: TEMPERATURE[req.agent.creativity],
         max_completion_tokens: MAX_TOKENS,
         reasoning_effort: "low",
+        include_reasoning: false,
         stream: false,
       },
     });
