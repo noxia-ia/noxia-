@@ -19,7 +19,7 @@ export default async function ImagePage() {
   const credits = profile?.credits ?? 0;
   return (
     <main className="mx-auto max-w-4xl p-5 md:p-10">
-      <h1 className="font-display text-3xl tracking-widest text-noxia-silver">NOXIA IMAGE</h1>
+      <h1 className="font-display text-3xl tracking-widest text-noxia-silver">GLADYS IMAGE</h1>
       <p className="mt-2 text-noxia-ash">Décris ton image et règle le style, le ratio, la qualité, le nombre d'images et le format.</p>
       <p className="mt-4 inline-block rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">Crédits disponibles : {credits}</p>
       <ContentNotice />
