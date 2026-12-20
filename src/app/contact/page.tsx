@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buildWhatsAppContactUrl, GLADYS_SUPPORT_EMAIL } from "@/lib/support";
+import { buildWhatsAppContactUrl, NOXIA_SUPPORT_EMAIL } from "@/lib/support";
 
 export default function ContactPage() {
   const whatsapp = buildWhatsAppContactUrl("Bonjour GLADYS, j'ai besoin d'aide.");
