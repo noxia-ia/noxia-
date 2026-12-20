@@ -98,7 +98,7 @@ export async function claimForSend(userId: string, ids: string[]): Promise<Claim
   const uniq = [...new Set(ids)];
   if (uniq.length === 0) return { ok: true, rows: [] };
   if (uniq.length > MAX_ATTACHMENTS_PER_MESSAGE) return { ok: false, message: `${MAX_ATTACHMENTS_PER_MESSAGE} pièces jointes maximum par message.` };
-  const { data } = await createAdminClient().from("chat_attachments").select("*").in("id", uniq).eq("user_id", userId).is("message_id", null).is("purged_at", null).gt("expires_at", new Date().toISOString()).returns<AttachmentRow[]>();
+  const { data } = await createAdminClient().from("chat_attachments").select("*").in("id", uniq).eq("user_id", userId).is("message_id", null).is("chat_message_id", null).is("purged_at", null).gt("expires_at", new Date().toISOString()).returns<AttachmentRow[]>();
   const rows = data ?? [];
   if (rows.length !== uniq.length) return { ok: false, message: "Une pièce jointe est introuvable ou expirée. Retire-la et réessaie." };
   if (rows.filter(r => r.kind === "image").length > MAX_IMAGES_PER_MESSAGE) return { ok: false, message: `${MAX_IMAGES_PER_MESSAGE} images maximum par message.` };
