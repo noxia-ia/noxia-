@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import type { NoxiaModule } from "@/types";
-
+import type { GladysModule } from "@/types";
 const moduleIcons: Record<string, IconName> = {
-  code: "code", asmr: "mic", music: "music", video: "video", image: "image", agents: "brain",
+  code:"code", asmr:"mic", music:"music", video:"video", image:"image", agents:"brain",
 };
-
-export function ModuleCard({ m, linked = true }: { m: NoxiaModule; linked?: boolean }) {
+export function ModuleCard({ m, linked = true }: { m: GladysModule; linked?: boolean }) {
   const card = (
     <article className="group flex h-full min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[var(--gladys-accent)] hover:shadow-md">
       <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-[var(--gladys-soft)] text-[var(--gladys-accent)]" aria-hidden="true">
