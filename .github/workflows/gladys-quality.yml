@@ -47,5 +47,8 @@ jobs:
       - name: GLADYS theme contract
         run: node tests/gladys-themes-contract.test.mjs
 
+      - name: Attachments client regression
+        run: npm run test:attachments-client
+
       - name: Production build
         run: npm run build
