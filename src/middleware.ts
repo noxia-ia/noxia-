@@ -6,6 +6,11 @@ import { getAgeStatus } from "@/lib/safety/age";
 const isApp = (p: string) => p.startsWith("/dashboard") || p.startsWith("/admin");
 
 export async function middleware(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+  // Le back-office est externe : cette redirection ne dépend ni de Supabase ni d’une session utilisateur.
+  if (path === "/admin" || path.startsWith("/admin/")) {
+    return NextResponse.redirect(new URL("https://gladys-admin.noxia-ia.workers.dev/login"));
+  }
   const { url, publishableKey } = getSupabaseEnv();
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, publishableKey, {
@@ -19,15 +24,12 @@ export async function middleware(request: NextRequest) {
     },
   });
   const { data: { user } } = await supabase.auth.getUser(); // validé côté serveur Supabase
-  const path = request.nextUrl.pathname;
-  // Redirection en conservant les cookies de session éventuellement rafraîchis.
+  // Redirections internes : conserver les cookies de session éventuellement rafraîchis.
   const redirectTo = (target: string) => {
     const r = NextResponse.redirect(new URL(target, request.url));
     response.cookies.getAll().forEach(c => r.cookies.set(c));
     return r;
   };
-  // Le back-office est désormais hébergé séparément : aucun écran admin ne reste sur le site public.
-  if (path === "/admin" || path.startsWith("/admin/")) return redirectTo("https://gladys-admin.noxia-ia.workers.dev/login");
   const isAuthPage = path === "/login" || path === "/register" || path === "/signup";
   const isAgePage = path === "/verify-age" || path === "/age-restricted";
 
