@@ -1,12 +1,13 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { deleteR2, getR2, isR2Path, putR2 } from "@/lib/r2";
 import { randomUUID } from "crypto";
 import { sanitizeName } from "./sniff";
 
 // Génération à la volée de fichiers ZIP / PDF demandés par l'IA, stockés dans un bucket privé
 // via la clé admin (aucune écriture navigateur). Téléchargement uniquement via route signée / API médiatisée.
 
-export const GENERATED_BUCKET = "noxia-chat-generated";
+export const GENERATED_BUCKET = "gladys-chat-generated";
 export const MAX_GENERATED_BYTES = 4 * 1024 * 1024; // 4 Mo
 export const GENERATED_TTL_HOURS = 24;
 
@@ -226,13 +227,8 @@ export async function generateAndStore(
   const storagePath = `${userId}/${id}/${finalName}`;
   const db = createAdminClient();
 
-  const up = await db.storage.from(GENERATED_BUCKET).upload(storagePath, bytes, {
-    contentType: mime,
-    upsert: false,
-  });
-  if (up.error) {
-    return { ok: false, message: "Impossible d'enregistrer le fichier généré." };
-  }
+  const storedPath = await putR2(`generated/${storagePath}`, bytes, mime).catch(() => null);
+  if (!storedPath) return { ok: false, message: "Impossible d'enregistrer le fichier généré dans R2." };
 
   const expiresAt = new Date(Date.now() + GENERATED_TTL_HOURS * 3600_000).toISOString();
   const { error: insErr } = await db.from("chat_generated_files").insert({
@@ -241,12 +237,12 @@ export async function generateAndStore(
     kind,
     original_name: finalName,
     size_bytes: bytes.byteLength,
-    storage_path: storagePath,
+    storage_path: storedPath,
     expires_at: expiresAt,
   });
 
   if (insErr) {
-    await db.storage.from(GENERATED_BUCKET).remove([storagePath]).catch(() => undefined);
+    await deleteR2(storedPath).catch(() => undefined);
     return { ok: false, message: "Impossible d'enregistrer les métadonnées du fichier." };
   }
 
@@ -278,10 +274,15 @@ export async function downloadGenerated(
   if (new Date(row.expires_at) < new Date()) return { ok: false, status: 410, message: "Fichier expiré." };
   if (!row.storage_path) return { ok: false, status: 410, message: "Fichier indisponible." };
 
-  const dl = await db.storage.from(GENERATED_BUCKET).download(row.storage_path);
-  if (dl.error || !dl.data) return { ok: false, status: 404, message: "Contenu introuvable." };
-
-  const bytes = new Uint8Array(await dl.data.arrayBuffer());
+  let bytes: Uint8Array | null = null;
+  try {
+    if (isR2Path(row.storage_path)) bytes = await getR2(row.storage_path);
+    else {
+      const dl = await db.storage.from(GENERATED_BUCKET).download(row.storage_path);
+      if (!dl.error && dl.data) bytes = new Uint8Array(await dl.data.arrayBuffer());
+    }
+  } catch { bytes = null; }
+  if (!bytes) return { ok: false, status: 404, message: "Contenu introuvable." };
   const mime = row.kind === "pdf" ? "application/pdf" : "application/zip";
   return { ok: true, bytes, name: row.original_name, mime };
 }
