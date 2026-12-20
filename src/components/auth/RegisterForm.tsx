@@ -38,9 +38,10 @@ export function RegisterForm({ initialRef = "" }: { initialRef?: string }) {
       <DobFields />
       <p className="text-sm text-noxia-ash">{AGE_RESERVED}</p>
       <AgeConfirm text="Je confirme avoir au moins 15 ans et avoir fourni une date de naissance exacte." />
+      <label className="flex items-start gap-3 text-sm leading-6 text-slate-600"><input type="checkbox" name="privacyZk" required className="mt-1 h-4 w-4 accent-violet-600" /><span>J’accepte la notice de confidentialité Zero-Knowledge et comprends le traitement de mes données.</span></label>
       <GoogleAuthButton signup />
-      {state.status === "error" && <p role="alert" className="text-sm text-noxia-violet">{state.message}</p>
-      <button disabled={pending} className="min-h-12 w-full rounded-sm bg-noxia-violet px-6 text-sm font-medium text-white shadow-glow hover:bg-noxia-violet disabled:opacity-60">{pending ? "Création…" : "Créer mon compte"}</button>
+      {state.status === "error" && <p role="alert" className="text-sm text-noxia-violet">{state.message}</p>}
+      <button disabled={pending} className="min-h-12 w-full rounded-sm bg-noxia-violet px-6 text-sm font-medium text-white shadow-glow hover:bg-noxia-violet disabled:opacity-60">{pending ? "Création…" : "S’inscrire"}</button>
       <p className="text-center text-sm text-noxia-ash">Déjà inscrit ? <Link href="/login" className="text-noxia-silver underline">Se connecter</Link></p>
     </form>
   );

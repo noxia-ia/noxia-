@@ -13,11 +13,11 @@ type Props = { userId: string; name: string; planLabel: string; credits: number;
 
 const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/dashboard/overview", label: "Accueil", icon: "home" },
-  { href: "/dashboard/creations", label: "Bibliothèque (PDF, ZIP, RAR)", icon: "folder" },
+  { href: "/dashboard/creations", label: "Bibliothèque", icon: "folder" },
   { href: "/dashboard/creations?tab=conversation", label: "Mes conversations", icon: "chat" },
   { href: "/dashboard/credits", label: "Crédit journalier", icon: "coin" },
   { href: "/dashboard/agents", label: "Mes agents", icon: "chat" },
-  { href: "/dashboard/tools", label: "Outils IA", icon: "sparkle" },
+  { href: "/dashboard/tools", label: "Outils", icon: "sparkle" },
   { href: "/dashboard/series", label: "Mini-séries", icon: "video" },
   { href: "/dashboard/rewards", label: "Gagner des crédits", icon: "gift" },
   { href: "/dashboard/parrainage", label: "Parrainage", icon: "user" },
@@ -63,7 +63,7 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
         <Link href="/dashboard" className="nx-new-chat"><Icon name="plus" size={18} /> Nouvelle discussion</Link>
         <label className="nx-history-search">
           <Icon name="search" size={17} />
-          <input type="search" value={historyQuery} onChange={e => setHistoryQuery(e.target.value)} placeholder="Rechercher" aria-label="Rechercher dans les discussions" />
+          <input type="search" value={historyQuery} onChange={e => setHistoryQuery(e.target.value)} placeholder="Rechercher une discussion" aria-label="Rechercher dans les discussions" />
           {historyQuery && <button type="button" onClick={() => setHistoryQuery("")} aria-label="Effacer la recherche"><Icon name="close" size={15} /></button>}
         </label>
 

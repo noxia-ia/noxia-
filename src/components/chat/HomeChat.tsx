@@ -144,7 +144,6 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
   return (
     <div className="nx-chat">
       <div className="nx-chat-head">
-        <span className="gladys-online"><i aria-hidden="true"/>En ligne</span>
         <ChatOptionsMenu pinned={pinned} inProject={inProject} handlers={{ ...options, share, search: () => setFinding(true) }} disabled={!conversationId} />
       </div>
       {finding && (
