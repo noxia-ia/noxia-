@@ -9,7 +9,7 @@ import { PreferencesForm } from "@/components/settings/PreferencesForm";
 import type { UserPreferences } from "./actions";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="rounded-md border border-noxia-silver/15 bg-noxia-night p-5 md:p-6"><h2 className="font-display text-xl text-noxia-silver">{title}</h2><div className="mt-4">{children}</div></section>;
+  return <section className="gladys-settings-section rounded-2xl border p-5 md:p-6"><h2 className="text-xl font-semibold">{title}</h2><div className="mt-4">{children}</div></section>;
 }
 export default async function SettingsPage() {
   const { supabase, user, profile } = await getSessionProfile();
@@ -32,10 +32,10 @@ export default async function SettingsPage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-6 p-5 md:p-10">
+    <main className="gladys-settings-page mx-auto w-full max-w-3xl space-y-6 p-5 md:p-10">
       <div>
-        <h1 className="font-display text-3xl text-noxia-silver">Paramètres de Gladys</h1>
-        <p className="mt-2 text-noxia-ash">{labels["settings.intro"]}</p>
+        <h1 className="text-3xl font-bold tracking-tight">Paramètres de Gladys</h1>
+        <p className="mt-2 text-sm">{labels["settings.intro"]}</p>
       </div>
       <Section title={labels["settings.profile"]}><ProfileForm labels={labels} name={name} email={profile?.email ?? user.email ?? ""} /></Section>
       <Section title={labels["settings.region"]}>
@@ -57,7 +57,7 @@ export default async function SettingsPage() {
         </dl>
         <Link href="/dashboard/abonnements" className="mt-4 inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/30 px-4 text-sm text-noxia-silver hover:border-noxia-violet hover:text-white">{labels["settings.manage"]}</Link>
       </Section>
-      <Section title="Aide & Support"><div className="flex flex-wrap gap-2"><a href="https://wa.me/22892688660" target="_blank" rel="noreferrer" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">WhatsApp +228 92 68 86 60</a><a href="mailto:support.noxia@gmail.com" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">support.noxia@gmail.com</a></div><p className="mt-2 text-xs text-noxia-ash">Support, achat de crédits et demandes de publicité.</p></Section>
+      <Section title="Aide & Support"><div className="flex flex-wrap gap-2"><a href="https://wa.me/22892688660" target="_blank" rel="noreferrer" className="gladys-settings-action inline-flex min-h-11 items-center rounded-xl border px-4 py-2 text-sm font-semibold">Contacter le support sur WhatsApp</a></div><p className="mt-2 text-xs">Assistance, achats de crédits et demandes de publicité.</p></Section>
       <Section title={labels["settings.prefs"]}>
         <PreferencesForm labels={labels} initial={preferences} />
       </Section>
