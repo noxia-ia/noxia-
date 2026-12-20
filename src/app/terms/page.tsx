@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Conditions encadrant l’accès et l’utilisation de GLADYS HUMAN AI.",
 };
 
-const sections = [
+const sections: { title: string; body: string[]; bullets?: string[] }[] = [
   {
     title: "1. Objet et acceptation",
     body: [
