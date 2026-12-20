@@ -1431,3 +1431,30 @@ html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-tip p{color:#e1dced}
  .nx-welcome-prompts button{max-width:190px;min-height:46px;padding:9px 12px;font-size:11px}
 }
 @media(max-width:360px){.nx-welcome-tools{grid-template-columns:1fr}.nx-welcome-tools .nx-quick-card{min-height:58px}}
+
+
+/* GLADYS — conditions d'utilisation */
+.gladys-legal-page{min-height:70vh;padding:42px 22px 88px;background:linear-gradient(145deg,#fbfaff 0%,#f7f8ff 55%,#f3fbf7 100%);color:#302a42}
+.gladys-legal-wrap{width:min(900px,100%);margin:0 auto}
+.gladys-legal-back{display:inline-flex;margin-bottom:34px;color:#8064b5;font-size:13px;font-weight:700}
+.gladys-legal-heading{padding:35px 0 30px;border-bottom:1px solid #e9e4f1}
+.gladys-legal-heading>span{color:#8a6bc4;font-size:10px;font-weight:800;letter-spacing:.16em}
+.gladys-legal-heading h1{margin:13px 0 10px;color:#302a42;font-size:clamp(32px,5vw,48px);font-weight:780;letter-spacing:-.045em;line-height:1.1}
+.gladys-legal-heading p{max-width:620px;color:#777187;font-size:15px;line-height:1.7}
+.gladys-legal-heading small{display:block;margin-top:18px;color:#9992a6;font-size:11px}
+.gladys-legal-toc{margin:28px 0;padding:20px 22px;border:1px solid #e9e3f1;border-radius:17px;background:rgba(255,255,255,.8)}
+.gladys-legal-toc strong{display:block;margin-bottom:12px;color:#413954;font-size:13px}
+.gladys-legal-toc>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 20px}
+.gladys-legal-toc a{color:#766b8c;font-size:12px;line-height:1.5}
+.gladys-legal-toc a:hover{color:#8057cf;text-decoration:underline}
+.gladys-legal-content{display:grid;gap:0}
+.gladys-legal-content section{padding:27px 0;border-bottom:1px solid #ece8f2;scroll-margin-top:100px}
+.gladys-legal-content h2{margin:0 0 13px;color:#393149;font-size:19px;font-weight:750;letter-spacing:-.02em}
+.gladys-legal-content p,.gladys-legal-content li{margin:0 0 11px;color:#696378;font-size:13px;line-height:1.85}
+.gladys-legal-content ul{margin:5px 0 0;padding-left:22px;list-style:disc}
+.gladys-legal-note{margin-top:30px;padding:23px;border:1px solid #e5def2;border-radius:18px;background:linear-gradient(110deg,#f1eaff,#edf7ff)}
+.gladys-legal-note strong{color:#55416f;font-size:14px}
+.gladys-legal-note p{margin:6px 0 13px;color:#716980;font-size:12px;line-height:1.6}
+.gladys-legal-note a{color:#7652c5;font-size:12px;font-weight:800}
+.gladys-legal-disclaimer{margin-top:22px;color:#9891a4;font-size:10px;line-height:1.7}
+@media(max-width:600px){.gladys-legal-page{padding:26px 17px 60px}.gladys-legal-back{margin-bottom:22px}.gladys-legal-heading{padding:26px 0}.gladys-legal-toc{padding:17px}.gladys-legal-toc>div{grid-template-columns:1fr;gap:8px}.gladys-legal-content section{padding:23px 0}.gladys-legal-content h2{font-size:17px}}
