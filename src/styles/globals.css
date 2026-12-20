@@ -1163,3 +1163,22 @@ footer { border-color:#E2E8F0!important; }
   .gladys-settings-page { padding-left:14px!important; padding-right:14px!important; }
   .gladys-settings-page .gladys-settings-section { padding:16px!important; }
 }
+
+
+/* GLADYS — menu latéral : contraste des libellés et éléments secondaires */
+.nx-panel { color:#0F172A!important; background:#FFFFFF!important; border-color:#E2E8F0!important; }
+.nx-panel-head,.nx-panel-title,.nx-panel-empty,.nx-who-text strong,.nx-who-text small { color:#0F172A!important; }
+.nx-panel-title { font-weight:700!important; }
+.nx-panel-empty,.nx-who-text small { color:#64748B!important; }
+.nx-history-search { background:#F8FAFC!important; border:1px solid #E2E8F0!important; color:#475569!important; }
+.nx-history-search input { color:#0F172A!important; background:transparent!important; }
+.nx-history-search input::placeholder { color:#64748B!important; opacity:1!important; }
+.nx-nav-link,.nx-conv { color:#475569!important; }
+.nx-nav-link:hover,.nx-conv:hover { background:#F1F5F9!important; color:#0F172A!important; }
+.nx-nav-link.is-active,.nx-conv.is-active { color:var(--gladys-accent)!important; background:var(--gladys-soft)!important; border-color:var(--gladys-accent)!important; }
+.nx-new-chat { color:#FFFFFF!important; background:var(--gladys-accent)!important; }
+.nx-premium { color:#312E81!important; background:#F3F0FF!important; border:1px solid #DDD6FE!important; }
+.nx-premium b { color:#312E81!important; }
+.nx-premium small { color:#5B5A78!important; }
+.nx-panel-foot { border-color:#E2E8F0!important; }
+.nx-panel .nx-icon-btn { color:#475569!important; background:#F1F5F9!important; }
