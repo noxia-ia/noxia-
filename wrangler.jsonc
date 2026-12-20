@@ -5,6 +5,9 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-06-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "vars": {
+    "CHAT_ATTACHMENTS_ENABLED": "true"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
