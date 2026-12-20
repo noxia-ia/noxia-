@@ -42,10 +42,10 @@ export function PreferencesForm({ labels, initial }: { labels: Labels; initial: 
     <form action={action} className="space-y-5">
       <section className="rounded-2xl border border-noxia-silver/15 bg-white/5 p-4">
         <div className="mb-4 flex items-center gap-3">
-          <div className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white/90">
-            <img src="/brand/gladys-human-ai.svg" alt="" className="h-11 w-11 object-contain" />
+          <div className="flex min-w-0 items-center">
+            <img src="/brand/gladys-logo.png" alt="GLADYS HUMAN AI" className="h-12 w-auto object-contain" />
           </div>
-          <div><strong className="block text-base text-noxia-silver">Gladys</strong><span className="text-xs tracking-[.18em] text-noxia-ash">HUMAN AI</span></div>
+          <div className="sr-only"><strong>Gladys</strong><span>HUMAN AI</span></div>
         </div>
         <p className="mb-3 text-sm font-semibold text-noxia-silver">Apparence</p>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">

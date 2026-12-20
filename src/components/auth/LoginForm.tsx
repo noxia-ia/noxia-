@@ -35,7 +35,7 @@ export function LoginForm({ notice }: { notice?: string }) {
         {loading ? "Connexion…" : "Se connecter"}
       </button>
       <GoogleAuthButton />
-      <p className="text-center text-sm text-noxia-ash">Pas encore de compte ? <Link href="/register" className="text-noxia-silver underline">Créer un compte</Link></p>
+      <p className="text-center text-sm text-noxia-ash">Pas encore de compte ? <Link href="/signup" className="text-noxia-silver underline">Créer un compte</Link></p>
     </form>
   );
 }
