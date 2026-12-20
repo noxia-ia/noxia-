@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/landing/Header";
 import { Footer } from "@/components/landing/Footer";
-import { NOXIA_SUPPORT_EMAIL } from "@/lib/support";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité — GLADYS HUMAN AI",
