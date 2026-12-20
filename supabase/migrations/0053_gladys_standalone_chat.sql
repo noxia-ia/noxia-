@@ -5,7 +5,7 @@
 begin;
 
 create table if not exists public.chat_conversations (
-  id uuid primary key,
+  id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   title text not null default '' check (char_length(title) <= 100),
   status text not null default 'active' check (status in ('active', 'archived')),
@@ -21,7 +21,7 @@ create trigger chat_conversations_updated_at
   for each row execute function public.set_updated_at();
 
 create table if not exists public.chat_messages (
-  id uuid primary key,
+  id uuid primary key default gen_random_uuid(),
   seq bigint not null,
   conversation_id uuid not null references public.chat_conversations(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -110,7 +110,7 @@ create index if not exists chat_generated_files_chat_message_idx
 
 -- Mémoire explicite transférée sans agent_id. Les anciens souvenirs restent en place.
 create table if not exists public.chat_memories (
-  id uuid primary key,
+  id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   conversation_id uuid references public.chat_conversations(id) on delete set null,
   content text not null check (char_length(btrim(content)) between 1 and 1000),
