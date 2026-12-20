@@ -1318,3 +1318,62 @@ html,body,body h1,body h2,body h3,button,input,select,textarea {
 
 .gladys-site-brand{display:flex;align-items:center;flex:none}.gladys-site-brand img{display:block;width:auto;height:54px;max-width:min(42vw,190px);object-fit:contain}
 @media(max-width:700px){.gladys-site-brand img{height:45px;max-width:150px}}
+
+
+/* GLADYS — authentification responsive, identité claire et lumineuse */
+.gladys-auth-page{min-height:100svh;padding:0 24px 22px;background:radial-gradient(ellipse at 12% 22%,rgba(218,204,248,.42),transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(198,239,221,.36),transparent 32%),linear-gradient(135deg,#fbfaff 0%,#f7f8ff 52%,#f5fbf8 100%);color:#302b40}
+.gladys-auth-topbar{width:min(1180px,100%);height:86px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.gladys-auth-brand{display:flex;align-items:center}.gladys-auth-brand img{display:block;width:auto;height:53px;max-width:180px;object-fit:contain}
+.gladys-auth-top-actions{display:flex;align-items:center;gap:15px;color:#777187;font-size:12px;font-weight:600}
+.gladys-auth-top-actions>a{padding:10px 17px;border:1px solid #e6e0f0;border-radius:11px;background:#fff;color:#725ca7}
+.gladys-auth-layout{width:min(1080px,100%);min-height:calc(100svh - 145px);margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(440px,1.1fr);align-items:center;gap:64px;padding:28px 0 40px}
+.gladys-auth-intro{position:relative;overflow:hidden;padding:38px 0}
+.gladys-auth-kicker{display:inline-flex;align-items:center;gap:9px;color:#8064b5;font-size:10px;font-weight:800;letter-spacing:.16em}
+.gladys-auth-kicker i{width:8px;height:8px;border-radius:50%;background:#77c7a8;box-shadow:0 0 0 5px #e5f5ed}
+.gladys-auth-intro h1{position:relative;z-index:1;max-width:490px;margin:22px 0 18px;color:#302a42;font-size:clamp(39px,4.3vw,58px);line-height:1.08;letter-spacing:-.05em;font-weight:780}
+.gladys-auth-intro h1 em{font-style:normal;background:linear-gradient(100deg,#9874d8,#7b9bdb 55%,#62b99b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gladys-auth-intro>p{position:relative;z-index:1;max-width:440px;color:#777187;font-size:15px;line-height:1.8}
+.gladys-auth-benefits{position:relative;z-index:1;display:grid;gap:14px;margin-top:34px}
+.gladys-auth-benefits>div{display:flex;align-items:center;gap:13px}
+.gladys-auth-benefits>div>span{display:grid;width:42px;height:42px;place-items:center;border:1px solid #eee8f7;border-radius:13px;background:#fff;color:#8b70c7;font-size:19px;box-shadow:0 7px 20px rgba(70,56,100,.05)}
+.gladys-auth-benefits section{display:grid;gap:3px}.gladys-auth-benefits strong{color:#4a435d;font-size:13px}.gladys-auth-benefits small{color:#8b849b;font-size:11px}
+.gladys-auth-orb{position:absolute;z-index:0;width:270px;height:270px;right:-55px;bottom:-95px;border:1px solid rgba(147,121,194,.15);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.16),0 0 0 70px rgba(255,255,255,.12)}
+.gladys-auth-card{width:100%;max-width:570px;justify-self:end;padding:34px 38px;border:1px solid rgba(255,255,255,.95);border-radius:25px;background:rgba(255,255,255,.91);box-shadow:0 24px 75px rgba(65,52,103,.10);backdrop-filter:blur(18px)}
+.gladys-auth-mobile-brand{display:none}
+.gladys-auth-heading>span{color:#9278c5;font-size:9px;font-weight:800;letter-spacing:.16em}
+.gladys-auth-heading h2{margin:8px 0 6px;color:#302a42;font-size:29px;line-height:1.2;font-weight:780;letter-spacing:-.035em}
+.gladys-auth-heading p{margin:0;color:#898397;font-size:12px;line-height:1.6}
+.gladys-auth-card form{margin-top:22px!important;display:grid;gap:13px}
+.gladys-auth-card form>div,.gladys-auth-card form>label,.gladys-auth-card form>fieldset{min-width:0}
+.gladys-auth-card form label,.gladys-auth-card legend{color:#5f586f!important;font-size:11px!important;font-weight:650}
+.gladys-auth-card .auth-field,.gladys-auth-card .auth-select,.gladys-auth-card form select{min-height:47px!important;width:100%;border:1px solid #e7e2ef!important;border-radius:12px!important;background:#fff!important;color:#302a42!important;padding:11px 14px!important;font-size:13px!important;box-shadow:0 2px 5px rgba(45,35,70,.025)}
+.gladys-auth-card .auth-field::placeholder{color:#aaa4b5}
+.gladys-auth-card .auth-field:focus,.gladys-auth-card .auth-select:focus,.gladys-auth-card form select:focus{outline:0;border-color:#a38bd2!important;box-shadow:0 0 0 3px rgba(151,119,216,.12)!important}
+.gladys-auth-card form fieldset{border:0;padding:0;margin:0}
+.gladys-auth-card form fieldset>div{gap:8px}
+.gladys-auth-card form>p{font-size:11px!important;line-height:1.6}
+.gladys-auth-card form input[type=checkbox]{accent-color:#8b70c7}
+.gladys-auth-card .auth-primary-button{min-height:49px!important;border-radius:13px!important;background:linear-gradient(105deg,#9877d8,#7e96dc 60%,#67bda3)!important;box-shadow:0 9px 22px rgba(128,105,194,.2)!important;font-size:13px!important}
+.gladys-auth-card .auth-inline-link{color:#8064b5!important;font-weight:750}
+.gladys-auth-legal{margin:16px 0 0;color:#a09aaa;font-size:9px;line-height:1.6;text-align:center}
+.gladys-auth-footer{width:min(1080px,100%);margin:0 auto;color:#a09aaa;font-size:10px;text-align:center}.gladys-auth-footer span{padding:0 7px;color:#b29bd9}
+.gladys-auth-card .text-rose-700{color:#be425d!important}
+@media(max-width:760px){
+ .gladys-auth-page{padding:0 14px 18px;background:linear-gradient(155deg,#faf8ff 0%,#f7f8ff 58%,#f1faf6 100%)}
+ .gladys-auth-topbar{height:66px;width:100%}.gladys-auth-brand img{height:42px;max-width:140px}
+ .gladys-auth-top-actions{gap:8px}.gladys-auth-top-actions>span{display:none}.gladys-auth-top-actions>a{padding:8px 11px;font-size:10px}
+ .gladys-auth-layout{display:block;min-height:0;width:100%;padding:12px 0 24px}
+ .gladys-auth-intro{display:none}
+ .gladys-auth-card{max-width:520px;margin:0 auto;padding:23px 18px 19px;border-radius:21px;box-shadow:0 15px 45px rgba(65,52,103,.09)}
+ .gladys-auth-mobile-brand{display:flex;justify-content:center;margin:0 auto 12px}
+ .gladys-auth-mobile-brand img{display:block;width:auto;height:49px;max-width:150px;object-fit:contain}
+ .gladys-auth-heading{text-align:center}.gladys-auth-heading>span{font-size:8px}.gladys-auth-heading h2{margin:6px 0;font-size:25px}.gladys-auth-heading p{font-size:11px}
+ .gladys-auth-card form{margin-top:18px!important;gap:11px}
+ .gladys-auth-card .auth-field,.gladys-auth-card .auth-select,.gladys-auth-card form select{min-height:46px!important;font-size:14px!important}
+ .gladys-auth-card form fieldset>div{gap:7px}
+ .gladys-auth-card form>p{font-size:11px!important}
+ .gladys-auth-card .auth-primary-button{min-height:49px!important}
+ .gladys-auth-legal{margin-top:13px;font-size:9px}
+ .gladys-auth-footer{font-size:9px}
+}
+@media(max-width:380px){.gladys-auth-card{padding:20px 14px 17px}.gladys-auth-top-actions>a{padding:7px 9px}.gladys-auth-card form{gap:9px}}
