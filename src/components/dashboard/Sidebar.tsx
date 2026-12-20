@@ -7,7 +7,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 const ICONS: Record<string, IconName> = {
-  "/dashboard": "home", "/dashboard/image": "image", "/dashboard/video": "video", "/dashboard/series": "video", "/dashboard/agents": "chat", "/dashboard/creations": "folder",
+  "/dashboard": "home", "/dashboard/image": "image", "/dashboard/video": "video", "/dashboard/series": "video", "/dashboard/agents": "chat", "/dashboard/audio": "wave", "/dashboard/creations": "folder",
   "/dashboard/credits": "coin", "/dashboard/rewards": "gift", "/dashboard/parrainage": "user", "/dashboard/settings": "settings",
 };
 const iconFor = (href: string): IconName => ICONS[href] ?? "history"; // « Historique » (lien avec ?tab=) n'a pas d'icône dédiée
