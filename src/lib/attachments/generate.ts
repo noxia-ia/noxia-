@@ -7,7 +7,7 @@ import { sanitizeName } from "./sniff";
 // Génération à la volée de fichiers ZIP / PDF demandés par l'IA, stockés dans un bucket privé
 // via la clé admin (aucune écriture navigateur). Téléchargement uniquement via route signée / API médiatisée.
 
-export const GENERATED_BUCKET = "gladys-chat-generated";
+export const GENERATED_BUCKET = "noxia-chat-generated"; // ancien bucket Supabase, conservé uniquement pour les fichiers déjà existants.
 export const MAX_GENERATED_BYTES = 4 * 1024 * 1024; // 4 Mo
 export const GENERATED_TTL_HOURS = 24;
 
