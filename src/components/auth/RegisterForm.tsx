@@ -16,8 +16,8 @@ export function RegisterForm({ initialRef = "" }: { initialRef?: string }) {
   if (state.status === "success") return <p role="status" className="mt-6 text-noxia-silver">{state.message} <Link href="/login" className="underline">Se connecter</Link></p>;
   return (
     <form action={formAction} className="mt-6 space-y-4">
-      <TextField id="name" label="Nom" autoComplete="name" />
-      <TextField id="email" label="Email" type="email" autoComplete="email" />
+      <TextField id="name" label="Nom complet" autoComplete="name" />
+      <TextField id="email" label="Adresse e-mail" type="email" autoComplete="email" />
       <TextField id="password" label="Mot de passe" type="password" autoComplete="new-password" />
       <TextField id="confirm" label="Confirmer le mot de passe" type="password" autoComplete="new-password" />
       <div>

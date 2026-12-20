@@ -26,7 +26,7 @@ export function LoginForm({ notice }: { notice?: string }) {
   }
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
-      <TextField id="email" label="Email" type="email" autoComplete="email" />
+      <TextField id="email" label="Adresse e-mail" type="email" autoComplete="email" />
       <TextField id="password" label="Mot de passe" type="password" autoComplete="current-password" />
       <p className="text-right text-sm"><Link href="/forgot-password" className="text-noxia-silver underline">Mot de passe oublié ?</Link></p>
       {notice && !error && <p role="status" className="text-sm text-noxia-silver">{notice}</p>}
