@@ -8,7 +8,7 @@ import { sniffType, sanitizeName, type AttachmentKind } from "./sniff";
 
 // Pièces jointes du chat. Tout passe par le SERVEUR : le navigateur n'écrit ni dans la table ni dans le bucket (aucune politique d'écriture).
 // Le type est déterminé par les OCTETS (jamais par l'extension ni le type annoncé). Le binaire est supprimé juste après le traitement du message.
-export const ATTACHMENT_BUCKET = "gladys-chat-attachments";
+export const ATTACHMENT_BUCKET = "noxia-chat-attachments"; // ancien bucket Supabase, conservé uniquement pour lire/supprimer les anciens objets.
 export const MAX_ATTACHMENTS_PER_MESSAGE = 4;
 export const MAX_IMAGES_PER_MESSAGE = 3;
 export const MAX_UPLOADS_PER_HOUR = 30;
