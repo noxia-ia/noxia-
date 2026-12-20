@@ -9,7 +9,7 @@ import { SignOutButton } from "@/components/dashboard/SignOutButton";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 
 export type ShellConversation = { id: string; title: string };
-type Props = { userId: string; name: string; planLabel: string; credits: number; isAdmin: boolean; conversations: ShellConversation[]; children: ReactNode };
+type Props = { userId: string; name: string; planLabel: string; credits: number; conversations: ShellConversation[]; children: ReactNode };
 
 const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/dashboard/overview", label: "Accueil", icon: "home" },
@@ -28,7 +28,7 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
 
 // Pages au design Glassmorphism sombre (voir .nx-ui2 dans globals.css) : chat / agents, image, vidéo.
 const GLASS_ROUTES = ["/dashboard", "/dashboard/agents", "/dashboard/image", "/dashboard/video"];
-export function AppShell({ userId, name, planLabel, credits, isAdmin, conversations, children }: Props) {
+export function AppShell({ userId, name, planLabel, credits, conversations, children }: Props) {
   const pathname = usePathname();
   const params = useSearchParams();
   const activeConv = pathname === "/dashboard" ? params.get("c") : null;
@@ -82,7 +82,6 @@ export function AppShell({ userId, name, planLabel, credits, isAdmin, conversati
           {NAV.map(n => (
             <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined} className={`nx-nav-link ${isActive(n.href) ? "is-active" : ""}`}><Icon name={n.icon} size={19} /><span>{n.label}</span></Link>
           ))}
-          {isAdmin && <Link href="/admin" className="nx-nav-link"><Icon name="lock" size={19} /><span>Centre Admin</span></Link>}
         </nav>
 
         <Link href="/dashboard/abonnements" className="nx-premium"><Icon name="crown" size={18} /><span><b>GLADYS Premium</b><small>Plus de crédits et de puissance</small></span></Link>
