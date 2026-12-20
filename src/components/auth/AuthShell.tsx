@@ -1,20 +1,47 @@
 import type { ReactNode } from "react";
-import { Logo } from "@/components/ui/Logo";
-import { site } from "@/lib/config";
+import Image from "next/image";
+import Link from "next/link";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 
 export function AuthShell({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <main className="auth-page relative grid min-h-screen place-items-center overflow-hidden bg-[#F8FAFC] px-4 py-10 sm:px-5">
-      <div className="absolute right-3 top-3 z-10"><ThemeToggle /></div>
-      <section className="auth-card relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
-        <div className="auth-logo-frame mx-auto mb-3 flex w-fit items-center justify-center rounded-2xl bg-slate-50 px-5 py-3">
-          <Logo />
+    <main className="gladys-auth-page">
+      <div className="gladys-auth-topbar">
+        <Link href="/" aria-label="GLADYS — Accueil" className="gladys-auth-brand">
+          <Image src="/brand/gladys-logo.png" alt="GLADYS HUMAN AI" width={190} height={76} priority unoptimized />
+        </Link>
+        <div className="gladys-auth-top-actions">
+          <span>Déjà membre ?</span>
+          <Link href="/login">Connexion</Link>
+          <ThemeToggle />
         </div>
-        <p className="auth-slogan text-center text-sm font-semibold text-slate-600">{site.slogan}</p>
-        <h1 className="mt-7 text-center font-sans text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
-        {children}
-      </section>
+      </div>
+      <div className="gladys-auth-layout">
+        <aside className="gladys-auth-intro">
+          <span className="gladys-auth-kicker"><i /> VOTRE ESPACE PERSONNEL</span>
+          <h1>Faites place à une IA qui vous <em>comprend.</em></h1>
+          <p>Créez votre compte GLADYS et découvrez un espace intelligent pour apprendre, créer et avancer à votre rythme.</p>
+          <div className="gladys-auth-benefits">
+            <div><span>✦</span><section><strong>Une expérience personnelle</strong><small>Des outils adaptés à vos besoins.</small></section></div>
+            <div><span>⌁</span><section><strong>Vos données protégées</strong><small>Un compte sécurisé et privé.</small></section></div>
+            <div><span>＋</span><section><strong>12 crédits offerts</strong><small>Commencez à explorer dès l'inscription.</small></section></div>
+          </div>
+          <div className="gladys-auth-orb" aria-hidden="true" />
+        </aside>
+        <section className="gladys-auth-card">
+          <div className="gladys-auth-mobile-brand">
+            <Image src="/brand/gladys-logo.png" alt="GLADYS HUMAN AI" width={150} height={60} priority unoptimized />
+          </div>
+          <div className="gladys-auth-heading">
+            <span>BIENVENUE CHEZ GLADYS</span>
+            <h2>{title}</h2>
+            <p>Quelques informations pour créer votre espace personnel.</p>
+          </div>
+          {children}
+          <p className="gladys-auth-legal">En créant un compte, vous acceptez nos conditions d’utilisation et notre politique de confidentialité.</p>
+        </section>
+      </div>
+      <footer className="gladys-auth-footer">© {new Date().getFullYear()} GLADYS HUMAN AI <span>•</span> Votre intelligence, à vos côtés.</footer>
     </main>
   );
 }
