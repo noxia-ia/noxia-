@@ -125,10 +125,10 @@ body{background:#050812;color:#eef2f8}
 .noxia-module-card{min-width:0;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);border-radius:1rem;overflow:hidden;color:#fff;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s}
 .noxia-module-card:hover{transform:translateY(-2px);border-color:rgba(135,93,255,.8);box-shadow:0 14px 35px rgba(47,33,115,.3)}
 .noxia-module-visual{height:142px;background:#0b1530 center/cover no-repeat}
-.noxia-module-card.image .noxia-module-visual{background-image:url('/brand/mod-image.jpg')}
-.noxia-module-card.video .noxia-module-visual{background-image:url('/brand/mod-video.jpg')}
-.noxia-module-card.voice .noxia-module-visual{background-image:url('/brand/mod-voice.jpg')}
-.noxia-module-card.tools .noxia-module-visual{background-image:url('/brand/mod-tools.jpg')}
+.noxia-module-card.image .noxia-module-visual{background-image:none}
+.noxia-module-card.video .noxia-module-visual{background-image:none}
+.noxia-module-card.voice .noxia-module-visual{background-image:none}
+.noxia-module-card.tools .noxia-module-visual{background-image:none}
 .noxia-tool-icon{display:grid;place-items:center;height:110px;color:#9d7bff;background:radial-gradient(circle,rgba(102,53,255,.35),transparent 60%),#0b1530}
 .noxia-module-icon{color:#8e67ff;margin:12px 14px 0}
 .noxia-module-card h3{font-size:16px;margin:6px 14px 0}
@@ -793,3 +793,78 @@ html.gladys-theme-sky.gladys-theme-dark{--gladys-accent:#83b9f1;--gladys-accent-
 html.gladys-theme-lavender.gladys-theme-dark{--gladys-accent:#b69af1;--gladys-accent-2:#d0b9ff}
 .gladys-theme-settings .gladys-theme-choice{min-width:0}
 .gladys-theme-settings .gladys-theme-choice:focus-visible{outline:2px solid var(--gladys-accent,#9D7BEA);outline-offset:3px}
+
+
+/* GLADYS HUMAN AI — identité claire et thèmes signature */
+:root {
+  color-scheme: light;
+  --gladys-page: #F8FAFC;
+  --gladys-card: #FFFFFF;
+  --gladys-ink: #0F172A;
+  --gladys-muted: #475569;
+  --gladys-border: #E2E8F0;
+  --gladys-accent: #7C5CFF;
+  --gladys-soft: #F5F3FF;
+}
+html.gladys-theme-peach { --gladys-accent:#F48C8E; --gladys-soft:#FFF5F5; }
+html.gladys-theme-violet { --gladys-accent:#7C5CFF; --gladys-soft:#F5F3FF; }
+html.gladys-theme-cyan { --gladys-accent:#38BDF8; --gladys-soft:#F0F9FF; }
+html, body { min-height:100%; background:var(--gladys-page)!important; color:var(--gladys-ink); }
+body { margin:0; background:#F8FAFC!important; color:#0F172A!important; }
+body h1, body h2, body h3, body h4 { color:#0F172A; }
+body p, body li { color:inherit; }
+.gladys-intro {
+  position:fixed; inset:0; z-index:1000; display:grid; place-items:center;
+  overflow:auto; padding:24px; background:#F8FAFC!important;
+  opacity:1; visibility:visible; pointer-events:auto; animation:none!important;
+}
+.gladys-intro__content { position:relative; z-index:1; width:min(100%,620px); text-align:center; }
+.gladys-intro__eyebrow { margin:0 0 14px; color:#475569!important; font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.gladys-intro__title { margin:0; color:#0F172A!important; font-size:clamp(2.5rem,8vw,5rem); font-weight:800; letter-spacing:-.06em; }
+.gladys-intro__title span { display:block; margin-top:5px; color:var(--gladys-accent); font-size:.32em; letter-spacing:.28em; }
+.gladys-intro__copy { min-height:104px; margin-top:22px; }
+.gladys-intro__line { margin:8px 0 0; color:#475569!important; font-size:clamp(1rem,2vw,1.2rem); opacity:0; transform:translateY(8px); transition:opacity .35s ease,transform .35s ease; }
+.gladys-intro__line.is-visible { opacity:1; transform:translateY(0); }
+.gladys-intro__line--accent { color:var(--gladys-accent)!important; font-weight:700; letter-spacing:.08em; }
+.gladys-intro__skip { min-height:44px; margin-top:18px; padding:0 20px; border:1px solid #CBD5E1; border-radius:999px; background:#FFFFFF; color:#334155; font-size:.9rem; font-weight:600; cursor:pointer; }
+.gladys-intro__skip:hover { border-color:var(--gladys-accent); color:var(--gladys-accent); }
+.noxia-app-shell, .nx-shell, .nx-main, .noxia-main { background:#F8FAFC!important; color:#0F172A!important; }
+.noxia-topbar, .nx-topbar { background:rgba(255,255,255,.96)!important; border-color:#E2E8F0!important; }
+.noxia-sidebar, .nx-panel { background:#FFFFFF!important; border-color:#E2E8F0!important; }
+.noxia-hero-card, .noxia-credit-card, .noxia-bonus-card, .noxia-special-card,
+.noxia-streak-card, .noxia-creations-card, .nx-quick-card {
+  background:#FFFFFF!important; color:#0F172A!important; border:1px solid #E2E8F0!important;
+  box-shadow:0 2px 10px rgba(15,23,42,.035)!important; backdrop-filter:none!important;
+}
+.noxia-module-card {
+  display:flex; min-width:0; flex-direction:column; overflow:hidden;
+  border:1px solid #E2E8F0!important; border-radius:16px; background:#FFFFFF!important;
+  color:#0F172A!important; box-shadow:0 2px 10px rgba(15,23,42,.035)!important;
+}
+.noxia-module-card:hover { border-color:var(--gladys-accent)!important; box-shadow:0 8px 24px rgba(15,23,42,.07)!important; }
+.noxia-module-visual { display:none!important; background:none!important; }
+.noxia-module-card.image .noxia-module-visual, .noxia-module-card.video .noxia-module-visual,
+.noxia-module-card.voice .noxia-module-visual, .noxia-module-card.tools .noxia-module-visual { background:none!important; }
+.noxia-module-card h3, .noxia-section-heading h1, .noxia-section-heading h2 { color:#0F172A!important; }
+.noxia-module-card p, .noxia-section-heading p { color:#475569!important; }
+.noxia-side-link, .nx-nav-link, .nx-conv { color:#475569!important; }
+.noxia-side-link:hover, .nx-nav-link:hover, .nx-conv:hover { background:var(--gladys-soft)!important; color:#0F172A!important; }
+.noxia-side-link.is-active, .nx-conv.is-active { background:var(--gladys-soft)!important; color:var(--gladys-accent)!important; box-shadow:none!important; border-color:var(--gladys-accent)!important; }
+.gladys-theme-select-wrap { display:inline-flex; min-width:0; }
+.gladys-theme-select {
+  min-height:40px; max-width:112px; padding:0 30px 0 12px; border:1px solid #E2E8F0;
+  border-radius:11px; background:#FFFFFF; color:#0F172A; font:inherit; font-size:13px;
+  font-weight:650; cursor:pointer; outline-offset:3px;
+}
+.gladys-theme-select:focus-visible { outline:2px solid var(--gladys-accent); }
+.noxia-logo-image { max-width:100%; object-fit:contain; }
+@media(max-width:1023px) {
+  .gladys-theme-select { max-width:92px; min-height:40px; padding-left:9px; font-size:12px; }
+}
+@media(max-width:767px) {
+  .gladys-intro { padding:20px 16px; }
+  .gladys-intro__copy { min-height:120px; }
+}
+@media(max-width:360px) {
+  .gladys-theme-select { max-width:82px; padding-left:7px; }
+}
