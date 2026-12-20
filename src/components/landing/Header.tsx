@@ -12,7 +12,7 @@ export function Header() {
         <Logo />
         <nav className="hidden min-w-0 items-center gap-5 text-sm text-slate-600 lg:flex">
           {mainNav.map(n => <Link key={n.label} href={n.href} className="whitespace-nowrap transition hover:text-slate-950">{n.label}</Link>)}
-          <Link href="/register" className="whitespace-nowrap rounded-xl bg-[var(--gladys-accent)] px-4 py-2.5 font-semibold text-white shadow-sm transition hover:opacity-90">Commencer</Link>
+          <Link href="/register" className="gladys-primary-button whitespace-nowrap rounded-xl font-semibold text-white shadow-sm transition hover:opacity-90">Commencer</Link>
           <ThemeToggle />
         </nav>
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
@@ -23,7 +23,7 @@ export function Header() {
       {menu.on && (
         <nav className="flex flex-col gap-1 border-t border-slate-200 bg-white px-4 py-4 text-slate-700 shadow-lg lg:hidden">
           {mainNav.map(n => <Link key={n.label} href={n.href} onClick={menu.close} className="rounded-lg px-3 py-3 hover:bg-slate-50">{n.label}</Link>)}
-          <Link href="/register" onClick={menu.close} className="mt-2 rounded-xl bg-[var(--gladys-accent)] px-4 py-3 text-center font-semibold text-white">Commencer</Link>
+          <Link href="/register" onClick={menu.close} className="gladys-primary-button mt-2 rounded-xl text-center font-semibold text-white">Commencer</Link>
         </nav>
       )}
     </header>
