@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const sections = [
   ["1. Responsable et contact", [
-    "GLADYS HUMAN AI fournit le site et ses fonctionnalités. L’identité juridique complète de l’entité qui exploite le service doit être ajoutée ici avant publication définitive. Pour toute question relative à vos données, écrivez à " + NOXIA_SUPPORT_EMAIL + "."
+    "GLADYS HUMAN AI est un service exploité par LARE Y. Jean de La Croix, personne physique de nationalité togolaise, établi à Lomé, Togo. Contact relatif aux données personnelles : Princezapparro@gmail.com."
   ]],
   ["2. Données traitées", [
     "Lors de la création et de la gestion du compte, le service traite notamment le nom, l’adresse email, la date de naissance, le pays, la langue et la devise d’affichage que vous renseignez.",
@@ -62,9 +62,9 @@ export default function PrivacyPage() {
           <p className="gladys-legal-updated">Mise à jour : 20 décembre 2026</p>
         </header>
         <div className="gladys-legal-content">
-          <aside className="gladys-legal-notice">Important : cette politique est une base de transparence. L’identité juridique de l’exploitant, les prestataires et pays réellement utilisés, ainsi que les durées précises de conservation doivent être confirmés avant publication définitive.</aside>
+          <aside className="gladys-legal-notice">Important : les prestataires réellement utilisés, leurs pays de traitement et les durées précises de conservation doivent être documentés et actualisés par l’exploitant.</aside>
           {sections.map(([title, paragraphs]) => <section key={title} id={"privacy-" + title.slice(0,2)}><h2>{title}</h2>{paragraphs.map(p => <p key={p}>{p}</p>)}</section>)}
-          <section><h2>Contact</h2><p>Pour toute demande relative à vos données personnelles, contactez-nous via <Link href="/contact">la page Contact</Link> ou à l’adresse {NOXIA_SUPPORT_EMAIL}.</p></section>
+          <section><h2>Contact</h2><p>Responsable : LARE Y. Jean de La Croix, Lomé, Togo. Pour toute demande relative à vos données personnelles, contactez-nous via <Link href="/contact">la page Contact</Link> ou à l’adresse Princezapparro@gmail.com.</p></section>
         </div>
       </div>
     </main>
