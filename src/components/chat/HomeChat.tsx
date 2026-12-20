@@ -161,6 +161,7 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
             <div className="nx-welcome-brand" aria-label="Gladys HUMAN AI">
               <Logo />
             </div>
+            <span className="nx-brand-pill nx-welcome-badge">GLADYS · HUMAN AI</span>
             <h1>Une idée en tête ?</h1>
             <p>Bonjour {firstName}. Je suis GLADYS, prête à t’accompagner.</p>
             <div className="nx-quick" role="group" aria-label="Choisir un mode">
