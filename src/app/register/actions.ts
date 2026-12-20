@@ -20,6 +20,7 @@ export async function registerAction(_prev: AuthFormState, fd: FormData): Promis
   const dob = parseDateParts(fd.get("dobDay"), fd.get("dobMonth"), fd.get("dobYear"));
   if (!dob) return err("Date de naissance invalide.");
   if (fd.get("ageConfirm") !== "on") return err("Tu dois confirmer ton âge pour créer un compte.");
+  if (fd.get("acceptTerms") !== "on") return err("Tu dois accepter les Conditions d’utilisation et la Politique de confidentialité.");
   if (getAgeStatus(dob) === "restricted") return err(UNDERAGE_REGISTER_MESSAGE); // aucun compte créé
 
   const ref = String(fd.get("ref") ?? "").replace(/[^A-Za-z0-9]/g, "").slice(0, 16).toUpperCase(); // code de parrainage : revalidé par la base
