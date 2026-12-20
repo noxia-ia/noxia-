@@ -26,7 +26,8 @@ export class GroqAgent implements AgentProvider {
         model: MODEL,
         messages: buildAgentMessages(req) as GroqMessage[],
         temperature: TEMPERATURE[req.agent.creativity],
-        max_tokens: MAX_TOKENS,
+        max_completion_tokens: MAX_TOKENS,
+        reasoning_effort: "medium",
         stream: false,
       },
     });
