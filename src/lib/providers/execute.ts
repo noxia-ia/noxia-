@@ -39,7 +39,7 @@ export async function executeProvider<M extends ProviderModule, R, T = R>(
       } catch (e) {
         const err = classifyError(e);
         last = err;
-        logEvent(err.code === "PROVIDER_TIMEOUT" ? "generation_timeout" : "provider_failed", { module, provider: rp.config.id, code: err.code, durationMs: Date.now() - started, generationId: opts.generationId });
+        logEvent(err.code === "PROVIDER_TIMEOUT" ? "generation_timeout" : "provider_failed", { module, provider: rp.config.id, code: err.code, reason: err.internal, httpStatus: err.httpStatus, durationMs: Date.now() - started, generationId: opts.generationId });
         const policy = RETRY_POLICY[err.code];
         if (policy.retrySame && attempt < rp.maxRetries) { await sleep(400 * (attempt + 1)); continue; } // erreurs temporaires seulement, nombre borné
         if (!policy.fallback) return { ok: false, error: normalize(err) };                              // contenu refusé, requête invalide… : on s'arrête
