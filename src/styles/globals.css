@@ -1315,3 +1315,6 @@ html,body,body h1,body h2,body h3,button,input,select,textarea {
  .gladys-site-footer{padding:0 16px}.gladys-footer-cta{flex-direction:column;align-items:flex-start;padding:30px 24px;border-radius:19px}.gladys-footer-cta h2{font-size:30px}.gladys-footer-main{align-items:flex-start;flex-direction:column;padding:38px 0 27px}.gladys-footer-main nav{justify-content:flex-start;gap:14px 18px}.gladys-footer-bottom{flex-direction:column;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.gladys-site-nav__cta,.gladys-footer-cta>a,.gladys-landing-module-grid>article{transition:none}}
+
+.gladys-site-brand{display:flex;align-items:center;flex:none}.gladys-site-brand img{display:block;width:auto;height:54px;max-width:min(42vw,190px);object-fit:contain}
+@media(max-width:700px){.gladys-site-brand img{height:45px;max-width:150px}}
