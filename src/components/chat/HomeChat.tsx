@@ -5,11 +5,10 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { sendHomeMessageAction } from "@/app/dashboard/chat-actions";
 import { chatMessageCreditCost } from "@/lib/generation-costs";
-import type { ChatMessageView } from "@/modules/agents/types";
+import type { ChatMessageView } from "@/modules/chat/types";
 import type { PublicBanner } from "@/lib/banners";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { AdBanner } from "@/components/ads/AdBanner";
-import { MemoryButton } from "@/components/agents/MemoryButton";
 import { GladysVoiceControls } from "@/components/voice/GladysVoiceControls";
 import { AttachMenu, type ChatPlugin } from "@/components/chat/AttachMenu";
 import { MessageContent, stripChatImages } from "@/components/chat/MessageContent";
@@ -28,8 +27,8 @@ const QUICK: { prompt: string; label: string; detail: string; icon: IconName }[]
 interface Draft { key: string; id?: string; kind: PickKind; name: string; size: number; preview?: string; progress: number; state: "uploading" | "ready" | "error"; error?: string }
 const fmtSize = (n: number) => n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} Ko` : `${(n / 1024 / 1024).toFixed(1)} Mo`;
 
-export function HomeChat({ firstName, conversationId, agentId, messages, active, banners, attachmentsEnabled = false, maxUploadMb = 4, options = {}, pinned = false, inProject = false, plugins: initialPlugins = [] }: {
-  firstName: string; conversationId: string | null; agentId: string | null; messages: ChatMessageView[]; active: boolean; banners: PublicBanner[]; attachmentsEnabled?: boolean; maxUploadMb?: number;
+export function HomeChat({ firstName, conversationId, messages, active, banners, attachmentsEnabled = false, maxUploadMb = 4, options = {}, pinned = false, inProject = false, plugins: initialPlugins = [] }: {
+  firstName: string; conversationId: string | null; messages: ChatMessageView[]; active: boolean; banners: PublicBanner[]; attachmentsEnabled?: boolean; maxUploadMb?: number;
   /** Actions du menu ⋯ à brancher sur le serveur (épingler, archiver, supprimer…). Partager et Rechercher fonctionnent déjà côté navigateur. */
   options?: Omit<ChatOptionHandlers, "share" | "search">; pinned?: boolean; inProject?: boolean; plugins?: ChatPlugin[];
 }) {
@@ -192,7 +191,6 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
                   {m.status === "pending" ? "Réponse en cours…" : m.status === "failed" ? `Échec : ${m.error ?? "GLADYS n’a pas répondu."} Aucun crédit n’a été débité.` : <MessageContent text={m.content} />}
                 </div>
                 {m.role === "assistant" && m.status === "completed" && <div className="nx-message-actions"><button type="button" onClick={() => void copyMessage(m.content)} aria-label="Copier la réponse"><Icon name="copy" size={15} /><span>Copier</span></button></div>}
-                {m.role === "user" && m.status === "completed" && conversationId && agentId && <MemoryButton agentId={agentId} conversationId={conversationId} content={m.content} />}
               </div>
             ))}
             {pendingText && <div className="nx-msg is-user"><div className="nx-bubble is-ghost">{pendingText}</div></div>}
