@@ -15,6 +15,7 @@ const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min)
 export function SupportBubble() {
   const pathname = usePathname();
   const inApp = pathname.startsWith("/dashboard") || pathname.startsWith("/admin");
+  const hideOnRoute = pathname === "/login" || pathname === "/signup" || pathname === "/register" || pathname.startsWith("/dashboard");
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<SupportCategory>("assistance");
   const [state, action, pending] = useActionState(submitSupportTicketAction, INITIAL);
@@ -72,6 +73,7 @@ export function SupportBubble() {
   const below = pos ? pos.y < vp.h / 2 : false;
   const alignRight = pos ? pos.x + SIZE / 2 > vp.w / 2 : true;
   const style = pos ? { left: pos.x, top: pos.y } : { right: 16, bottom: inApp ? 104 : 16 };
+  if (hideOnRoute) return null;
 
   return (
     <div className="fixed z-40 print:hidden" style={{ width: SIZE, height: SIZE, ...style }}>
