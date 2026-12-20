@@ -2,17 +2,19 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { site } from "@/lib/config";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
+
 export function AuthShell({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden px-5 py-12">
+    <main className="auth-page relative grid min-h-screen place-items-center overflow-hidden bg-[#F8FAFC] px-4 py-10 sm:px-5">
       <div className="absolute right-3 top-3 z-10"><ThemeToggle /></div>
-      <div aria-hidden className="absolute left-1/2 top-1/3 h-96 w-96 -translate-x-1/2 animate-pulseGlow rounded-full bg-[radial-gradient(circle,#7a0b1c_0%,transparent_70%)]" />
-      <div className="relative w-full max-w-md rounded-md border border-noxia-silver/15 bg-noxia-night/90 p-8 shadow-glow">
-        <Logo />
-        <p className="mt-1 text-sm text-noxia-violet">{site.slogan}</p>
-        <h1 className="mt-8 font-display text-2xl text-noxia-silver">{title}</h1>
+      <section className="auth-card relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
+        <div className="auth-logo-frame mx-auto mb-3 flex w-fit items-center justify-center rounded-2xl bg-slate-50 px-5 py-3">
+          <Logo />
+        </div>
+        <p className="auth-slogan text-center text-sm font-semibold text-slate-600">{site.slogan}</p>
+        <h1 className="mt-7 text-center font-sans text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
         {children}
-      </div>
+      </section>
     </main>
   );
 }
