@@ -157,16 +157,32 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
       )}
       <div className="nx-chat-body">
         {empty ? (
-          <div className="nx-welcome">
-            <div className="nx-welcome-brand" aria-label="Gladys HUMAN AI">
-              <Image src="/brand/gladys-hero-concept.png" alt="GLADYS HUMAN AI" width={512} height={512} priority unoptimized sizes="180px" className="mx-auto block h-auto w-full max-w-[180px] rounded-2xl object-contain" />
+          <div className="nx-welcome nx-welcome-gemini">
+            <section className="nx-welcome-hero">
+              <div className="nx-welcome-brand" aria-label="Gladys HUMAN AI">
+                <Image src="/brand/gladys-logo.png" alt="GLADYS — HUMAN AI" width={420} height={150} priority unoptimized sizes="150px" className="mx-auto block h-auto w-full max-w-[150px] object-contain" />
+              </div>
+              <span className="nx-brand-pill nx-welcome-badge">HUMAN AI · TON ASSISTANTE</span>
+              <h1>Bonjour {firstName} ! <span aria-hidden="true">👋</span></h1>
+              <p>Je suis Gladys. Que pouvons-nous créer ou découvrir aujourd’hui ?</p>
+            </section>
+            <div className="nx-welcome-tools" role="group" aria-label="Actions rapides">
+              {QUICK.map(q => <button key={q.label} type="button" className="nx-chip nx-quick-card" onClick={() => { setInput(q.prompt); box.current?.focus(); }}><Icon name={q.icon} size={19} /><span><strong>{q.label}</strong><small>{q.detail}</small></span></button>)}
             </div>
-            <span className="nx-brand-pill nx-welcome-badge">GLADYS · HUMAN AI</span>
-            <h1>Une idée en tête ?</h1>
-            <p>Bonjour {firstName}. Je suis GLADYS, prête à t’accompagner.</p>
-            <div className="nx-quick" role="group" aria-label="Choisir un mode">
-              {QUICK.map(q => <button key={q.label} type="button" className="nx-chip nx-quick-card" onClick={() => { setInput(q.prompt); box.current?.focus(); }}><Icon name={q.icon} size={18} /><span><strong>{q.label}</strong><small>{q.detail}</small></span></button>)}
-            </div>
+            <section className="nx-welcome-tip">
+              <span className="nx-welcome-tip-icon" aria-hidden="true">✦</span>
+              <div><strong>Une idée pour commencer</strong><p>Demande-moi de rédiger un texte, d’expliquer un sujet, d’analyser un fichier ou de t’aider à avancer sur un projet.</p></div>
+            </section>
+            <section className="nx-welcome-prompts" aria-label="Suggestions populaires">
+              <h2><Icon name="sparkle" size={17} /> Suggestions populaires</h2>
+              <div>
+                {[
+                  "Aide-moi à construire un plan pour mon projet.",
+                  "Explique-moi un concept simplement.",
+                  "Aide-moi à écrire du code."
+                ].map(prompt => <button key={prompt} type="button" onClick={() => { setInput(prompt); box.current?.focus(); }}>{prompt}</button>)}
+              </div>
+            </section>
           </div>
         ) : (
           <div role="log" aria-live="polite" className="nx-thread">
