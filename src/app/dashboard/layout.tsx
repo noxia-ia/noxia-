@@ -19,7 +19,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const planLabel = planId === "free" ? "Gratuit" : PLANS[planId].name.replace(/^NOXIA\s+/, "");
   const [{ data: prefs }, { data: convs }] = await Promise.all([
     supabase.from("user_preferences").select("theme,brand_theme,dark_mode").eq("user_id", user.id).maybeSingle(),
-    supabase.from("agent_conversations").select("id,title,last_message").eq("user_id", user.id).eq("status", "active").order("last_message_at", { ascending: false }).limit(30),
+    supabase.from("chat_conversations").select("id,title,last_message").eq("user_id", user.id).eq("status", "active").order("last_message_at", { ascending: false }).limit(30),
   ]);
   const theme = prefs?.theme === "light" || prefs?.theme === "system" ? prefs.theme : "dark";
   const brandTheme = ["lavender","mint","sky"].includes(prefs?.brand_theme ?? "") ? prefs!.brand_theme as "lavender" | "mint" | "sky" : "lavender";
