@@ -1,46 +1,165 @@
 "use server";
+
+import { revalidatePath } from "next/cache";
 import { requireAgeVerifiedUser } from "@/lib/safety/guard";
 import { AGE_DENIED_MESSAGE } from "@/lib/safety/age";
 import { UUID_RE } from "@/lib/validation";
-import { AGENT_TEMPLATES } from "@/modules/agents/templates";
-import { sendAgentMessageAction } from "@/app/dashboard/agents/actions";
-import type { ChatActionState } from "@/modules/agents/types";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { preflight } from "@/lib/providers/pipeline";
+import { executeProvider } from "@/lib/providers/execute";
+import { logEvent } from "@/lib/providers/log";
+import type { AgentConfig, AgentImage, AgentResponse, ChatMessage } from "@/lib/ai/agents/types";
+import { sanitizeReply } from "@/lib/ai/agents/validate";
+import { ProviderError } from "@/lib/providers/errors";
+import { chatMessageCreditCost } from "@/lib/generation-costs";
+import { createChatConversation, appendChatUserMessage, addPendingChatAssistant, completeChatAssistantMessage, failChatAssistantMessage, setChatMessageProvider } from "@/lib/chat-store";
+import { enterChatWindow, releaseChatWindow, resolveWindowPlan } from "@/lib/chat-windows";
+import { getCurrentSubscription } from "@/lib/subscription";
+import { claimForSend, finishAttachments, loadPayload, type AttachmentRow } from "@/lib/attachments/service";
+import { processAiGeneratedFiles } from "@/lib/attachments/process-ai-files";
+import { parseImageIntent } from "@/lib/chat-image-intent";
+import { generateChatImage } from "@/lib/chat-image";
+import type { ChatActionState } from "@/modules/chat/types";
 
-// Le compagnon par défaut de l'accueil : un agent « NOXIA » créé une seule fois pour chaque compte (modèle « noxia-companion »).
-const DEFAULT_AGENT_NAME = "NOXIA";
+const GLADYS_CHAT_CONFIG: AgentConfig = {
+  name: "GLADYS",
+  description: "Assistante IA générale de GLADYS HUMAN AI.",
+  objective: "Aider l'utilisateur à discuter, apprendre, créer, analyser et résoudre des problèmes.",
+  role: "Tu es GLADYS, une assistante IA généraliste, fiable, claire et utile.",
+  instructions: "Réponds dans la langue de l'utilisateur, par défaut en français. Adapte le niveau de détail à la demande. Pour le code, fournis des solutions précises et signale ce qui n'a pas été exécuté. N'invente jamais une recherche, une action ou une vérification. Ne prétends jamais avoir modifié un dépôt ou un fichier sans accès effectif.",
+  domain: "Assistance générale, rédaction, explication, analyse et programmation.",
+  personality: "friendly",
+  personalityCustom: null,
+  creativity: "medium",
+  language: "fr",
+};
 
-async function ensureNoxiaAgent(supabase: SupabaseClient, userId: string): Promise<string | null> {
-  const { data: found } = await supabase.from("agents").select("id,status").eq("user_id", userId).eq("name", DEFAULT_AGENT_NAME)
-    .order("created_at", { ascending: true }).limit(1).maybeSingle<{ id: string; status: string }>();
-  if (found) {
-    if (found.status !== "active") await supabase.from("agents").update({ status: "active" }).eq("id", found.id).eq("user_id", userId);
-    return found.id;
-  }
-  const t = AGENT_TEMPLATES.find(x => x.id === "noxia-companion");
-  if (!t) return null;
-  const { data, error } = await supabase.from("agents").insert({
-    user_id: userId, name: DEFAULT_AGENT_NAME, description: t.description, icon: t.icon, objective: "", role: t.role, instructions: t.instructions,
-    domain: t.domain, personality: t.personality, personality_custom: null, creativity: t.creativity, language: "fr", provider: null, status: "active",
-  }).select("id").single<{ id: string }>();
-  return error || !data ? null : data.id;
-}
+const validateReply = (res: AgentResponse): AgentResponse => {
+  if (res.status !== "completed") throw new ProviderError("GENERATION_FAILED", "reported_failed");
+  const reply = sanitizeReply(res.reply);
+  if (!reply) throw new ProviderError("RESULT_INVALID", "reply");
+  return { ...res, reply };
+};
 
-// Envoi depuis l'accueil. Conversation existante → on reste avec son agent. Sinon → agent NOXIA par défaut.
-// Toute la sécurité (âge, modération, crédits, abonnement) est celle de sendAgentMessageAction : rien n'est contourné.
 export async function sendHomeMessageAction(conversationId: string | null, message: string, attachmentIds: string[] = []): Promise<ChatActionState> {
+  const err = (message: string, id?: string): ChatActionState => ({ status: "error", message, conversationId: id });
   const gate = await requireAgeVerifiedUser();
-  if (!gate.ok) return { status: "error", message: AGE_DENIED_MESSAGE };
+  if (!gate.ok) return err(AGE_DENIED_MESSAGE);
   const { supabase, user } = gate;
-  if (conversationId !== null && !UUID_RE.test(conversationId)) return { status: "error", message: "Conversation introuvable." };
-  let agentId: string | null = null;
-  if (conversationId) {
-    const { data } = await supabase.from("agent_conversations").select("agent_id").eq("id", conversationId).eq("user_id", user.id).maybeSingle<{ agent_id: string }>();
-    agentId = data?.agent_id ?? null;
-    if (!agentId) return { status: "error", message: "Conversation introuvable." };
+
+  if (conversationId !== null && !UUID_RE.test(conversationId)) return err("Conversation introuvable.");
+  const text = String(message ?? "").trim();
+  if (!text) return err("Écris un message.");
+  if (text.length > 4000) return err("Ton message est trop long (4 000 caractères maximum).");
+
+  const ids = Array.isArray(attachmentIds) ? attachmentIds.filter((x): x is string => typeof x === "string" && UUID_RE.test(x)) : [];
+  if (!Array.isArray(attachmentIds) || ids.length !== attachmentIds.length) return err("Pièce jointe invalide.");
+  const claim = await claimForSend(user.id, ids);
+  if (!claim.ok) return err(claim.message);
+  const attached: AttachmentRow[] = claim.rows;
+  const cost = chatMessageCreditCost(attached.map(a => a.kind));
+
+  const pre = await preflight("agents", {
+    supabase,
+    userId: user.id,
+    prompt: text,
+    context: ["GLADYS HUMAN AI", ...attached.map(a => a.original_name)].join("\n"),
+    cost,
+  });
+  if (!pre.ok) return { status: pre.kind, message: pre.message };
+
+  let convId = conversationId;
+  if (convId) {
+    const { data } = await supabase.from("chat_conversations").select("id").eq("id", convId).eq("user_id", user.id).maybeSingle<{ id: string }>();
+    if (!data) return err("Conversation introuvable.");
   } else {
-    agentId = await ensureNoxiaAgent(supabase, user.id);
-    if (!agentId) return { status: "error", message: "Impossible de démarrer la discussion. Réessaie." };
+    convId = await createChatConversation(user.id, text);
+    if (!convId) return err("Impossible de créer la discussion. Vérifie que la migration du chat GLADYS est appliquée.");
   }
-  return sendAgentMessageAction(agentId, conversationId, message, attachmentIds);
+
+  const { data: past } = await supabase.from("chat_messages").select("role,content").eq("conversation_id", convId).eq("user_id", user.id).eq("status", "completed").order("seq", { ascending: false }).limit(40);
+  const history: ChatMessage[] = (past ?? []).reverse().map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content) }));
+
+  const savedText = attached.length ? `${text}\n\n📎 Pièce(s) jointe(s) : ${attached.map(a => a.original_name).join(", ")}` : text;
+  const userMessageId = await appendChatUserMessage(convId, user.id, savedText);
+  if (!userMessageId) return err("Impossible d'enregistrer ton message.", convId);
+
+  const win = await enterChatWindow(user.id, resolveWindowPlan(await getCurrentSubscription(supabase, user.id)), cost);
+  if (!win.ok) return err(win.message, convId);
+  const releaseWindow = () => releaseChatWindow(user.id, win.windowId, cost);
+
+  const admission = await addPendingChatAssistant(convId, user.id, "pending", cost);
+  if (!admission.id) {
+    await releaseWindow();
+    return err(admission.error === "INSUFFICIENT_CREDITS" ? "Crédits insuffisants. Choisis un abonnement pour continuer." : "Impossible d'enregistrer la réponse. Aucun crédit n'a été débité.", convId);
+  }
+  const assistantId = admission.id;
+  logEvent("generation_started", { module: "agents", generationId: assistantId });
+
+  const imageIntent = attached.length ? null : parseImageIntent(text);
+  if (imageIntent) {
+    const img = await generateChatImage({ supabase, userId: user.id, intent: imageIntent });
+    if (!img.ok) {
+      await failChatAssistantMessage(assistantId, img.message);
+      await releaseWindow();
+      return err(img.message, convId);
+    }
+    const done = await completeChatAssistantMessage(assistantId, img.reply.replace("NOXIA", "GLADYS"), cost);
+    if (!done.ok) {
+      await failChatAssistantMessage(assistantId, "Erreur d'enregistrement.");
+      await releaseWindow();
+      return err("Erreur d'enregistrement de la réponse.", convId);
+    }
+    revalidatePath("/dashboard");
+    return { status: "success", conversationId: convId };
+  }
+
+  let images: AgentImage[] = [];
+  let attachmentContext: string | undefined;
+  if (attached.length) {
+    const loaded = await loadPayload(attached);
+    if (!loaded.ok) {
+      await failChatAssistantMessage(assistantId, loaded.message);
+      await releaseWindow();
+      await finishAttachments(user.id, attached, userMessageId, "chat_message_id");
+      return err(`${loaded.message} Aucun crédit n'a été débité.`, convId);
+    }
+    images = loaded.payload.images;
+    attachmentContext = loaded.payload.archiveDigest ?? undefined;
+  }
+
+  const run = await executeProvider("agents", (provider, signal) => {
+    if (images.length && !provider.supportsVision) throw new ProviderError("PROVIDER_UNAVAILABLE", "no_vision");
+    return provider.sendMessage({
+      agent: GLADYS_CHAT_CONFIG,
+      conversation: history,
+      message: text,
+      images,
+      attachmentContext,
+    }, { signal });
+  }, validateReply, { generationId: assistantId });
+
+  if (!run.ok) {
+    const message = images.length ? "L'analyse d'image est momentanément indisponible." : run.error.message;
+    await failChatAssistantMessage(assistantId, message);
+    await releaseWindow();
+    await finishAttachments(user.id, attached, userMessageId, "chat_message_id");
+    return err(`${message} Aucun crédit n'a été débité.`, convId);
+  }
+
+  await setChatMessageProvider(assistantId, run.providerId);
+  let reply = run.value.status === "completed" ? run.value.reply : "";
+  if (reply) {
+    try { reply = await processAiGeneratedFiles(user.id, reply); } catch { /* garde la réponse texte si le fichier ne peut pas être créé */ }
+  }
+  const done = await completeChatAssistantMessage(assistantId, reply, cost);
+  await finishAttachments(user.id, attached, userMessageId, "chat_message_id");
+  if (!done.ok) {
+    await releaseWindow();
+    await failChatAssistantMessage(assistantId, "Erreur d'enregistrement.");
+    return err("Erreur d'enregistrement de la réponse. Aucun crédit n'a été débité.", convId);
+  }
+
+  logEvent("generation_completed", { module: "agents", generationId: assistantId, provider: run.providerId });
+  revalidatePath("/dashboard");
+  return { status: "success", conversationId: convId };
 }
