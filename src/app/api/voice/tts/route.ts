@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAgeVerifiedUser } from "@/lib/safety/guard";
 import { generationGateway, voiceTtsCost } from "@/lib/generation-gateway";
-import { cloudflareSpeak, cloudflareVoiceConfig, ttsModel } from "@/lib/ai/providers/voice/cloudflare-voice";
+import { deepgramConfig, deepgramSpeak } from "@/lib/ai/providers/voice/deepgram-voice";
 
 const MAX_TEXT = 4000;
 
@@ -9,8 +9,8 @@ export async function POST(request: Request) {
   const gate = await requireAgeVerifiedUser();
   if (!gate.ok) return NextResponse.json({ error: "Accès refusé." }, { status: 403 });
 
-  const cf = cloudflareVoiceConfig();
-  if (!cf || !ttsModel()) {
+  const deepgram = deepgramConfig();
+  if (!deepgram) {
     return NextResponse.json({ error: "La voix GLADYS n'est pas encore configurée." }, { status: 503 });
   }
 
@@ -32,10 +32,10 @@ export async function POST(request: Request) {
   const timer = setTimeout(() => controller.abort(), 45_000);
   let audio: Uint8Array, mime: string;
   try {
-    ({ bytes: audio, mime } = await cloudflareSpeak(cf, text, controller.signal));
+    ({ bytes: audio, mime } = await deepgramSpeak(deepgram.apiKey, text, controller.signal));
   } catch {
-    await generationGateway.releaseVoice(gate.supabase, reservationId); // aucun crédit débité si la synthèse échoue
-    return NextResponse.json({ error: "Le service vocal est indisponible." }, { status: 502 });
+    await generationGateway.releaseVoice(gate.supabase, reservationId);
+    return NextResponse.json({ error: "Le service vocal Deepgram est indisponible." }, { status: 502 });
   } finally {
     clearTimeout(timer);
   }
