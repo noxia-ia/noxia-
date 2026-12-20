@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, useTransition, type KeyboardEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { sendHomeMessageAction } from "@/app/dashboard/chat-actions";
 import { chatMessageCreditCost } from "@/lib/generation-costs";
@@ -159,15 +160,13 @@ export function HomeChat({ firstName, conversationId, agentId, messages, active,
         {empty ? (
           <div className="nx-welcome">
             <div className="nx-welcome-brand" aria-label="Gladys HUMAN AI">
-              <Logo />
+              <Image src="/brand/gladys-hero-concept.png" alt="GLADYS HUMAN AI" width={512} height={512} priority unoptimized sizes="180px" className="mx-auto block h-auto w-full max-w-[180px] rounded-2xl object-contain" />
             </div>
             <span className="nx-brand-pill nx-welcome-badge">GLADYS · HUMAN AI</span>
             <h1>Une idée en tête ?</h1>
             <p>Bonjour {firstName}. Je suis GLADYS, prête à t’accompagner.</p>
             <div className="nx-quick" role="group" aria-label="Choisir un mode">
-              <button type="button" className="nx-chip is-on" onClick={() => box.current?.focus()}><Icon name="chat" size={18} /> Discuter</button>
               {QUICK.map(q => <button key={q.label} type="button" className="nx-chip nx-quick-card" onClick={() => { setInput(q.prompt); box.current?.focus(); }}><Icon name={q.icon} size={18} /><span><strong>{q.label}</strong><small>{q.detail}</small></span></button>)}
-              <button type="button" className="nx-chip" aria-pressed={voice} onClick={() => setVoice(v => !v)}><Icon name="mic" size={18} /> Voix</button>
             </div>
           </div>
         ) : (
