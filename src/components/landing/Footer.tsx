@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="border-t border-noxia-silver/10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col items-start gap-3">
-          <Image src="/brand/gladys-ai.svg" alt="GLADYS — HUMAN AI" width={210} height={61} unoptimized className="h-auto w-[180px] object-contain" />
+          <Image src="/brand/gladys-logo.png" alt="GLADYS — HUMAN AI" width={88} height={88} unoptimized className="h-auto w-[88px] object-contain" />
           <p className="text-noxia-violet">{site.slogan}</p>
           <p className="mt-1 max-w-xs text-xs text-noxia-ash">GLADYS AI est réservé aux utilisateurs âgés de 15 ans et plus.</p>
         </div>
