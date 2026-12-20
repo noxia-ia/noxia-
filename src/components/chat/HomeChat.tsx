@@ -8,7 +8,6 @@ import { chatMessageCreditCost } from "@/lib/generation-costs";
 import type { ChatMessageView } from "@/modules/agents/types";
 import type { PublicBanner } from "@/lib/banners";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { Logo } from "@/components/ui/Logo";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { MemoryButton } from "@/components/agents/MemoryButton";
 import { GladysVoiceControls } from "@/components/voice/GladysVoiceControls";
