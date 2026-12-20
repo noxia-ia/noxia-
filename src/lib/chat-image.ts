@@ -39,5 +39,5 @@ export async function generateChatImage(ctx: { supabase: PreflightClient; userId
   const first = s.result.images[0];
   const url = first?.storedUrl ?? first?.url;
   if (!url) return { ok: false, message: "L'image n'a pas pu être récupérée. Aucun crédit n'a été débité." };
-  return { ok: true, reply: `Voici ton image (${billed} crédits).\n\n![Image créée par NOXIA](${url})` };
+  return { ok: true, reply: `Voici ton image (${billed} crédits).\n\n![Image créée par GLADYS](${url})` };
 }
