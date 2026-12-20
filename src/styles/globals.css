@@ -1377,3 +1377,57 @@ html,body,body h1,body h2,body h3,button,input,select,textarea {
  .gladys-auth-footer{font-size:9px}
 }
 @media(max-width:380px){.gladys-auth-card{padding:20px 14px 17px}.gladys-auth-top-actions>a{padding:7px 9px}.gladys-auth-card form{gap:9px}}
+
+
+/* GLADYS chat — accueil mobile inspiré des assistants conversationnels Gemini */
+.nx-welcome-gemini{width:min(100%,820px);padding:clamp(12px,3vw,28px) 0 24px!important;text-align:left!important}
+.nx-welcome-hero{position:relative;overflow:hidden;padding:24px 22px 28px;border-radius:26px;background:linear-gradient(116deg,#7441dc 0%,#4967df 52%,#21afd0 100%);color:#fff;box-shadow:0 18px 42px rgba(82,83,190,.2)}
+.nx-welcome-hero:after{content:"";position:absolute;width:250px;height:250px;right:-90px;bottom:-160px;border:1px solid rgba(255,255,255,.24);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.07),0 0 0 58px rgba(255,255,255,.05);pointer-events:none}
+.nx-welcome-hero .nx-welcome-brand{display:flex;justify-content:flex-start;align-items:center;margin:0 0 17px!important}
+.nx-welcome-hero .nx-welcome-brand img{width:145px;max-width:145px;height:52px;object-position:left center;object-fit:contain}
+.nx-welcome-hero .nx-welcome-badge{display:inline-flex;margin:0 0 12px;padding:6px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font-size:9px;font-weight:750;letter-spacing:.12em}
+.nx-welcome-hero h1{margin:0!important;color:#fff!important;font-size:clamp(29px,6vw,42px)!important;font-weight:750!important;letter-spacing:-.045em!important;line-height:1.12}
+.nx-welcome-hero h1 span{font-size:.8em}
+.nx-welcome-hero p{max-width:520px;margin:10px 0 0!important;color:rgba(255,255,255,.92)!important;font-size:15px!important;line-height:1.55}
+.nx-welcome-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.nx-welcome-tools .nx-quick-card{min-height:74px;padding:13px 14px;border:1px solid rgba(126,104,190,.13);border-radius:17px;background:rgba(255,255,255,.94);color:#39334d;box-shadow:0 8px 22px rgba(76,66,120,.07);text-align:left}
+.nx-welcome-tools .nx-quick-card>svg{flex:none;color:#7955d8}
+.nx-welcome-tools .nx-quick-card:nth-child(2)>svg{color:#16a9b8}
+.nx-welcome-tools .nx-quick-card:nth-child(3)>svg{color:#5575dc}
+.nx-welcome-tools .nx-quick-card:nth-child(4)>svg{color:#8b54d8}
+.nx-welcome-tools .nx-quick-card strong{color:#373149;font-size:13px;line-height:1.3}
+.nx-welcome-tools .nx-quick-card small{color:#777187;font-size:11px;line-height:1.35}
+.nx-welcome-tools .nx-quick-card:hover{transform:translateY(-2px);border-color:rgba(126,91,215,.35);background:#fff}
+.nx-welcome-tip{display:flex;align-items:flex-start;gap:13px;margin:13px 0 20px;padding:16px 17px;border:1px solid rgba(126,104,190,.12);border-radius:18px;background:linear-gradient(110deg,rgba(239,231,255,.92),rgba(230,245,255,.92));color:#3d3654}
+.nx-welcome-tip-icon{display:grid;flex:none;width:35px;height:35px;place-items:center;border-radius:12px;background:#fff;color:#8057dc;font-size:20px;box-shadow:0 5px 14px rgba(89,73,139,.08)}
+.nx-welcome-tip strong{display:block;color:#7047c8;font-size:13px;font-weight:750}
+.nx-welcome-tip p{margin:5px 0 0;color:#59536d;font-size:12px;line-height:1.55}
+.nx-welcome-prompts h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#39334d;font-size:14px;font-weight:750}
+.nx-welcome-prompts h2 svg{color:#8a54df}
+.nx-welcome-prompts>div{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 8px;scrollbar-width:none}
+.nx-welcome-prompts>div::-webkit-scrollbar{display:none}
+.nx-welcome-prompts button{flex:0 0 auto;max-width:220px;min-height:48px;padding:10px 14px;border:1px solid rgba(126,104,190,.14);border-radius:15px;background:rgba(255,255,255,.92);color:#514967;font-size:12px;line-height:1.4;text-align:left;box-shadow:0 5px 16px rgba(76,66,120,.05)}
+.nx-welcome-prompts button:hover{border-color:#a78bdf;background:#fff}
+html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-tools .nx-quick-card,html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-prompts button{background:#20243a;color:#f4f1ff;border-color:rgba(190,174,235,.2)}
+html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-tools .nx-quick-card strong,html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-prompts h2{color:#f4f1ff}
+html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-tools .nx-quick-card small{color:#c0bad0}
+html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-tip{background:linear-gradient(110deg,rgba(91,65,145,.3),rgba(40,92,125,.25));border-color:rgba(190,174,235,.18)}
+html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-tip p{color:#e1dced}
+@media(max-width:640px){
+ .nx-welcome-gemini{padding:7px 0 14px!important}
+ .nx-welcome-hero{padding:20px 18px 22px;border-radius:22px}
+ .nx-welcome-hero .nx-welcome-brand{margin-bottom:13px!important}
+ .nx-welcome-hero .nx-welcome-brand img{width:128px;max-width:128px;height:44px}
+ .nx-welcome-hero .nx-welcome-badge{margin-bottom:10px;font-size:8px}
+ .nx-welcome-hero h1{font-size:clamp(27px,8vw,35px)!important}
+ .nx-welcome-hero p{max-width:300px;font-size:14px!important}
+ .nx-welcome-tools{gap:8px;margin:12px 0}
+ .nx-welcome-tools .nx-quick-card{min-height:68px;padding:10px;border-radius:15px;gap:9px}
+ .nx-welcome-tools .nx-quick-card strong{font-size:12px}
+ .nx-welcome-tools .nx-quick-card small{font-size:10px}
+ .nx-welcome-tip{gap:10px;margin:10px 0 17px;padding:13px;border-radius:16px}
+ .nx-welcome-tip p{font-size:11px}
+ .nx-welcome-prompts h2{font-size:13px}
+ .nx-welcome-prompts button{max-width:190px;min-height:46px;padding:9px 12px;font-size:11px}
+}
+@media(max-width:360px){.nx-welcome-tools{grid-template-columns:1fr}.nx-welcome-tools .nx-quick-card{min-height:58px}}
