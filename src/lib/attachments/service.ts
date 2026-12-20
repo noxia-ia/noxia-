@@ -14,7 +14,7 @@ export const MAX_UPLOADS_PER_HOUR = 30;
 export const MAX_PENDING_UPLOADS = 8;
 const HARD_MAX_MB = 5; // plafond du bucket (migration 0050) ; Netlify limite aussi le corps d'une requête à ~6 Mo
 
-export const attachmentsEnabled = () => process.env.CHAT_ATTACHMENTS_ENABLED?.trim() === "true";
+export const attachmentsEnabled = () => process.env.CHAT_ATTACHMENTS_ENABLED?.trim() !== "false";
 export function maxUploadBytes(): number {
   const mb = Number(process.env.CHAT_ATTACHMENT_MAX_MB);
   return Math.round((Number.isFinite(mb) && mb >= 1 ? Math.min(mb, HARD_MAX_MB) : 4) * 1024 * 1024);
