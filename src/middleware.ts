@@ -26,7 +26,7 @@ export async function middleware(request: NextRequest) {
     response.cookies.getAll().forEach(c => r.cookies.set(c));
     return r;
   };
-  const isAuthPage = path === "/login" || path === "/register";
+  const isAuthPage = path === "/login" || path === "/register" || path === "/signup";
   const isAgePage = path === "/verify-age" || path === "/age-restricted";
 
   if (!user) return isApp(path) || isAgePage ? redirectTo("/login") : response;
@@ -42,4 +42,4 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 // La landing page et /auth/* ne sont pas concernées par le middleware.
-export const config = { matcher: ["/dashboard/:path*", "/admin/:path*", "/login", "/register", "/verify-age", "/age-restricted"] };
+export const config = { matcher: ["/dashboard/:path*", "/admin/:path*", "/login", "/register", "/signup", "/verify-age", "/age-restricted"] };
