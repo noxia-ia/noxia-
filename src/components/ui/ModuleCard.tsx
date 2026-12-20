@@ -1,39 +1,21 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import type { NoxiaModule } from "@/types";
 
-const moduleArtwork: Record<string, string> = {
-  code: "/brand/mod-tools.jpg",
-  asmr: "/brand/mod-voice.jpg",
-  music: "/brand/mod-voice.jpg",
-  video: "/brand/mod-video.jpg",
-  image: "/brand/mod-image.jpg",
-  agents: "/brand/mod-tools.jpg",
+const moduleIcons: Record<string, IconName> = {
+  code: "code", asmr: "mic", music: "music", video: "video", image: "image", agents: "brain",
 };
 
 export function ModuleCard({ m, linked = true }: { m: NoxiaModule; linked?: boolean }) {
-  const artwork = moduleArtwork[m.id];
   const card = (
-    <article className="h-full rounded-md border border-noxia-silver/15 bg-noxia-night p-6 transition-colors hover:border-violet-400/60">
-      {artwork ? (
-        <div className="relative mb-4 h-36 w-full overflow-hidden">
-          <Image
-            src={artwork}
-            alt=""
-            fill
-            unoptimized
-            priority={m.id === "image" || m.id === "video"}
-            sizes="(max-width: 768px) 90vw, 30vw"
-            className="object-contain"
-          />
-        </div>
-      ) : (
-        <div className="text-3xl" aria-hidden>{m.icon}</div>
-      )}
-      <h3 className="mt-4 font-display text-xl text-noxia-silver">{m.name}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-noxia-ash">{m.description}</p>
-      <p className="mt-4 text-xs text-violet-300">{m.status === "soon" ? "Disponible prochainement" : "Ouvrir l'interface →"}</p>
+    <article className="group flex h-full min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[var(--gladys-accent)] hover:shadow-md">
+      <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-[var(--gladys-soft)] text-[var(--gladys-accent)]" aria-hidden="true">
+        <Icon name={moduleIcons[m.id] ?? "sparkle"} size={25} />
+      </div>
+      <h3 className="font-display text-xl font-semibold text-slate-900">{m.name}</h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{m.description}</p>
+      <p className="mt-5 text-xs font-semibold text-[var(--gladys-accent)]">{m.status === "soon" ? "Disponible prochainement" : "Découvrir GLADYS →"}</p>
     </article>
   );
-  return linked ? <Link href={m.href} className="block">{card}</Link> : card;
+  return linked ? <Link href={m.href} className="block h-full">{card}</Link> : card;
 }
