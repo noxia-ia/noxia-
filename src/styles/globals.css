@@ -1126,3 +1126,40 @@ footer { border-color:#E2E8F0!important; }
   .nx-composer .nx-icon-btn { width:36px; }
   .nx-composer .nx-send { width:38px; }
 }
+
+
+/* GLADYS — lisibilité cohérente du menu et des paramètres */
+.gladys-settings-page { color:#0F172A!important; }
+.gladys-settings-page .gladys-settings-section,
+.gladys-settings-page .gladys-settings-preferences {
+  background:#FFFFFF!important; border-color:#E2E8F0!important; color:#0F172A!important;
+  box-shadow:0 2px 12px rgba(15,23,42,.035);
+}
+.gladys-settings-page h1,.gladys-settings-page h2,.gladys-settings-page strong,
+.gladys-settings-page dt,.gladys-settings-page dd { color:#0F172A!important; }
+.gladys-settings-page p,.gladys-settings-page label,.gladys-settings-page small,
+.gladys-settings-page .text-noxia-ash,.gladys-settings-page .text-noxia-silver,
+.gladys-settings-page .text-GLADYS-ash,.gladys-settings-page .text-GLADYS-silver { color:#475569!important; }
+.gladys-settings-page .gladys-settings-control,
+.gladys-settings-page input:not([type=checkbox]):not([type=hidden]),
+.gladys-settings-page select,.gladys-settings-page textarea {
+  min-height:44px; background:#FFFFFF!important; color:#0F172A!important;
+  border:1px solid #CBD5E1!important; border-radius:12px!important; opacity:1!important;
+}
+.gladys-settings-page input:disabled { background:#F1F5F9!important; color:#475569!important; }
+.gladys-settings-page select option { background:#FFFFFF!important; color:#0F172A!important; }
+.gladys-settings-page input::placeholder { color:#64748B!important; opacity:1!important; }
+.gladys-settings-page .gladys-settings-button {
+  background:var(--gladys-accent,#7657E8)!important; color:#FFFFFF!important;
+  border:0!important; min-height:46px; box-shadow:0 5px 14px rgba(91,67,214,.16);
+}
+.gladys-settings-page .gladys-settings-action {
+  color:#4F46A5!important; border-color:#C7D2FE!important; background:#F8FAFF!important;
+}
+.gladys-settings-page .gladys-settings-feedback.is-error { color:#B91C1C!important; }
+.gladys-settings-page .gladys-settings-feedback.is-success { color:#047857!important; }
+.gladys-settings-page input[type=checkbox] { accent-color:var(--gladys-accent,#7657E8); }
+@media(max-width:420px) {
+  .gladys-settings-page { padding-left:14px!important; padding-right:14px!important; }
+  .gladys-settings-page .gladys-settings-section { padding:16px!important; }
+}
