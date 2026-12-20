@@ -24,7 +24,19 @@ export class GroqAgent implements AgentProvider {
       headers: { Authorization: `Bearer ${this.apiKey}` },
       body: {
         model: MODEL,
-        messages: (() => {\n          const all = buildAgentMessages(req) as GroqMessage[];\n          const system = all[0];\n          const recent = all.slice(1).slice(-12);\n          let budget = 18_000;\n          const compact: GroqMessage[] = [];\n          for (const item of recent.reverse()) {\n            if (item.content.length > budget) continue;\n            compact.unshift(item);\n            budget -= item.content.length;\n          }\n          return [system, ...compact];\n        })(),
+        messages: (() => {
+          const all = buildAgentMessages(req) as GroqMessage[];
+          const system = all[0];
+          const recent = all.slice(1).slice(-12);
+          let budget = 18_000;
+          const compact: GroqMessage[] = [];
+          for (const item of recent.reverse()) {
+            if (item.content.length > budget) continue;
+            compact.unshift(item);
+            budget -= item.content.length;
+          }
+          return [system, ...compact];
+        })(),
         temperature: TEMPERATURE[req.agent.creativity],
         max_completion_tokens: MAX_TOKENS,
         reasoning_effort: "low",
