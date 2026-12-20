@@ -5,7 +5,7 @@ import { savePreferencesAction, type SettingsState, type UserPreferences } from 
 import type { MessageKey } from "@/lib/i18n/messages";
 
 type Labels = Record<MessageKey, string>;
-const input = "mt-1 min-h-11 w-full rounded-xl border border-GLADYS-silver/20 bg-GLADYS-night px-4 py-3 text-base text-GLADYS-silver focus:border-GLADYS-violet";
+const input = "gladys-settings-control mt-1 min-h-11 w-full rounded-xl border px-4 py-3 text-base";
 const idle: SettingsState = { status: "idle" };
 type BrandTheme = "lavender" | "mint" | "sky";
 
@@ -39,9 +39,9 @@ export function PreferencesForm({ labels, initial }: { labels: Labels; initial: 
 
   return (
     <form action={action} className="space-y-5">
-      <section className="rounded-2xl border border-GLADYS-silver/15 bg-white/5 p-4">
+      <section className="gladys-settings-preferences rounded-2xl border p-4">
         <div className="mb-4 flex items-center gap-3">
-          <div className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white/90">
+          <div className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white">
             <img src="/brand/gladys-human-ai.svg" alt="" className="h-11 w-11 object-contain" />
           </div>
           <div><strong className="block text-base text-GLADYS-silver">Gladys</strong><span className="text-xs tracking-[.18em] text-GLADYS-ash">HUMAN AI</span></div>
@@ -105,7 +105,7 @@ export function PreferencesForm({ labels, initial }: { labels: Labels; initial: 
         <p><span className="block text-GLADYS-ash">À propos de Gladys</span>Gladys HUMAN AI</p>
       </div>
       {state.status !== "idle" && <p role={state.status === "error" ? "alert" : "status"} className={`text-sm ${state.status === "error" ? "text-red-400" : "text-emerald-500"}`}>{state.status === "ok" ? labels[state.key] : (state.key ? labels[state.key] : state.message)}</p>}
-      <button disabled={pending} className="min-h-11 rounded-xl bg-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/15 disabled:opacity-60">{pending ? labels["settings.saving"] : labels["settings.savePreferences"]}</button>
+      <button disabled={pending} className="gladys-settings-button min-h-11 rounded-xl px-5 py-2 text-sm font-semibold text-white disabled:opacity-60">{pending ? labels["settings.saving"] : labels["settings.savePreferences"]}</button>
     </form>
   );
 }
