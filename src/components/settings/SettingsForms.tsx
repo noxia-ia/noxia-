@@ -5,14 +5,14 @@ import type { MessageKey } from "@/lib/i18n/messages";
 
 type Labels = Record<MessageKey, string>;
 type Option = { value: string; label: string };
-const input = "mt-1 min-h-11 w-full rounded-sm border border-noxia-silver/20 bg-noxia-night px-4 py-3 text-base text-noxia-silver focus:border-noxia-violet disabled:opacity-60";
-const button = "min-h-11 rounded-sm bg-noxia-violet px-5 py-2 text-sm font-medium text-white shadow-glow disabled:opacity-60";
+const input = "gladys-settings-control mt-1 min-h-11 w-full rounded-xl border px-4 py-3 text-base disabled:opacity-60";
+const button = "gladys-settings-button min-h-11 rounded-xl px-5 py-2 text-sm font-semibold text-white disabled:opacity-60";
 const idle: SettingsState = { status: "idle" };
 
 function Feedback({ state, labels }: { state: SettingsState; labels: Labels }) {
   if (state.status === "idle") return null;
   const text = state.status === "ok" ? labels[state.key] : (state.key ? labels[state.key] : state.message);
-  return <p role={state.status === "error" ? "alert" : "status"} className={`text-sm ${state.status === "error" ? "text-noxia-violet" : "text-noxia-silver"}`}>{text}</p>;
+  return <p role={state.status === "error" ? "alert" : "status"} className={`gladys-settings-feedback text-sm ${state.status === "error" ? "is-error" : "is-success"}`}>{text}</p>;
 }
 
 export function ProfileForm({ labels, name, email }: { labels: Labels; name: string; email: string }) {
