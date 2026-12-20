@@ -21,7 +21,7 @@ export function maxUploadBytes(): number {
 }
 
 export type { AttachmentKind };
-export interface AttachmentRow { id: string; user_id: string; kind: AttachmentKind; mime: string; original_name: string; size_bytes: number; storage_path: string | null; message_id: string | null; created_at: string; expires_at: string; purged_at: string | null }
+export interface AttachmentRow { id: string; user_id: string; kind: AttachmentKind; mime: string; original_name: string; size_bytes: number; storage_path: string | null; message_id: string | null; chat_message_id?: string | null; created_at: string; expires_at: string; purged_at: string | null }
 export interface PublicAttachment { id: string; kind: AttachmentKind; name: string; size: number }
 const toPublic = (r: AttachmentRow): PublicAttachment => ({ id: r.id, kind: r.kind, name: r.original_name, size: r.size_bytes });
 
@@ -52,7 +52,7 @@ export async function saveUpload(userId: string, file: { name: string; size: num
   const { count: lastHour } = await db.from("chat_attachments").select("id", { count: "exact", head: true }).eq("user_id", userId).gte("created_at", sinceHour);
   if ((lastHour ?? 0) >= MAX_UPLOADS_PER_HOUR) return { ok: false, status: 429, message: "Trop d'envois de fichiers. Réessaie plus tard." };
   await purgeExpired(userId);
-  const { count: pending } = await db.from("chat_attachments").select("id", { count: "exact", head: true }).eq("user_id", userId).is("message_id", null).is("purged_at", null).gt("expires_at", new Date().toISOString());
+  const { count: pending } = await db.from("chat_attachments").select("id", { count: "exact", head: true }).eq("user_id", userId).is("message_id", null).is("chat_message_id", null).is("purged_at", null).gt("expires_at", new Date().toISOString());
   if ((pending ?? 0) >= MAX_PENDING_UPLOADS) return { ok: false, status: 429, message: "Trop de fichiers en attente. Envoie ton message ou retire des fichiers." };
 
   const id = crypto.randomUUID();
@@ -66,7 +66,7 @@ export async function saveUpload(userId: string, file: { name: string; size: num
 
 export async function deleteUpload(userId: string, id: string): Promise<boolean> {
   const db = createAdminClient();
-  const { data } = await db.from("chat_attachments").select("*").eq("id", id).eq("user_id", userId).is("message_id", null).maybeSingle<AttachmentRow>();
+  const { data } = await db.from("chat_attachments").select("*").eq("id", id).eq("user_id", userId).is("message_id", null).is("chat_message_id", null).maybeSingle<AttachmentRow>();
   if (!data) return false;
   if (data.storage_path) await db.storage.from(ATTACHMENT_BUCKET).remove([data.storage_path]);
   await db.from("chat_attachments").delete().eq("id", id).eq("user_id", userId);
@@ -76,7 +76,7 @@ export async function deleteUpload(userId: string, id: string): Promise<boolean>
 // Pièces non envoyées après 24 h : supprimées (appelé à chaque nouvel envoi du même utilisateur).
 export async function purgeExpired(userId: string): Promise<void> {
   const db = createAdminClient();
-  const { data } = await db.from("chat_attachments").select("id,storage_path").eq("user_id", userId).is("message_id", null).lt("expires_at", new Date().toISOString()).limit(50).returns<{ id: string; storage_path: string | null }[]>();
+  const { data } = await db.from("chat_attachments").select("id,storage_path").eq("user_id", userId).is("message_id", null).is("chat_message_id", null).lt("expires_at", new Date().toISOString()).limit(50).returns<{ id: string; storage_path: string | null }[]>();
   for (const r of data ?? []) {
     if (r.storage_path) { const rm = await db.storage.from(ATTACHMENT_BUCKET).remove([r.storage_path]); if (rm.error) continue; }
     await db.from("chat_attachments").delete().eq("id", r.id).eq("user_id", userId);
@@ -139,10 +139,10 @@ export async function loadPayload(rows: AttachmentRow[]): Promise<{ ok: true; pa
 }
 
 // Après traitement (succès OU échec) : rattache les pièces au message et SUPPRIME les binaires ; seules les métadonnées restent.
-export async function finishAttachments(userId: string, rows: AttachmentRow[], messageId: string | null): Promise<void> {
+export async function finishAttachments(userId: string, rows: AttachmentRow[], messageId: string | null, linkColumn: "message_id" | "chat_message_id" = "message_id"): Promise<void> {
   if (rows.length === 0) return;
   const db = createAdminClient();
   const paths = rows.map(r => r.storage_path).filter((p): p is string => !!p);
   const removed = paths.length ? await db.storage.from(ATTACHMENT_BUCKET).remove(paths) : { error: null };
-  await db.from("chat_attachments").update({ message_id: messageId, ...(removed.error ? {} : { storage_path: null, purged_at: new Date().toISOString() }) }).in("id", rows.map(r => r.id)).eq("user_id", userId);
+  await db.from("chat_attachments").update({ [linkColumn]: messageId, ...(removed.error ? {} : { storage_path: null, purged_at: new Date().toISOString() }) }).in("id", rows.map(r => r.id)).eq("user_id", userId);
 }
