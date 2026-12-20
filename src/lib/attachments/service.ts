@@ -1,5 +1,6 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { deleteR2, getR2, isR2Path, putR2 } from "@/lib/r2";
 import { analyzeZip, DEFAULT_ZIP_LIMITS } from "./zip";
 import { analyzePdf, DEFAULT_PDF_LIMITS } from "./pdf";
 import { analyzeRar, DEFAULT_RAR_LIMITS } from "./rar";
@@ -7,7 +8,7 @@ import { sniffType, sanitizeName, type AttachmentKind } from "./sniff";
 
 // Pièces jointes du chat. Tout passe par le SERVEUR : le navigateur n'écrit ni dans la table ni dans le bucket (aucune politique d'écriture).
 // Le type est déterminé par les OCTETS (jamais par l'extension ni le type annoncé). Le binaire est supprimé juste après le traitement du message.
-export const ATTACHMENT_BUCKET = "noxia-chat-attachments";
+export const ATTACHMENT_BUCKET = "gladys-chat-attachments";
 export const MAX_ATTACHMENTS_PER_MESSAGE = 4;
 export const MAX_IMAGES_PER_MESSAGE = 3;
 export const MAX_UPLOADS_PER_HOUR = 30;
@@ -56,9 +57,8 @@ export async function saveUpload(userId: string, file: { name: string; size: num
   if ((pending ?? 0) >= MAX_PENDING_UPLOADS) return { ok: false, status: 429, message: "Trop de fichiers en attente. Envoie ton message ou retire des fichiers." };
 
   const id = crypto.randomUUID();
-  const path = `${userId}/${id}.${type.ext}`; // chemin 100 % construit par le serveur : le nom du fichier n'y entre jamais
-  const up = await db.storage.from(ATTACHMENT_BUCKET).upload(path, bytes, { contentType: type.mime, upsert: false });
-  if (up.error) return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier. Réessaie." };
+  const path = await putR2(`attachments/${userId}/${id}.${type.ext}`, bytes, type.mime).catch(() => null);
+  if (!path) return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier dans R2. Réessaie." };
   const { data, error } = await db.from("chat_attachments").insert({ id, user_id: userId, kind: type.kind, mime: type.mime, original_name: sanitizeName(file.name), size_bytes: bytes.byteLength, storage_path: path }).select("*").single<AttachmentRow>();
   if (error || !data) { await db.storage.from(ATTACHMENT_BUCKET).remove([path]); return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier. Réessaie." }; }
   return { ok: true, attachment: toPublic(data) };
@@ -68,7 +68,10 @@ export async function deleteUpload(userId: string, id: string): Promise<boolean>
   const db = createAdminClient();
   const { data } = await db.from("chat_attachments").select("*").eq("id", id).eq("user_id", userId).is("message_id", null).is("chat_message_id", null).maybeSingle<AttachmentRow>();
   if (!data) return false;
-  if (data.storage_path) await db.storage.from(ATTACHMENT_BUCKET).remove([data.storage_path]);
+  if (data.storage_path) {
+    if (isR2Path(data.storage_path)) await deleteR2(data.storage_path).catch(() => undefined);
+    else await db.storage.from(ATTACHMENT_BUCKET).remove([data.storage_path]);
+  }
   await db.from("chat_attachments").delete().eq("id", id).eq("user_id", userId);
   return true;
 }
@@ -78,7 +81,10 @@ export async function purgeExpired(userId: string): Promise<void> {
   const db = createAdminClient();
   const { data } = await db.from("chat_attachments").select("id,storage_path").eq("user_id", userId).is("message_id", null).is("chat_message_id", null).lt("expires_at", new Date().toISOString()).limit(50).returns<{ id: string; storage_path: string | null }[]>();
   for (const r of data ?? []) {
-    if (r.storage_path) { const rm = await db.storage.from(ATTACHMENT_BUCKET).remove([r.storage_path]); if (rm.error) continue; }
+    if (r.storage_path) {
+      if (isR2Path(r.storage_path)) await deleteR2(r.storage_path).catch(() => undefined);
+      else { const rm = await db.storage.from(ATTACHMENT_BUCKET).remove([r.storage_path]); if (rm.error) continue; }
+    }
     await db.from("chat_attachments").delete().eq("id", r.id).eq("user_id", userId);
   }
 }
@@ -87,7 +93,10 @@ export async function removeAllAttachmentsForUser(userId: string): Promise<{ rem
   const db = createAdminClient();
   const { data } = await db.from("chat_attachments").select("id,storage_path").eq("user_id", userId).not("storage_path", "is", null).returns<{ id: string; storage_path: string }[]>();
   let removed = 0, failed = 0;
-  for (const r of data ?? []) { const rm = await db.storage.from(ATTACHMENT_BUCKET).remove([r.storage_path]); if (rm.error) failed++; else removed++; }
+  for (const r of data ?? []) {
+    if (isR2Path(r.storage_path)) { try { await deleteR2(r.storage_path); removed++; } catch { failed++; } }
+    else { const rm = await db.storage.from(ATTACHMENT_BUCKET).remove([r.storage_path]); if (rm.error) failed++; else removed++; }
+  }
   return { removed, failed };
 }
 
@@ -114,9 +123,13 @@ export async function loadPayload(rows: AttachmentRow[]): Promise<{ ok: true; pa
   const digests: string[] = [];
   for (const r of rows) {
     if (!r.storage_path) return { ok: false, message: "Une pièce jointe n'est plus disponible." };
-    const dl = await db.storage.from(ATTACHMENT_BUCKET).download(r.storage_path);
-    if (dl.error || !dl.data) return { ok: false, message: "Impossible de lire une pièce jointe. Réessaie." };
-    const bytes = new Uint8Array(await dl.data.arrayBuffer());
+    let bytes: Uint8Array | null = null;
+    if (isR2Path(r.storage_path)) bytes = await getR2(r.storage_path).catch(() => null);
+    else {
+      const dl = await db.storage.from(ATTACHMENT_BUCKET).download(r.storage_path);
+      if (!dl.error && dl.data) bytes = new Uint8Array(await dl.data.arrayBuffer());
+    }
+    if (!bytes) return { ok: false, message: "Impossible de lire une pièce jointe. Réessaie." };
     const type = sniffType(bytes); // revérifié à la lecture
     if (!type || type.mime !== r.mime) return { ok: false, message: "Une pièce jointe est invalide." };
     if (r.kind === "image") payload.images.push({ mimeType: r.mime, base64: Buffer.from(bytes).toString("base64"), name: r.original_name });
@@ -143,6 +156,10 @@ export async function finishAttachments(userId: string, rows: AttachmentRow[], m
   if (rows.length === 0) return;
   const db = createAdminClient();
   const paths = rows.map(r => r.storage_path).filter((p): p is string => !!p);
-  const removed = paths.length ? await db.storage.from(ATTACHMENT_BUCKET).remove(paths) : { error: null };
-  await db.from("chat_attachments").update({ [linkColumn]: messageId, ...(removed.error ? {} : { storage_path: null, purged_at: new Date().toISOString() }) }).in("id", rows.map(r => r.id)).eq("user_id", userId);
+  let removalFailed = false;
+  for (const path of paths) {
+    if (isR2Path(path)) { try { await deleteR2(path); } catch { removalFailed = true; } }
+    else { const rm = await db.storage.from(ATTACHMENT_BUCKET).remove([path]); if (rm.error) removalFailed = true; }
+  }
+  await db.from("chat_attachments").update({ [linkColumn]: messageId, ...(!removalFailed ? { storage_path: null, purged_at: new Date().toISOString() } : {}) }).in("id", rows.map(r => r.id)).eq("user_id", userId);
 }
