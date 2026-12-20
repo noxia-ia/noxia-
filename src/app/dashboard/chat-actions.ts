@@ -79,13 +79,16 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
   const { data: past } = await supabase.from("chat_messages").select("role,content").eq("conversation_id", convId).eq("user_id", user.id).eq("status", "completed").order("seq", { ascending: false }).limit(40);
   const history: ChatMessage[] = (past ?? []).reverse().map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content) }));
 
-  const savedText = attached.length ? `${text}\n\n📎 Pièce(s) jointe(s) : ${attached.map(a => a.original_name).join(", ")}` : text;
-  const userMessageId = await appendChatUserMessage(convId, user.id, savedText);
-  if (!userMessageId) return err("Impossible d'enregistrer ton message.", convId);
-
   const win = await enterChatWindow(user.id, resolveWindowPlan(await getCurrentSubscription(supabase, user.id)), cost);
   if (!win.ok) return err(win.message, convId);
   const releaseWindow = () => releaseChatWindow(user.id, win.windowId, cost);
+
+  const savedText = attached.length ? `${text}\n\n📎 Pièce(s) jointe(s) : ${attached.map(a => a.original_name).join(", ")}` : text;
+  const userMessageId = await appendChatUserMessage(convId, user.id, savedText);
+  if (!userMessageId) {
+    await releaseWindow();
+    return err("Impossible d'enregistrer ton message.", convId);
+  }
 
   const admission = await addPendingChatAssistant(convId, user.id, "pending", cost);
   if (!admission.id) {
