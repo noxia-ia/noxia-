@@ -1182,3 +1182,44 @@ footer { border-color:#E2E8F0!important; }
 .nx-premium small { color:#5B5A78!important; }
 .nx-panel-foot { border-color:#E2E8F0!important; }
 .nx-panel .nx-icon-btn { color:#475569!important; background:#F1F5F9!important; }
+
+/* GLADYS — typographie sans-serif globale et CTA contrastés */
+:root { --gladys-signature-gradient:linear-gradient(135deg,#F48C8E 0%,#7C5CFF 50%,#38BDF8 100%); }
+html,body,body h1,body h2,body h3,button,input,select,textarea {
+  font-family:'Plus Jakarta Sans','Inter',system-ui,-apple-system,sans-serif!important;
+}
+.gladys-primary-button,.btn-primary,.auth-primary-button {
+  background:var(--gladys-signature-gradient)!important;color:#FFFFFF!important;font-weight:600!important;
+  border:0!important;border-radius:12px!important;padding:12px 24px!important;
+  box-shadow:0 8px 20px rgba(124,92,255,.2)!important;text-decoration:none!important;
+}
+.gladys-primary-button:hover,.btn-primary:hover { filter:brightness(.97);box-shadow:0 10px 24px rgba(124,92,255,.26)!important; }
+.gladys-primary-button:focus-visible,.btn-primary:focus-visible,.auth-primary-button:focus-visible { outline:3px solid rgba(124,92,255,.35);outline-offset:3px; }
+
+/* Visuel Hero et bienvenue : aucun cadre violet autour de l'image */
+.nx-welcome-brand { display:flex;justify-content:center;align-items:center;margin:0 auto 12px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important; }
+.nx-welcome-brand img { display:block;width:100%;max-width:180px;height:auto;max-height:180px;object-fit:contain;border-radius:16px; }
+.nx-welcome-brand .noxia-logo { display:none!important; }
+.nx-welcome .nx-quick { display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px!important;width:100%;max-width:36rem;margin:16px auto 0!important; }
+.nx-welcome .nx-quick>.nx-chip { min-height:52px!important;padding:11px 13px!important; }
+@media(min-width:640px) { .nx-welcome .nx-quick { grid-template-columns:repeat(2,minmax(0,1fr))!important; } }
+@media(max-width:639px) {
+ .nx-welcome { padding:8px 0 12px!important; }
+ .nx-welcome-brand { margin-bottom:8px!important; }
+ .nx-welcome-brand img { max-width:140px;max-height:140px; }
+ .nx-welcome h1 { margin-top:4px!important;font-size:clamp(1.45rem,6vw,2rem)!important; }
+ .nx-welcome p { margin-top:5px!important;font-size:13px!important; }
+ .nx-welcome .nx-quick { gap:8px!important;margin-top:12px!important; }
+ .nx-welcome .nx-quick>.nx-chip { min-height:46px!important;padding:9px 11px!important; }
+}
+
+/* Compositeur du chat : fond clair y compris les anciens sélecteurs de thème */
+.nx-composer-wrap { background:#F8FAFC!important;border-top:1px solid #E2E8F0!important; }
+.nx-composer { background:#FFFFFF!important;color:#0F172A!important;border:1px solid #E2E8F0!important;border-radius:16px!important;box-shadow:0 1px 3px rgba(15,23,42,.06)!important; }
+.nx-composer textarea,.nx-composer input { background:#FFFFFF!important;color:#0F172A!important;border:1px solid #E2E8F0!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(15,23,42,.04)!important; }
+.nx-composer textarea::placeholder,.nx-composer input::placeholder { color:#94A3B8!important;opacity:1!important; }
+.nx-composer .nx-icon-btn { color:#475569!important;background:#F8FAFC!important; }
+.nx-composer .nx-icon-btn:hover { color:#0F172A!important; }
+.nx-composer .nx-send { color:#FFFFFF!important; }
+.nx-pop-root>.nx-icon-btn { color:#475569!important; }
+.nx-pop-root>.nx-icon-btn:hover { color:#0F172A!important; }
