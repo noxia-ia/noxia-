@@ -5,7 +5,7 @@ import { providerFetchJson } from "@/lib/providers/http";
 import { buildAgentMessages, MAX_TOKENS, TEMPERATURE } from "./shared";
 
 const BASE = "https://api.groq.com/openai/v1";
-const MODEL = "openai/gpt-oss-120b";
+const MODEL = "openai/gpt-oss-20b";
 const MAX_REPLY_CHARS = 400_000;
 
 type GroqMessage = { role: "system" | "user" | "assistant"; content: string };
@@ -24,10 +24,10 @@ export class GroqAgent implements AgentProvider {
       headers: { Authorization: `Bearer ${this.apiKey}` },
       body: {
         model: MODEL,
-        messages: buildAgentMessages(req) as GroqMessage[],
+        messages: (() => {\n          const all = buildAgentMessages(req) as GroqMessage[];\n          const system = all[0];\n          const recent = all.slice(1).slice(-12);\n          let budget = 18_000;\n          const compact: GroqMessage[] = [];\n          for (const item of recent.reverse()) {\n            if (item.content.length > budget) continue;\n            compact.unshift(item);\n            budget -= item.content.length;\n          }\n          return [system, ...compact];\n        })(),
         temperature: TEMPERATURE[req.agent.creativity],
         max_completion_tokens: MAX_TOKENS,
-        reasoning_effort: "medium",
+        reasoning_effort: "low",
         stream: false,
       },
     });
