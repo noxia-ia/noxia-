@@ -37,6 +37,7 @@ export function RegisterForm({ initialRef = "" }: { initialRef?: string }) {
       <DobFields />
       <p className="text-sm text-slate-600">{AGE_RESERVED}</p>
       <AgeConfirm text="Je confirme avoir au moins 15 ans et avoir fourni une date de naissance exacte." />
+      <label className="flex items-start gap-3 text-sm leading-6 text-slate-700"><input type="checkbox" name="acceptTerms" required className="mt-1 h-4 w-4 accent-violet-600" /><span>J’ai lu et j’accepte les <Link href="/terms" target="_blank" className="auth-inline-link underline">Conditions d’utilisation</Link> et la <Link href="/privacy" target="_blank" className="auth-inline-link underline">Politique de confidentialité</Link>.</span></label>
       {state.status === "error" && <p role="alert" className="text-sm font-medium text-rose-700">{state.message}</p>}
       <button type="submit" disabled={pending} className="auth-primary-button w-full">{pending ? "Création…" : "Créer mon compte"}</button>
       <p className="text-center text-sm text-slate-600">Déjà inscrit ? <Link href="/login" className="auth-inline-link">Se connecter</Link></p>
