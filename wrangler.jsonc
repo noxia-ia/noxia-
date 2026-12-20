@@ -6,7 +6,8 @@
   "compatibility_date": "2025-06-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "vars": {
-    "CHAT_ATTACHMENTS_ENABLED": "true"
+    "CHAT_ATTACHMENTS_ENABLED": "true",
+    "AGENT_PROVIDER": "groq"
   },
   "assets": {
     "directory": ".open-next/assets",
