@@ -69,8 +69,9 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
 
   let convId = conversationId;
   if (convId) {
-    const { data } = await supabase.from("chat_conversations").select("id").eq("id", convId).eq("user_id", user.id).maybeSingle<{ id: string }>();
+    const { data } = await supabase.from("chat_conversations").select("id,status").eq("id", convId).eq("user_id", user.id).maybeSingle<{ id: string; status: string }>();
     if (!data) return err("Conversation introuvable.");
+    if (data.status !== "active") return err("Cette discussion est archivée. Rouvre une nouvelle discussion pour continuer.", convId);
   } else {
     convId = await createChatConversation(user.id, text);
     if (!convId) return err("Impossible de créer la discussion. Vérifie que la migration du chat GLADYS est appliquée.");
