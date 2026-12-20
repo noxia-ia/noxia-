@@ -868,3 +868,8 @@ body p, body li { color:inherit; }
 @media(max-width:360px) {
   .gladys-theme-select { max-width:82px; padding-left:7px; }
 }
+
+/* Ajustements finaux du header et des séparateurs */
+header .noxia-logo-image { height:52px!important; width:auto!important; max-width:min(42vw,220px); }
+footer { border-color:#E2E8F0!important; }
+@media(max-width:767px) { header .noxia-logo-image { height:44px!important; max-width:42vw; } }
