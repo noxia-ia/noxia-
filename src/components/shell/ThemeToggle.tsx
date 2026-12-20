@@ -2,12 +2,14 @@
 import { useEffect, useState, useTransition } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { setThemeAction } from "@/app/dashboard/theme-actions";
+import { applyGladysTheme, type GladysTheme as SignatureTheme } from "@/components/theme/ThemeProvider";
 
 type GladysTheme = "lavender" | "mint" | "sky";
+const SIGNATURE: Record<GladysTheme, SignatureTheme> = { lavender:"peche", mint:"violet", sky:"cyan" };
 const THEMES: { id: GladysTheme; label: string }[] = [
-  { id: "lavender", label: "Lavande" },
-  { id: "mint", label: "Menthe" },
-  { id: "sky", label: "Ciel" },
+  { id: "lavender", label: "Pêche" },
+  { id: "mint", label: "Violet" },
+  { id: "sky", label: "Cyan" },
 ];
 
 export function ThemeToggle({ persist = false, className = "" }: { persist?: boolean; className?: string }) {
@@ -19,21 +21,21 @@ export function ThemeToggle({ persist = false, className = "" }: { persist?: boo
     let storedDark = false;
     try { storedDark = localStorage.getItem("gladys-dark-mode") === "true"; } catch { /* stockage indisponible */ }
     const dark = root.dataset.gladysDark === "true" || storedDark;
-    root.classList.remove("gladys-theme-dark", "gladys-theme-light", "gladys-theme-lavender", "gladys-theme-mint", "gladys-theme-sky");
-    root.classList.add("gladys-theme-" + value, dark ? "gladys-theme-dark" : "gladys-theme-light");
-    root.dataset.gladysTheme = value;
-    try { localStorage.setItem("gladys-theme", value); } catch { /* stockage indisponible */ }
+    applyGladysTheme(SIGNATURE[value]);
+    root.classList.remove("gladys-theme-dark", "gladys-theme-light");
+    root.classList.add(dark ? "gladys-theme-dark" : "gladys-theme-light");
     setTheme(value);
   }
 
   useEffect(() => {
     let stored = "";
     try { stored = localStorage.getItem("gladys-theme") ?? ""; } catch { /* stockage indisponible */ }
-    const initial = THEMES.some(item => item.id === stored) ? stored as GladysTheme : "lavender";
+    const legacy = stored === "violet" ? "mint" : stored === "cyan" ? "sky" : stored === "peche" ? "lavender" : stored;
+    const initial = THEMES.some(item => item.id === legacy) ? legacy as GladysTheme : "lavender";
     apply(initial);
     const root = document.documentElement;
     const obs = new MutationObserver(() => {
-      const active = THEMES.find(item => root.classList.contains(`gladys-theme-${item.id}`));
+      const active = THEMES.find(item => root.dataset.theme === SIGNATURE[item.id]);
       if (active) setTheme(active.id);
     });
     obs.observe(root, { attributes: true, attributeFilter: ["class"] });

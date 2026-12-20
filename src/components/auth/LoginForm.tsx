@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { validateLogin, authErrorMessage } from "@/lib/validation";
 import { TextField } from "./TextField";
+import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 
 export function LoginForm({ notice }: { notice?: string }) {
   const router = useRouter();
@@ -33,6 +34,7 @@ export function LoginForm({ notice }: { notice?: string }) {
       <button disabled={loading} className="w-full rounded-sm bg-noxia-violet px-6 py-3 text-sm font-medium text-white shadow-glow hover:bg-noxia-violet disabled:opacity-60">
         {loading ? "Connexion…" : "Se connecter"}
       </button>
+      <GoogleAuthButton />
       <p className="text-center text-sm text-noxia-ash">Pas encore de compte ? <Link href="/register" className="text-noxia-silver underline">Créer un compte</Link></p>
     </form>
   );

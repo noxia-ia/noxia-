@@ -7,6 +7,7 @@ import { getMessages } from "@/lib/i18n/messages";
 import { ProfileForm, RegionForm, PasswordForm, DeleteAccountForm } from "@/components/settings/SettingsForms";
 import { PreferencesForm } from "@/components/settings/PreferencesForm";
 import type { UserPreferences } from "./actions";
+import { ZkEligibilityPanel } from "@/components/settings/ZkEligibilityPanel";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return <section className="rounded-md border border-noxia-silver/15 bg-noxia-night p-5 md:p-6"><h2 className="font-display text-xl text-noxia-silver">{title}</h2><div className="mt-4">{children}</div></section>;
@@ -57,6 +58,7 @@ export default async function SettingsPage() {
         </dl>
         <Link href="/dashboard/abonnements" className="mt-4 inline-flex min-h-11 items-center rounded-sm border border-noxia-silver/30 px-4 text-sm text-noxia-silver hover:border-noxia-violet hover:text-white">{labels["settings.manage"]}</Link>
       </Section>
+      <Section title="Confidentialité Zero-Knowledge"><p className="mb-3 text-sm text-slate-600">Les protections de confidentialité et les contrôles d’éligibilité sont appliqués côté serveur. La vérification ci-dessous utilise la fonction sécurisée prévue par la migration 0053.</p><ZkEligibilityPanel /></Section>
       <Section title="Aide & Support"><div className="flex flex-wrap gap-2"><a href="https://wa.me/22892688660" target="_blank" rel="noreferrer" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">WhatsApp +228 92 68 86 60</a><a href="mailto:support.noxia@gmail.com" className="min-h-11 rounded-sm border border-noxia-silver/20 px-4 py-2 text-sm text-noxia-silver">support.noxia@gmail.com</a></div><p className="mt-2 text-xs text-noxia-ash">Support, achat de crédits et demandes de publicité.</p></Section>
       <Section title={labels["settings.prefs"]}>
         <PreferencesForm labels={labels} initial={preferences} />

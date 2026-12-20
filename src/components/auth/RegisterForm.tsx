@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import Link from "next/link";
 import { registerAction } from "@/app/register/actions";
 import { AGE_RESERVED } from "@/lib/safety/age";
@@ -37,7 +38,8 @@ export function RegisterForm({ initialRef = "" }: { initialRef?: string }) {
       <DobFields />
       <p className="text-sm text-noxia-ash">{AGE_RESERVED}</p>
       <AgeConfirm text="Je confirme avoir au moins 15 ans et avoir fourni une date de naissance exacte." />
-      {state.status === "error" && <p role="alert" className="text-sm text-noxia-violet">{state.message}</p>}
+      <GoogleAuthButton signup />
+      {state.status === "error" && <p role="alert" className="text-sm text-noxia-violet">{state.message}</p>
       <button disabled={pending} className="min-h-12 w-full rounded-sm bg-noxia-violet px-6 text-sm font-medium text-white shadow-glow hover:bg-noxia-violet disabled:opacity-60">{pending ? "Création…" : "Créer mon compte"}</button>
       <p className="text-center text-sm text-noxia-ash">Déjà inscrit ? <Link href="/login" className="text-noxia-silver underline">Se connecter</Link></p>
     </form>

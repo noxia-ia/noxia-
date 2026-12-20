@@ -1,34 +1,4 @@
 import Image from "next/image";
-import { Button } from "@/components/ui/Button";
-import { site } from "@/lib/config";
-
-export function Hero() {
-  return (
-    <section id="accueil" className="relative overflow-hidden">
-      <div id="noxia" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-32">
-        <div>
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-noxia-blue">Une IA proche de l&apos;humain</p>
-          <h1 className="font-display text-5xl tracking-[0.08em] text-white sm:text-6xl">{site.name}</h1>
-          <p className="mt-4 font-display text-2xl text-noxia-violet">{site.slogan}</p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-noxia-ash">Une intelligence artificielle bienveillante et à l&apos;écoute, conçue pour créer, apprendre, réfléchir et avancer avec toi.</p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Button href="/register">Commencer gratuitement</Button>
-            <Button href="#fonctionnalites" variant="ghost">Découvrir GLADYS</Button>
-          </div>
-        </div>
-        <div className="mx-auto w-full max-w-[360px]" aria-label="Logo officiel GLADYS Human AI">
-          <Image
-            src="/brand/gladys-logo.png"
-            alt="Logo officiel GLADYS — HUMAN AI"
-            width={512}
-            height={512}
-            priority
-            unoptimized
-            sizes="(max-width: 768px) 90vw, 42vw"
-            className="block h-auto w-full object-contain"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
+import Link from "next/link";
+import { PublicSignupCounter } from "@/components/landing/PublicSignupCounter";
+export function Hero(){return <section id="accueil" className="relative overflow-hidden"><div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24"><div><p className="mb-4 text-sm font-semibold uppercase tracking-[.18em]" style={{color:"var(--gladys-accent)"}}>GLADYS HUMAN AI</p><h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">L&apos;IA à visage humain</h1><p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">Une assistante intelligente pour créer, réfléchir et avancer. Analysez vos documents PDF, ZIP et RAR dans un espace conçu autour de la confidentialité et d&apos;une architecture Zero-Knowledge.</p><div className="mt-6"><PublicSignupCounter label="inscrits actifs" className="gladys-counter"/></div><div className="mt-8 flex flex-wrap gap-3"><Link href="/signup" className="rounded-full px-6 py-3 text-sm font-semibold text-white" style={{background:"var(--gladys-signature)"}}>Commencer gratuitement</Link><Link href="/login" className="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700">Se connecter</Link></div></div><div className="mx-auto w-full max-w-[330px]" aria-label="Logo officiel GLADYS HUMAN AI"><Image src="/brand/gladys-logo.png" alt="Logo officiel GLADYS HUMAN AI" width={512} height={512} priority unoptimized sizes="(max-width:768px) 80vw, 34vw" className="block h-auto w-full object-contain"/></div></div></section>}
