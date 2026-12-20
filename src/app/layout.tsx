@@ -6,8 +6,7 @@ export const metadata: Metadata = {
   description: "GLADYS AI, une intelligence artificielle bienveillante et à l'écoute.",
   icons: { icon: [{ url: "/brand/gladys-logo.png", type: "image/png" }] },
 };
-// Applique le thème choisi AVANT l’affichage pour éviter un flash de couleurs.
-const themeInit = `(function(){try{var t=localStorage.getItem("gladys-theme");if(!["lavender","mint","sky"].includes(t))t="lavender";document.documentElement.classList.add("gladys-theme-light","gladys-theme-"+t)}catch(e){document.documentElement.classList.add("gladys-theme-light","gladys-theme-lavender")}})();`;
+const themeInit = '(function(){try{var t=localStorage.getItem("gladys-theme");if(["peach","violet","cyan"].indexOf(t)<0)t="violet";document.documentElement.classList.add("gladys-theme-light","gladys-theme-"+t)}catch(e){document.documentElement.classList.add("gladys-theme-light","gladys-theme-violet")}})();';
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="fr" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head><body>{children}<SupportBubble /></body></html>;
 }
