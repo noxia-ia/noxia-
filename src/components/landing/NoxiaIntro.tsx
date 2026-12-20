@@ -34,7 +34,7 @@ export function GladysIntro() {
       <div className="gladys-intro__core" aria-hidden="true" />
       <div className="gladys-intro__content">
         <div className="gladys-intro__logo-wrap">
-          <Image src="/brand/gladys-ai.svg" alt="GLADYS — HUMAN AI" width={900} height={260} priority unoptimized className="gladys-intro__logo" />
+          <Image src="/brand/gladys-logo.png" alt="GLADYS — HUMAN AI" width={320} height={320} priority unoptimized className="gladys-intro__logo" />
         </div>
         <div className="gladys-intro__copy" aria-live="polite">
           <p className={"gladys-intro__line " + (phase >= 1 ? "is-visible" : "")}>Je suis <strong>GLADYS</strong>.</p>
