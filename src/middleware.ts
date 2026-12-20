@@ -20,6 +20,8 @@ export async function middleware(request: NextRequest) {
   });
   const { data: { user } } = await supabase.auth.getUser(); // validé côté serveur Supabase
   const path = request.nextUrl.pathname;
+  // Le back-office est désormais hébergé séparément : aucun écran admin ne reste sur le site public.
+  if (path === "/admin" || path.startsWith("/admin/")) return redirectTo("https://gladys-admin.noxia-ia.workers.dev/login");
   // Redirection en conservant les cookies de session éventuellement rafraîchis.
   const redirectTo = (target: string) => {
     const r = NextResponse.redirect(new URL(target, request.url));
