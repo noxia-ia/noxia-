@@ -60,7 +60,7 @@ export async function saveUpload(userId: string, file: { name: string; size: num
   const path = await putR2(`attachments/${userId}/${id}.${type.ext}`, bytes, type.mime).catch(() => null);
   if (!path) return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier dans R2. Réessaie." };
   const { data, error } = await db.from("chat_attachments").insert({ id, user_id: userId, kind: type.kind, mime: type.mime, original_name: sanitizeName(file.name), size_bytes: bytes.byteLength, storage_path: path }).select("*").single<AttachmentRow>();
-  if (error || !data) { await db.storage.from(ATTACHMENT_BUCKET).remove([path]); return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier. Réessaie." }; }
+  if (error || !data) { await deleteR2(path).catch(() => undefined); return { ok: false, status: 502, message: "Impossible d'enregistrer le fichier. Réessaie." }; }
   return { ok: true, attachment: toPublic(data) };
 }
 
