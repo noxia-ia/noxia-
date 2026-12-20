@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   if (!gate.ok) return NextResponse.json({ error: "Accès refusé." }, { status: 403 });
 
   const cf = cloudflareVoiceConfig();
-  if (!cf) return NextResponse.json({ error: "La reconnaissance vocale NOXIA n'est pas encore configurée." }, { status: 503 });
+  if (!cf) return NextResponse.json({ error: "La reconnaissance vocale GLADYS n'est pas encore configurée." }, { status: 503 });
 
   let form: FormData;
   try { form = await request.formData(); } catch { return NextResponse.json({ error: "Audio invalide." }, { status: 400 }); }
