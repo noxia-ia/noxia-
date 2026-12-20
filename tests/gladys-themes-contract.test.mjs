@@ -11,11 +11,11 @@ const css = read("../src/styles/globals.css");
 
 assert.match(logo, /\/brand\/gladys-logo\.png/, "The official unchanged GLADYS PNG logo must remain in use.");
 for (const [id, label, accent, soft] of [
-  ["peach", "Pêche", "#F48C8E", "#FFF5F5"],
-  ["violet", "Violet", "#7C5CFF", "#F5F3FF"],
-  ["cyan", "Cyan", "#38BDF8", "#F0F9FF"],
+  ["lavender", "Lavande", "#9062d9", "#f5efff"],
+  ["mint", "Menthe", "#299b79", "#e9f8f1"],
+  ["sky", "Ciel", "#438bd9", "#eaf4ff"],
 ]) {
-  assert.ok(toggle.includes(`id: "${id}", label: "${label}"`), `Theme toggle is missing ${label}.`);
+  assert.ok(toggle.includes(`id:"${id}", label:"${label}"`) || toggle.includes(`id: "${id}", label: "${label}"`), `Theme toggle is missing ${label}.`);
   assert.ok(css.includes(`html.gladys-theme-${id}`), `Global styles are missing ${id}.`);
   assert.ok(css.includes(accent) && css.includes(soft), `Theme colors are missing for ${label}.`);
 }
