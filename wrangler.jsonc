@@ -1,5 +1,5 @@
 {
-  // Configuration Cloudflare Workers pour GLADYS AI (adaptateur OpenNext). Le nom doit être identique à celui du projet dans Cloudflare : « gladys-ai ».
+  // Configuration Cloudflare Workers pour GLADYS AI (adaptateur OpenNext). Le nom technique existant du Worker est conservé pour préserver son domaine et ses routes.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "noxia",
   "main": ".open-next/worker.js",
@@ -12,6 +12,9 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "r2_buckets": [
+    { "binding": "GLADYS_MEDIA", "bucket_name": "gladys-media" }
+  ],
   "images": {
     "binding": "IMAGES"
   },
