@@ -17,14 +17,15 @@ type TavilyResponse = { results?: TavilyResult[] };
 
 export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean }> {
   const apiKey = process.env.TAVILY_API_KEY;
-  if (!apiKey || !shouldSearchWeb(message)) return { context: null, attempted: false };
+  if (!shouldSearchWeb(message)) return { context: null, attempted: false };
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 9_000);
   try {
     const headers = new Headers();
     headers.set("Content-Type", "application/json");
-    headers.set("Authorization", "Bearer " + apiKey);
+    if (apiKey) headers.set("Authorization", "Bearer " + apiKey);
+    else headers.set("X-Tavily-Access-Mode", "keyless");
     const response = await fetch(TAVILY_ENDPOINT, {
       method: "POST",
       headers,
