@@ -9,7 +9,7 @@ export function shouldSearchWeb(message: string): boolean {
   if (q.length < 12) return false;
   if (/^(salut|bonjour|bonsoir|coucou|merci|ok|d'accord|ça va)[!.? ]*$/i.test(q)) return false;
   if (/\b(écris|rédige|compose|invente|imagine|poème|chanson|histoire|traduis|reformule|corrige|résume ce texte)\b/i.test(q)) return false;
-  return /[?？]|\b(qui est|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|buzz|viral|score|résultat|match|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
+  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|buzz|viral|score|résultat|match|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
 }
 
 type TavilyResult = { title?: unknown; url?: unknown; content?: unknown; published_date?: unknown };
@@ -22,7 +22,7 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 9_000);
   const socialRequest = /\b(réseaux sociaux|tendances?(?: du jour| en ligne| sur)?|buzz|viral|virales?|sur x|sur twitter|sur youtube|sur instagram|sur tiktok|publications?|posts?|tweets?|threads?)\b/i.test(message);
-  const currentDay = /\b(aujourd'hui|ce jour|en ce moment|maintenant|dernières? (?:heures|24 heures)|breaking)\b/i.test(message);
+  const currentDay = /\b(aujourd'hui|du jour|ce jour|en ce moment|maintenant|dernières? (?:heures|24 heures)|breaking)\b/i.test(message);
   const currentWeek = /\b(cette semaine|récent|dernières? (?:actualités|nouvelles|tendances)|actuellement|tendance|buzz|viral)\b/i.test(message);
   const newsTopic = /\b(aujourd'hui|actuel|actualité|récent|derni|score|résultat|match|tendance|buzz|viral|202[5-9])\b/i.test(message);
 
