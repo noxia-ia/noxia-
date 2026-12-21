@@ -80,7 +80,7 @@ const asset = r.value.result.images[0];
 assert.equal(asset.storedUrl, `/api/media/image?path=${encodeURIComponent(fp)}`); assert.equal(asset.url, asset.storedUrl);
 assert.deepEqual([asset.mimeType, asset.width, asset.height], ["image/png", 64, 48]); assert.ok(!JSON.stringify(r.value).includes("data:"), "aucune data: URL");
 assert.ok(parseImageResult(r.value.result, 1), "le résultat passe parseImageResult (URL HTTPS)");
-ok("B2. stockage : bucket dracula-images, chemin <userId>/<generationId>/<uuid>.png, upsert interdit, octets identiques, ligne stored_assets, storedUrl HTTPS, dimensions RÉELLES, aucune data: URL");
+ok("B2. stockage : bucket dracula-images, chemin <userId>/<generationId>/<uuid>.png, upsert interdit, octets identiques, ligne stored_assets, storedUrl privé, dimensions RÉELLES, aucune data: URL");
 for (const [bytes, mime] of [[FX.JPEG, "image/jpeg"], [FX.WEBP_LOSSY, "image/webp"]]) { resetAll(); handler = () => img(bytes, mime); r = await run(1); assert.equal(r.ok, true); assert.equal(r.value.result.images[0].mimeType, mime); }
 resetAll(); handler = () => img(FX.PNG, "application/octet-stream"); r = await run(1); assert.equal(r.ok, true);
 ok("B3. JPEG et WebP valides stockés avec leur vrai type ; octet-stream accepté seulement parce que les octets sont valides");
@@ -195,7 +195,7 @@ delete process.env.STORAGE_PROVIDER; pf = await preflight("image", { supabase: s
 ok("J1. prompt bloqué → CONTENT_BLOCKED avant crédits et avant fournisseur ; crédits insuffisants → aucun appel Hugging Face ; stockage absent → NO_PROVIDER ; le préflight n'appelle jamais le fournisseur");
 resetAll(); handler = () => img(FX.PNG); r = await run(2);
 let s = await settleJob({ id: GID, providerId: "huggingface", job: r.value, cost: 2 });
-assert.equal(s.state, "done"); const fin = S.rpc.find(x => x.name === "finalize_generation"); assert.equal(fin.args.p_status, "completed"); assert.equal(fin.args.p_credits, 2); assert.equal(fin.args.p_provider, "huggingface"); assert.equal(fin.args.p_result.images.length, 2); assert.ok(fin.args.p_result.images.every(i => /^https:\/\//.test(i.storedUrl)));
+assert.equal(s.state, "done"); const fin = S.rpc.find(x => x.name === "finalize_generation"); assert.equal(fin.args.p_status, "completed"); assert.equal(fin.args.p_credits, 2); assert.equal(fin.args.p_provider, "huggingface"); assert.equal(fin.args.p_result.images.length, 2); assert.ok(fin.args.p_result.images.every(i => /^\/api\/media\/image\?path=/.test(i.storedUrl)));
 S.rpc = []; S.rpcImpl = () => ({ error: { message: "already_finalized" } }); s = await settleJob({ id: GID, providerId: "huggingface", job: r.value, cost: 2 }); assert.equal(s.state, "already_done"); assert.ok(S.rpc.every(x => x.args.p_status !== "failed"), "une double finalisation n'écrit pas un échec");
 S.rpc = []; S.rpcImpl = (name, a) => (a.p_status === "completed" ? { error: { message: "insufficient_credits" } } : { error: null }); s = await settleJob({ id: GID, providerId: "huggingface", job: r.value, cost: 2 });
 assert.deepEqual([s.state, s.code], ["failed", "INSUFFICIENT_CREDITS"]); assert.equal(S.rpc.at(-1).args.p_status, "failed"); assert.ok(!S.rpc.at(-1).args.p_credits, "un échec ne transmet aucun montant à débiter");
