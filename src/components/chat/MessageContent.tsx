@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-const IMAGE_MD = /!\\[([^\\]]{0,120})\\]\\((\\/api\\/media\\/image\\?path=[^)\\s]{1,400})\\)/g;
+const IMAGE_MD = /!\[([^\]]{0,120})\]\((\/api\/media\/image\?path=[^)\s]{1,400})\)/g;
 
 export function stripChatImages(text: string): string {
-  return text.replace(IMAGE_MD, "").replace(/\\n{3,}/g, "\\n\\n").trim();
+  return text.replace(IMAGE_MD, "").replace(/\n{3,}/g, "\n\n").trim();
 }
 
 function safeHref(value: string): string | null {
@@ -15,7 +15,7 @@ function safeHref(value: string): string | null {
 
 function InlineMarkdown({ text }: { text: string }) {
   const nodes: ReactNode[] = [];
-  const token = /(`[^`\\n]+`|\\*\\*[^*]+\\*\\*|__[^_]+__|\\*[^*\\n]+\\*|_[^_\\n]+_|\\[[^\\]]+\\]\\(https?:\\/\\/[^\\s)]+\\)|https?:\\/\\/[^\\s<]+)/g;
+  const token = /(`[^`\n]+`|\*\*[^*]+\*\*|__[^_]+__|\*[^*\n]+\*|_[^_\n]+_|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<]+)/g;
   let last = 0, match: RegExpExecArray | null, key = 0;
   while ((match = token.exec(text))) {
     if (match.index > last) nodes.push(text.slice(last, match.index));
@@ -24,7 +24,7 @@ function InlineMarkdown({ text }: { text: string }) {
     else if (value.startsWith("**") || value.startsWith("__")) nodes.push(<strong key={key++} className="font-semibold">{value.slice(2, -2)}</strong>);
     else if (value.startsWith("*") || value.startsWith("_")) nodes.push(<em key={key++}>{value.slice(1, -1)}</em>);
     else {
-      const link = value.match(/^\\[([^\\]]+)\\]\\((https?:\\/\\/[^\\s)]+)\\)$/);
+      const link = value.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
       const label = link?.[1] ?? value;
       const href = safeHref(link?.[2] ?? value);
       nodes.push(href ? <a key={key++} href={href} target="_blank" rel="noopener noreferrer nofollow" className="break-all text-violet-700 underline decoration-violet-300 underline-offset-2 hover:text-violet-900">{label}</a> : value);
@@ -36,12 +36,12 @@ function InlineMarkdown({ text }: { text: string }) {
 }
 
 function MarkdownText({ text }: { text: string }) {
-  const lines = text.replace(/\\r/g, "").split("\\n");
+  const lines = text.replace(/\r/g, "").split("\n");
   const blocks: ReactNode[] = [];
   let paragraph: string[] = [], list: string[] = [], listType: "ul" | "ol" | null = null, code: string[] = [], inCode = false;
   const flushParagraph = () => {
     if (!paragraph.length) return;
-    blocks.push(<p key={blocks.length} className="my-2 whitespace-pre-wrap leading-relaxed">{paragraph.join(" ") .trim().split(/\\s{2,}/).map((part, i) => <span key={i}>{i > 0 && <br />}<InlineMarkdown text={part} /></span>)}</p>);
+    blocks.push(<p key={blocks.length} className="my-2 whitespace-pre-wrap leading-relaxed">{paragraph.join(" ") .trim().split(/\s{2,}/).map((part, i) => <span key={i}>{i > 0 && <br />}<InlineMarkdown text={part} /></span>)}</p>);
     paragraph = [];
   };
   const flushList = () => {
@@ -51,19 +51,19 @@ function MarkdownText({ text }: { text: string }) {
     list = []; listType = null;
   };
   const flushCode = () => {
-    blocks.push(<pre key={blocks.length} className="my-3 max-w-full overflow-x-auto rounded-xl bg-slate-950 p-3 text-sm text-slate-100"><code>{code.join("\\n")}</code></pre>);
+    blocks.push(<pre key={blocks.length} className="my-3 max-w-full overflow-x-auto rounded-xl bg-slate-950 p-3 text-sm text-slate-100"><code>{code.join("\n")}</code></pre>);
     code = [];
   };
   for (const line of lines) {
-    if (/^\\s*```/.test(line)) {
+    if (/^\s*```/.test(line)) {
       flushParagraph(); flushList();
       if (inCode) flushCode();
       inCode = !inCode; continue;
     }
     if (inCode) { code.push(line); continue; }
-    const heading = line.match(/^\\s{0,3}(#{1,3})\\s+(.+)$/);
-    const bullet = line.match(/^\\s*[-*+]\\s+(.+)$/);
-    const numbered = line.match(/^\\s*\\d+[.)]\\s+(.+)$/);
+    const heading = line.match(/^\s{0,3}(#{1,3})\s+(.+)$/);
+    const bullet = line.match(/^\s*[-*+]\s+(.+)$/);
+    const numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
     if (heading) {
       flushParagraph(); flushList();
       const level = heading[1].length;
