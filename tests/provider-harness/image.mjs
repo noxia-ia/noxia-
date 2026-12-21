@@ -18,7 +18,7 @@ const img = (bytes, type = "image/png", extra = {}) => new Response(bytes, { sta
 const status = (st, body = { error: "SECRET_DETAIL_" + KEY }) => new Response(JSON.stringify(body), { status: st, headers: { "content-type": "application/json" } });
 
 // ---- faux Supabase (stockage + tables + rpc)
-const S = { files: new Map(), rows: [], uploads: 0, failUploadAt: 0, failInsert: false, failRemove: false, credits: 5, rpc: [], rpcImpl: () => ({ error: null }) };
+const S = { files: new Map(), rows: [], uploads: 0, failUploadAt: 0, failInsert: false, failRemove: false, credits: 5, rpc: [], rpcImpl: name => name === "consume_generation_rate_slot" ? { data: true, error: null } : { error: null } };
 const generic = res => new Proxy(function () {}, { get: (_, k) => (k === "then" ? (f, r) => Promise.resolve(res).then(f, r) : () => generic(res)) });
 globalThis.__fakeSupabase = {
   storage: { from: bucket => ({
@@ -31,7 +31,7 @@ globalThis.__fakeSupabase = {
     : t === "profiles" ? generic({ data: { credits: S.credits }, error: null }) : generic({ data: null, count: 0, error: null }),
   rpc: async (name, args) => { S.rpc.push({ name, args }); return S.rpcImpl(name, args); },
 };
-const resetAll = () => { calls = []; handler = null; S.files.clear(); S.rows = []; S.uploads = 0; S.failUploadAt = 0; S.failInsert = false; S.failRemove = false; S.credits = 5; S.rpc = []; S.rpcImpl = () => ({ error: null }); };
+const resetAll = () => { calls = []; handler = null; S.files.clear(); S.rows = []; S.uploads = 0; S.failUploadAt = 0; S.failInsert = false; S.failRemove = false; S.credits = 5; S.rpc = []; S.rpcImpl = name => name === "consume_generation_rate_slot" ? { data: true, error: null } : { error: null }; };
 
 const registry = await import("@/lib/providers/registry.ts");
 const { executeProvider, withTimeout } = await import("@/lib/providers/execute.ts");
