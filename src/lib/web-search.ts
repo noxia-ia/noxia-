@@ -35,6 +35,56 @@ function buildSearchQuery(message: string, sports: boolean, fixtures: boolean): 
   return message.slice(0, 700) + " résultats scores récents dates compétitions sources officielles au " + date;
 }
 
+function decodeHtml(value: string): string {
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function searchDuckDuckGo(query: string, signal: AbortSignal): Promise<string | null> {
+  const url = "https://html.duckduckgo.com/html/?q=" + encodeURIComponent(query.slice(0, 900));
+  const response = await fetch(url, {
+    method: "GET",
+    headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 GLADYS-HUMAN-AI web-search" },
+    signal,
+    redirect: "follow",
+    cache: "no-store",
+  });
+  if (!response.ok) return null;
+  const html = await response.text();
+  if (!html || html.length > 2_000_000) return null;
+
+  const anchors = [...html.matchAll(/<a\b[^>]*class=["'][^"']*result__a[^"']*["'][^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
+  const snippets = [...html.matchAll(/<(?:a|div)\b[^>]*class=["'][^"']*result__snippet[^"']*["'][^>]*>([\s\S]*?)<\/(?:a|div)>/gi)];
+  const found: string[] = [];
+  for (let i = 0; i < Math.min(anchors.length, MAX_RESULTS); i++) {
+    const href = anchors[i][1].replace(/&amp;/g, "&");
+    let target = href;
+    try {
+      const parsed = new URL(href, "https://html.duckduckgo.com");
+      const redirected = parsed.searchParams.get("uddg");
+      if (redirected) target = redirected;
+    } catch { continue; }
+    if (!/^https?:\/\//i.test(target)) continue;
+    const title = decodeHtml(anchors[i][2]);
+    const snippet = snippets[i] ? decodeHtml(snippets[i][1]) : "";
+    if (!title || !snippet) continue;
+    found.push("[" + (i + 1) + "] " + title + "\nURL : " + target + "\nExtrait : " + snippet);
+  }
+  return found.length
+    ? "SOURCES WEB DE SECOURS (DuckDuckGo HTML). La date de publication n'est pas toujours disponible :\n" + found.join("\n\n") + "\n\nUtilise uniquement ces extraits. Ils peuvent être incomplets ou anciens : vérifie les dates sur les pages sources lorsque possible. N'invente aucun score, horaire, date ou fait. Cite les titres et URL."
+    : null;
+}
+
 export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean }> {
   if (!shouldSearchWeb(message)) return { context: null, attempted: false };
 
@@ -85,6 +135,14 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
     if (!response.ok) {
       const reason = typeof data.error?.code === "string" ? data.error.code : "HTTP_" + response.status;
       console.warn("GLADYS_WEB_SEARCH_FAILED", { status: response.status, reason });
+      if (response.status === 429 || response.status >= 500) {
+        try {
+          const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), controller.signal);
+          if (backup) return { context: backup, attempted: true };
+        } catch {
+          console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo" });
+        }
+      }
       return {
         context: "La recherche web n'a pas abouti (code " + reason + "). N'affirme pas avoir vérifié l'actualité. Dis clairement que les sources en direct sont temporairement indisponibles et ne fabrique aucune réponse factuelle.",
         attempted: true,
