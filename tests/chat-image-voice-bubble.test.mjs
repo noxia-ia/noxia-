@@ -15,7 +15,7 @@ assert.equal(parseImageIntent("fais une photo réaliste d'un lion").style, "real
 for (const t of ["Comment générer une image avec toi ?", "Décris l'image que j'ai envoyée", "Explique-moi ce qu'est une illustration", "Fais-moi un résumé de ce texte", "Écris un script pour générer des images", "bonjour", "Quelle est la capitale du Togo ?"])
   assert.equal(parseImageIntent(t), null, `ne doit pas être reconnu : ${t}`);
 // Câblage : l'action du chat crée l'image directement, libère la réservation en cas d'échec, et le chat affiche l'image (route privée uniquement).
-const act = read("src/app/dashboard/agents/actions.ts");
+const act = read("src/app/dashboard/chat-actions.ts");
 assert.match(act, /parseImageIntent\(text\)/); assert.match(act, /generateChatImage\(/); assert.match(act, /releaseWindow\(\);\s*return err\(img\.message/);
 assert.match(read("src/components/chat/MessageContent.tsx"), /\\\/api\\\/media\\\/image\\\?path=/);
 assert.match(read("src/components/chat/HomeChat.tsx"), /<MessageContent text=\{m\.content\} \/>/);
