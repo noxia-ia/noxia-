@@ -16,7 +16,7 @@ type R2BucketLike = {
 };
 
 export function getGladysMediaBucket(): R2BucketLike {
-  return getCloudflareContext().env.GLADYS_MEDIA as unknown as R2BucketLike;
+  return (getCloudflareContext().env as unknown as { GLADYS_MEDIA: R2BucketLike }).GLADYS_MEDIA;
 }
 
 // Tous les médias générés sont privés dans R2. Les routes applicatives contrôlent la session
