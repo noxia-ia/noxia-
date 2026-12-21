@@ -52,7 +52,9 @@ export class GroqAgent implements AgentProvider {
     if (!response || typeof response !== "object") throw new ProviderError("RESULT_INVALID", "groq_shape");
     if (response.error) throw new ProviderError("PROVIDER_UNAVAILABLE", "groq_error_in_body");
 
-    const reply = response.choices?.[0]?.message?.content;
+    const choice = response.choices?.[0];
+    if (choice?.finish_reason === "length") throw new ProviderError("RESULT_INVALID", "groq_truncated");
+    const reply = choice?.message?.content;
     if (typeof reply !== "string" || !reply.trim() || reply.length > MAX_REPLY_CHARS) {
       throw new ProviderError("RESULT_INVALID", "groq_empty_or_huge");
     }
