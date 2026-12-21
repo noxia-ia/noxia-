@@ -23,6 +23,7 @@ export class ModelScopeImage implements ImageProvider {
   constructor(private readonly apiKey: string, private readonly model: string) {}
 
   async generate(req: ImageRequest, opts?: { signal?: AbortSignal; userId?: string; generationId?: string }): Promise<ImageJob> {
+    if (req.count !== 1) throw new ProviderError("PROVIDER_UNAVAILABLE", "modelscope_single_image_only");
     if (!this.apiKey.trim() || !this.model.trim()) throw new ProviderError("PROVIDER_MISCONFIGURED", "modelscope_config");
     if (!opts?.userId || !opts.generationId) throw new ProviderError("PROVIDER_MISCONFIGURED", "modelscope_no_context");
     if (!getStorageProvider()) throw new ProviderError("PROVIDER_MISCONFIGURED", "modelscope_no_storage");
