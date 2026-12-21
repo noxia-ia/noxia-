@@ -172,6 +172,18 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
   } catch (error) {
     const reason = error instanceof Error && error.name === "AbortError" ? "TIMEOUT" : "NETWORK";
     console.warn("GLADYS_WEB_SEARCH_FAILED", { reason });
+    try {
+      const backupController = new AbortController();
+      const backupTimer = setTimeout(() => backupController.abort(), 8_000);
+      try {
+        const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), backupController.signal);
+        if (backup) return { context: backup, attempted: true };
+      } finally {
+        clearTimeout(backupTimer);
+      }
+    } catch {
+      console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo", reason });
+    }
     return {
       context: "La recherche web est momentanément indisponible (" + reason + "). Ne prétends pas avoir vérifié l'information en direct et n'invente aucune donnée.",
       attempted: true,
