@@ -21,7 +21,7 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 9_000);
-  const socialRequest = /\\b(réseaux sociaux|tendances? sur|sur x|sur twitter|sur youtube|sur instagram|sur tiktok|publications? récentes|posts? récents)\\b/i.test(message);
+  const socialRequest = /\b(réseaux sociaux|tendances? sur|sur x|sur twitter|sur youtube|sur instagram|sur tiktok|publications? récentes|posts? récents)\b/i.test(message);
   try {
     const headers = new Headers();
     headers.set("Content-Type", "application/json");
