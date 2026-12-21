@@ -1458,3 +1458,19 @@ html.gladys-theme-dark .nx-welcome-gemini .nx-welcome-tip p{color:#e1dced}
 .gladys-legal-note a{color:#7652c5;font-size:12px;font-weight:800}
 .gladys-legal-disclaimer{margin-top:22px;color:#9891a4;font-size:10px;line-height:1.7}
 @media(max-width:600px){.gladys-legal-page{padding:26px 17px 60px}.gladys-legal-back{margin-bottom:22px}.gladys-legal-heading{padding:26px 0}.gladys-legal-toc{padding:17px}.gladys-legal-toc>div{grid-template-columns:1fr;gap:8px}.gladys-legal-content section{padding:23px 0}.gladys-legal-content h2{font-size:17px}}
+
+
+/* GLADYS chat — lisibilité des réponses et liens sur mobile */
+.nx-bubble{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.nx-msg.is-bot .nx-bubble{font-size:clamp(14px,3.8vw,16px);line-height:1.7}
+.nx-markdown{min-width:0;width:100%;overflow-wrap:anywhere;word-break:normal}
+.nx-markdown p{margin-block:0.65em}
+.nx-markdown a{overflow-wrap:anywhere;word-break:break-word}
+.nx-markdown ul,.nx-markdown ol{padding-inline-start:1.5rem}
+.nx-markdown li{padding-inline-start:.15rem}
+.nx-markdown pre{max-width:100%;white-space:pre;overscroll-behavior-x:contain}
+@media(max-width:640px){
+  .nx-thread{gap:14px}
+  .nx-msg.is-bot .nx-bubble{font-size:15px;line-height:1.65}
+  .nx-markdown{font-size:15px}
+}
