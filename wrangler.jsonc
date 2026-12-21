@@ -8,7 +8,9 @@
   "vars": {
     "CHAT_ATTACHMENTS_ENABLED": "true",
     "AGENT_PROVIDER": "groq",
-    "AGENT_PROVIDER_SECONDARY": "gemini"
+    "AGENT_PROVIDER_SECONDARY": "gemini",
+    "IMAGE_PROVIDER": "pollinations",
+    "STORAGE_PROVIDER": "supabase-storage"
   },
   "assets": {
     "directory": ".open-next/assets",
