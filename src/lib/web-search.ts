@@ -4,7 +4,7 @@ const TAVILY_ENDPOINT = "https://api.tavily.com/search";
 const MAX_RESULTS = 6;
 const MAX_CONTENT_CHARS = 2_000;
 
-const SPORTS_TERMS = /\b(football|soccer|matchs?|score|résultat|calendrier|événements?|rencontres?|fixtures|classement|championnat|ligue|coupe|real madrid|barcelone|manchester|chelsea|liverpool|psg|arsenal|bayern|juventus|can|caf|fifa)\b/i;
+const SPORTS_TERMS = /\\b(football|soccer|matchs?|score|résultat|calendrier|événements?|rencontres?|fixtures|classement|championnat|ligue|coupe|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|real madrid|barcelone|manchester|chelsea|liverpool|psg|arsenal|bayern|juventus|can|caf|fifa)\\b/i;
 const FIXTURE_TERMS = /\b(calendrier|événements?|programme|fixtures|schedule|rencontres?|matchs? (?:du jour|aujourd'hui|de demain|ce soir))\b/i;
 const SOCIAL_TERMS = /\b(réseaux sociaux|tendances?(?: du jour| en ligne| sur)?|buzz|viral|virales?|sur x|sur twitter|sur youtube|sur instagram|sur tiktok|publications?|posts?|tweets?|threads?)\b/i;
 
@@ -13,7 +13,7 @@ export function shouldSearchWeb(message: string): boolean {
   if (q.length < 8) return false;
   if (/^(salut|bonjour|bonsoir|coucou|merci|ok|d'accord|ça va)[!.? ]*$/i.test(q)) return false;
   if (/\b(écris|rédige|compose|invente|imagine|poème|chanson|histoire|traduis|reformule|corrige|résume ce texte)\b/i.test(q)) return false;
-  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|buzz|viral|score|résultat|match|football|soccer|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
+  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|buzz|viral|score|résultat|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
 }
 
 type TavilyResult = { title?: unknown; url?: unknown; content?: unknown; published_date?: unknown };
@@ -30,9 +30,10 @@ function todayInLome(): string {
 
 function buildSearchQuery(message: string, sports: boolean, fixtures: boolean): string {
   if (!sports) return message.slice(0, 1_000);
-  const date = todayInLome();
-  if (fixtures) return message.slice(0, 700) + " football masculin calendrier des matchs et horaires du " + date + " sources officielles";
-  return message.slice(0, 700) + " résultats scores récents dates compétitions sources officielles au " + date;
+  const explicitDate = /\\b(?:\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|(?:le|du|pour le|pour|au)\\s+\\d{1,2}\\s+(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)(?:\\s+\\d{4})?)\\b/i.test(message);
+  const date = explicitDate ? "la date demandée dans la question" : todayInLome();
+  if (fixtures) return message.slice(0, 700) + " football calendrier des matchs et horaires pour " + date + " sources officielles";
+  return message.slice(0, 700) + " résultats scores récents dates compétitions sources officielles au " + todayInLome();
 }
 
 function decodeHtml(value: string): string {
