@@ -10,6 +10,8 @@ import { GroqAgent } from "@/lib/ai/providers/agents/groq";
 import { GeminiAgent } from "@/lib/ai/providers/agents/gemini";
 import { HuggingFaceImage } from "@/lib/ai/providers/image/huggingface";
 import { PollinationsImage } from "@/lib/ai/providers/image/pollinations";
+import { PollinationsClassicImage } from "@/lib/ai/providers/image/pollinations-classic";
+import { ModelScopeImage } from "@/lib/ai/providers/image/modelscope";
 import { FalVideo } from "@/lib/ai/providers/video/fal";
 import { ElevenLabsASMR } from "@/lib/ai/providers/asmr/elevenlabs";
 import { ElevenLabsMusic } from "@/lib/ai/providers/music/elevenlabs";
@@ -68,6 +70,17 @@ export function registerAll(register: Register): void {
   register("image", {
     config: { id: "cloudflare", name: "Cloudflare Workers AI", module: "image", enabled: true, model: "@cf/black-forest-labs/flux-1-schnell", maxRetries: 1, supportsAsync: false, supportsPolling: false, apiKeyEnv: "CLOUDFLARE_API_TOKEN", userSelectable: false, requiresStorage: true },
     create: ctx => new CloudflareImage(ctx.apiKey!, cloudflareAccountId(), ctx.model),
+  });
+  // ModelScope — IMAGE (Qwen Image). Les quotas gratuits et Magicubes varient selon le compte et le modèle.
+  // L'utilisateur active ce fournisseur en ajoutant MODELSCOPE_API_KEY ; aucun appel n'est fait pour vérifier la clé.
+  register("image", {
+    config: { id: "modelscope", name: "ModelScope Qwen Image", module: "image", enabled: true, model: "Qwen/Qwen-Image-2.1-Turbo", maxRetries: 0, timeoutMs: 120_000, supportsAsync: false, supportsPolling: false, apiKeyEnv: "MODELSCOPE_API_KEY", userSelectable: false, requiresStorage: true },
+    create: ctx => new ModelScopeImage(ctx.apiKey!, ctx.model),
+  });
+  // Pollinations Classic — endpoint anonyme sans clé, sans compte et sans paiement ; limite documentée : 1 image / 45 s / IP.
+  register("image", {
+    config: { id: "pollinations-classic", name: "Pollinations Classic (Sana, gratuit)", module: "image", enabled: true, model: "sana", maxRetries: 0, timeoutMs: 45_000, supportsAsync: false, supportsPolling: false, userSelectable: false, requiresStorage: true },
+    create: () => new PollinationsClassicImage(),
   });
   // Pollinations — IMAGE (FLUX par défaut ; modèle surchargeable par POLLINATIONS_MODEL_IMAGE, modèle « anime » par POLLINATIONS_MODEL_IMAGE_ANIME). Même clé que la vidéo : POLLINATIONS_API_KEY.
   // Réponse en octets : `requiresStorage`. Utilisé seulement si IMAGE_PROVIDER (ou _SECONDARY / _FALLBACK) vaut « pollinations ». Délai de 24 s : en dessous de la limite des fonctions Netlify.
