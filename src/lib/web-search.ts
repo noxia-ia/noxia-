@@ -30,7 +30,7 @@ function todayInLome(): string {
 
 function buildSearchQuery(message: string, sports: boolean, fixtures: boolean): string {
   if (!sports) return message.slice(0, 1_000);
-  const explicitDate = /\\b(?:\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|(?:le|du|pour le|pour|au)\\s+\\d{1,2}\\s+(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)(?:\\s+\\d{4})?)\\b/i.test(message);
+  const explicitDate = /\\b(?:\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|(?:(?:le|du|pour le|pour|au)\\s+)?\\d{1,2}\\s+(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)(?:\\s+\\d{4})?)\\b/i.test(message);
   const date = explicitDate ? "la date demandée dans la question" : todayInLome();
   if (fixtures) return message.slice(0, 700) + " football calendrier des matchs et horaires pour " + date + " sources officielles";
   return message.slice(0, 700) + " résultats scores récents dates compétitions sources officielles au " + todayInLome();
