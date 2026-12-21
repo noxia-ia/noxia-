@@ -22,9 +22,12 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 9_000);
   try {
+    const headers = new Headers();
+    headers.set("Content-Type", "application/json");
+    headers.set("Authorization", "Bearer " + apiKey);
     const response = await fetch(TAVILY_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },
+      headers,
       body: JSON.stringify({
         query: message.slice(0, 1_000),
         search_depth: "basic",
