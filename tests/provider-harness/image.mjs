@@ -77,7 +77,7 @@ assert.deepEqual([...f.bytes], [...FX.PNG]);
 assert.equal(S.rows.length, 1); const row = S.rows[0];
 assert.deepEqual([row.user_id, row.generation_id, row.storage_provider, row.path, row.mime_type, row.bytes], [UID, GID, "supabase-storage", fp, "image/png", FX.PNG.length]);
 const asset = r.value.result.images[0];
-assert.equal(asset.storedUrl, `https://proj.supabase.co/storage/v1/object/public/dracula-images/${fp}`); assert.equal(asset.url, asset.storedUrl);
+assert.equal(asset.storedUrl, `/api/media/image?path=${encodeURIComponent(fp)}`); assert.equal(asset.url, asset.storedUrl);
 assert.deepEqual([asset.mimeType, asset.width, asset.height], ["image/png", 64, 48]); assert.ok(!JSON.stringify(r.value).includes("data:"), "aucune data: URL");
 assert.ok(parseImageResult(r.value.result, 1), "le résultat passe parseImageResult (URL HTTPS)");
 ok("B2. stockage : bucket dracula-images, chemin <userId>/<generationId>/<uuid>.png, upsert interdit, octets identiques, ligne stored_assets, storedUrl HTTPS, dimensions RÉELLES, aucune data: URL");
