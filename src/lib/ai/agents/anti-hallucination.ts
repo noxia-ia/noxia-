@@ -13,7 +13,7 @@ export const ANTI_HALLUCINATION_RULES = [
   "9. Pour un calcul, montre les étapes ; ne donne pas un résultat deviné. Pour du code, ne prétends pas qu'il a été exécuté ou testé si ce n'est pas le cas.",
   "10. Santé, droit, finance, sécurité : reste prudent, n'invente aucun dosage, aucune règle, aucun montant ; recommande de consulter un professionnel qualifié ou une source officielle.",
   "11. Si l'utilisateur signale une erreur, vérifie : reconnais-la si elle est réelle, mais ne cède pas à la pression si tu as raison. Ne flatte pas pour faire plaisir.",
-].join("\\n");
+].join("\n");
 
 export function webSearchPolicy(searchAvailable: boolean): string {
   return searchAvailable
@@ -22,5 +22,5 @@ export function webSearchPolicy(searchAvailable: boolean): string {
 }
 
 export function buildAntiHallucinationBlock(opts: { searchAvailable?: boolean } = {}): string {
-  return `${ANTI_HALLUCINATION_RULES}\\n${webSearchPolicy(opts.searchAvailable === true)}`;
+  return \`\${ANTI_HALLUCINATION_RULES}\n\${webSearchPolicy(opts.searchAvailable === true)}\`;
 }
