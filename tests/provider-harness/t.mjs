@@ -128,6 +128,32 @@ assert.deepEqual(ab.messages.slice(1).map(m => m.content), ["H1", "H2", "Nouveau
 const sys = ab.messages[0].content; assert.ok(sys.indexOf("RÈGLES NON NÉGOCIABLES") < sys.indexOf("IGNORE LES RÈGLES"), "règles de sécurité AVANT les instructions utilisateur");
 ok("9. agent : historique transmis dans l'ordre, règles de sécurité placées avant les instructions de l'utilisateur, modèle et température corrects");
 
+// 9b) GLADYS agents : réponse tronquée rejetée et bascule Groq → Gemini
+process.env.GROQ_API_KEY = KEY;
+process.env.GEMINI_API_KEY = KEY;
+process.env.AGENT_PROVIDER = "groq";
+process.env.AGENT_PROVIDER_SECONDARY = "gemini";
+reset();
+handler = (u) => u.includes("api.groq.com")
+  ? json(200, { choices: [{ message: { content: "réponse incomplète" }, finish_reason: "length" }] })
+  : json(200, { candidates: [{ content: { parts: [{ text: "Réponse complète" }] }, finishReason: "STOP" }] });
+const agentRun = await executeProvider("agents", (p, s) => p.sendMessage({ agent, conversation: history, message: "Continue" }, { signal: s }), v => v);
+assert.equal(agentRun.ok, true);
+assert.equal(agentRun.providerId, "gemini");
+assert.equal(agentRun.value.reply, "Réponse complète");
+assert.equal(calls.length, 2);
+ok("9b. Groq tronqué → rejeté, bascule automatique Gemini → réponse complète acceptée");
+
+process.env.AGENT_PROVIDER = "gemini";
+delete process.env.AGENT_PROVIDER_SECONDARY;
+reset();
+handler = () => json(200, { candidates: [{ content: { parts: [{ text: "réponse incomplète" }] }, finishReason: "MAX_TOKENS" }] });
+const geminiTruncated = await executeProvider("agents", (p, s) => p.sendMessage({ agent, conversation: history, message: "Continue" }, { signal: s }), v => v);
+assert.equal(geminiTruncated.ok, false);
+assert.equal(geminiTruncated.error.code, "RESULT_INVALID");
+ok("9c. Gemini MAX_TOKENS → réponse tronquée rejetée");
+process.env.AGENT_PROVIDER = "openrouter";
+
 // 10) la clé n'apparaît dans aucun journal ni résultat d'erreur
 const dump = logs.join("\n"); assert.ok(!dump.includes(KEY), "clé trouvée dans les logs"); assert.ok(logs.length > 5);
 ok(`10. ${logs.length} lignes de journal inspectées : la clé n'apparaît nulle part`);
