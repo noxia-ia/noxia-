@@ -17,6 +17,7 @@ export class PollinationsClassicImage implements ImageProvider {
   readonly id = "pollinations-classic";
 
   async generate(req: ImageRequest, opts?: { signal?: AbortSignal; userId?: string; generationId?: string }): Promise<ImageJob> {
+    if (req.count !== 1) throw new ProviderError("PROVIDER_UNAVAILABLE", "pollinations_classic_single_image_only");
     if (!opts?.userId || !opts.generationId) throw new ProviderError("PROVIDER_MISCONFIGURED", "pollinations_classic_no_context");
     if (!getStorageProvider()) throw new ProviderError("PROVIDER_MISCONFIGURED", "pollinations_classic_no_storage");
     const shots = await Promise.all(Array.from({ length: req.count }, () => this.render(req, opts.signal)));
