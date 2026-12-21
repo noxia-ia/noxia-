@@ -41,6 +41,9 @@ jobs:
       - name: TypeScript check
         run: npm run typecheck
 
+      - name: Provider reliability tests (offline)
+        run: npm run test:providers
+
       - name: Responsive contract
         run: node tests/responsive-contract.test.mjs
 
