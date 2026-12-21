@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { downloadValidated } from "./download";
 import { ALLOWED_MIME_EXT, MAX_BYTES, RETENTION_DAYS, kindOf, matchesMagic } from "./policy";
 import { SupabaseStorage } from "./supabase-storage";
+import { R2Storage } from "./r2-storage";
 
 // Stockage permanent des octets côté serveur. Les images ont une URL publique permanente ; les vidéos sont privées et exposées via une route authentifiée qui délivre une URL signée courte.
 // Deux entrées : persistAsset() (le fournisseur renvoie une URL temporaire → téléchargement validé) et persistBytes() (le fournisseur renvoie des octets).
@@ -16,7 +17,7 @@ export interface StorageProvider {
   put(input: { path: string; bytes: Uint8Array; mimeType: string }): Promise<{ storedUrl: string }>;
   remove(path: string): Promise<void>;
 }
-const registry = new Map<string, () => StorageProvider>([["supabase-storage", () => new SupabaseStorage()]]); // images + vidéos (vidéos en bucket privé)
+const registry = new Map<string, () => StorageProvider>([["supabase-storage", () => new SupabaseStorage()], ["r2", () => new R2Storage()]]); // R2 privé via binding Cloudflare, Supabase conservé en compatibilité
 export function getStorageProvider(): StorageProvider | null {
   const id = process.env.STORAGE_PROVIDER?.trim();
   const factory = id ? registry.get(id) : undefined;
