@@ -205,7 +205,7 @@ ok("J2. finalisation : débit demandé = coût serveur, une fois, avec le résul
 const logDump = logs.join("\n"); assert.ok(!logDump.includes(KEY) && !logDump.includes(SVC) && !logDump.includes("tropical") && !logDump.includes("SECRET_DETAIL") && logs.length > 10);
 ok(`K1. ${logs.length} lignes de journal inspectées : ni la clé, ni la clé serveur Supabase, ni le prompt, ni un corps d'erreur`);
 const ROOT = path.resolve(import.meta.dirname, "../.."); const walk = (dir, out = []) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { if (e.name === "node_modules" || e.name === ".next") continue; const p = path.join(dir, e.name); e.isDirectory() ? walk(p, out) : out.push(p); } return out; };
-const files = [...walk(path.join(ROOT, "src")), ...walk(path.join(ROOT, "supabase")), ...walk(path.join(ROOT, "docs")), path.join(ROOT, ".env.example")];
+const files = [...walk(path.join(ROOT, "src")), ...walk(path.join(ROOT, "supabase")), ...walk(path.join(ROOT, "docs")), path.join(ROOT, ".dev.vars.example")];
 const text = f => fs.readFileSync(f, "utf8");
 assert.deepEqual(files.filter(f => /NEXT_PUBLIC_(HF|HUGGING|OPENROUTER)/.test(text(f))), [], "aucune variable NEXT_PUBLIC_ sensible");
 assert.deepEqual(files.filter(f => /\bhf_[A-Za-z0-9]{20,}/.test(text(f))), [], "aucun jeton Hugging Face en dur");
