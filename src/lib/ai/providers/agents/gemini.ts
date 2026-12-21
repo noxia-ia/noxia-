@@ -47,6 +47,7 @@ export class GeminiAgent implements AgentProvider {
     if (!response || typeof response !== "object") throw new ProviderError("RESULT_INVALID", "gemini_shape");
     if (response.promptFeedback?.blockReason) throw new ProviderError("CONTENT_BLOCKED", "gemini_prompt_blocked");
     const candidate = response.candidates?.[0];
+    if (candidate?.finishReason === "MAX_TOKENS") throw new ProviderError("RESULT_INVALID", "gemini_truncated");
     const reply = candidate?.content?.parts
       ?.map(part => typeof part.text === "string" ? part.text : "")
       .join("")
