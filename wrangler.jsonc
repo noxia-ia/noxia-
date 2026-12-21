@@ -7,7 +7,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "fetch_redirect_error"],
   "vars": {
     "CHAT_ATTACHMENTS_ENABLED": "true",
-    "AGENT_PROVIDER": "groq"
+    "AGENT_PROVIDER": "groq",
+    "AGENT_PROVIDER_SECONDARY": "gemini"
   },
   "assets": {
     "directory": ".open-next/assets",
