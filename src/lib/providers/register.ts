@@ -7,6 +7,7 @@ import { OpenRouterCode } from "@/lib/ai/providers/code/openrouter";
 import { CloudflareCode } from "@/lib/ai/providers/code/cloudflare";
 import { OpenRouterAgent } from "@/lib/ai/providers/agents/openrouter";
 import { GroqAgent } from "@/lib/ai/providers/agents/groq";
+import { GeminiAgent } from "@/lib/ai/providers/agents/gemini";
 import { HuggingFaceImage } from "@/lib/ai/providers/image/huggingface";
 import { PollinationsImage } from "@/lib/ai/providers/image/pollinations";
 import { FalVideo } from "@/lib/ai/providers/video/fal";
@@ -47,6 +48,10 @@ export function registerAll(register: Register): void {
   register("agents", {
     config: { id: "groq", name: "Groq (Free Plan)", module: "agents", enabled: true, model: "openai/gpt-oss-20b", maxRetries: 2, timeoutMs: 45_000, supportsAsync: false, supportsPolling: false, apiKeyEnv: "GROQ_API_KEY", userSelectable: false },
     create: ctx => new GroqAgent(ctx.apiKey!),
+  });
+  register("agents", {
+    config: { id: "gemini", name: "Google Gemini", module: "agents", enabled: true, model: "gemini-2.5-flash", maxRetries: 1, timeoutMs: 45_000, supportsAsync: false, supportsPolling: false, apiKeyEnv: "GEMINI_API_KEY", userSelectable: false },
+    create: ctx => new GeminiAgent(ctx.apiKey!, ctx.model),
   });
   register("agents", {
     config: { id: "openrouter", name: "OpenRouter", module: "agents", enabled: true, model: "", modelEnv: "OPENROUTER_MODEL_AGENT", maxRetries: 1, supportsAsync: false, supportsPolling: false, apiKeyEnv: "OPENROUTER_API_KEY", userSelectable: false },
