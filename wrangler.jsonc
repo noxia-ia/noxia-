@@ -10,7 +10,7 @@
     "AGENT_PROVIDER": "groq",
     "AGENT_PROVIDER_SECONDARY": "gemini",
     "IMAGE_PROVIDER": "pollinations",
-    "STORAGE_PROVIDER": "supabase-storage"
+    "STORAGE_PROVIDER": "r2"
   },
   "assets": {
     "directory": ".open-next/assets",
