@@ -19,6 +19,7 @@ import { processAiGeneratedFiles } from "@/lib/attachments/process-ai-files";
 import { parseImageIntent } from "@/lib/chat-image-intent";
 import { generateChatImage } from "@/lib/chat-image";
 import type { ChatActionState } from "@/modules/chat/types";
+import { searchWebForChat } from "@/lib/web-search";
 
 const GLADYS_CHAT_CONFIG: AgentConfig = {
   name: "GLADYS",
@@ -132,6 +133,8 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
     attachmentContext = loaded.payload.archiveDigest ?? undefined;
   }
 
+  const webSearch = await searchWebForChat(text);
+
   const run = await executeProvider("agents", (provider, signal) => {
     if (images.length && !provider.supportsVision) throw new ProviderError("PROVIDER_UNAVAILABLE", "no_vision");
     return provider.sendMessage({
@@ -140,6 +143,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       message: text,
       images,
       attachmentContext,
+      context: webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted },
     }, { signal });
   }, validateReply, { generationId: assistantId });
 
