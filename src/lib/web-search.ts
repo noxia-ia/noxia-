@@ -4,7 +4,7 @@ const TAVILY_ENDPOINT = "https://api.tavily.com/search";
 const MAX_RESULTS = 6;
 const MAX_CONTENT_CHARS = 2_000;
 
-const SPORTS_TERMS = /\b(football|soccer|matchs?|score|résultat|calendrier|événements?|rencontres?|fixtures|classement|championnat|ligue|coupe|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|real madrid|barcelone|manchester|chelsea|liverpool|psg|arsenal|bayern|juventus|can|caf|fifa)\b/i;
+const SPORTS_TERMS = /\b(sport(?:if|ive|ifs|ives)?|football|soccer|matchs?|scores?|résultats?|calendriers?|événements?|rencontres?|fixtures|classements?|championnats?|ligues?|coupes?|tournois?|équipes?|joueurs?|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|real madrid|barcelone|manchester|chelsea|liverpool|psg|arsenal|bayern|juventus|can|caf|fifa)\b/i;
 const FIXTURE_TERMS = /\b(calendrier|événements?|programme|fixtures|schedule|rencontres?|matchs? (?:du jour|aujourd'hui|de demain|ce soir))\b/i;
 const SOCIAL_TERMS = /\b(réseaux sociaux|tendances?(?: du jour| en ligne| sur)?|buzz|viral|virales?|sur x|sur twitter|sur youtube|sur instagram|sur tiktok|publications?|posts?|tweets?|threads?)\b/i;
 
@@ -13,7 +13,7 @@ export function shouldSearchWeb(message: string): boolean {
   if (q.length < 8) return false;
   if (/^(salut|bonjour|bonsoir|coucou|merci|ok|d'accord|ça va)[!.? ]*$/i.test(q)) return false;
   if (/\b(écris|rédige|compose|invente|imagine|poème|chanson|histoire|traduis|reformule|corrige|résume ce texte)\b/i.test(q)) return false;
-  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|buzz|viral|score|résultat|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
+  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu.?est-ce que|c.?est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd.?hui|hier|demain|récent|derni|actualité|mondial|international|dans le monde|tendance|buzz|viral|score|résultat|sportif|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
 }
 
 type TavilyResult = { title?: unknown; url?: unknown; content?: unknown; published_date?: unknown };
@@ -136,13 +136,15 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
     if (!response.ok) {
       const reason = typeof data.error?.code === "string" ? data.error.code : "HTTP_" + response.status;
       console.warn("GLADYS_WEB_SEARCH_FAILED", { status: response.status, reason });
-      if (response.status === 429 || response.status >= 500) {
+      try {
+        const backupController = new AbortController();
+        const backupTimer = setTimeout(() => backupController.abort(), 8_000);
         try {
-          const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), controller.signal);
+          const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), backupController.signal);
           if (backup) return { context: backup, attempted: true };
-        } catch {
-          console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo" });
-        }
+        } finally { clearTimeout(backupTimer); }
+      } catch {
+        console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo", status: response.status });
       }
       return {
         context: "La recherche web n'a pas abouti (code " + reason + "). N'affirme pas avoir vérifié l'actualité. Dis clairement que les sources en direct sont temporairement indisponibles et ne fabrique aucune réponse factuelle.",
