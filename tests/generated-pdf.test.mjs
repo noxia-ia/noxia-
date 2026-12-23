@@ -13,6 +13,6 @@ assert.match(pdf, /Rapport de GLADYS/);
 assert.match(pdf, /Lomé, Togo/);
 assert.match(pdf, /Économie, français/);
 assert.match(pdf, /WinAnsiEncoding/);
-assert.match(pdf, /xref\\n/);
+assert.match(pdf, /xref/);
 assert.match(pdf, /%%EOF/);
 console.log("generated PDF: title, French accents, WinAnsi encoding and PDF structure OK");
