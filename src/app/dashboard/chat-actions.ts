@@ -102,7 +102,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
 
   const directImageIntent = parseImageIntent(text);
   const imageCorrection = /^(?:non|pas ça|pas cela|ce n'est pas|je voulais|j'ai demandé|j'avais demandé|plutôt|refais)/i.test(text)
-    && /\\b(image|logo|illustration|dessin|photo|portrait|visuel|affiche|avatar)\\b/i.test(text);
+    && /\b(image|logo|illustration|dessin|photo|portrait|visuel|affiche|avatar)\b/i.test(text);
   const previousImageIntent = imageCorrection
     ? [...history].reverse().filter(m => m.role === "user").map(m => parseImageIntent(m.content)).find(Boolean)
     : null;
@@ -112,7 +112,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       previousImageIntent?.prompt ? "Demande initiale : " + previousImageIntent.prompt : "",
       "Correction : " + text,
       "Crée exactement le type de visuel demandé dans la correction.",
-    ].filter(Boolean).join("\\n"),
+    ].filter(Boolean).join("\n"),
     style: previousImageIntent?.style ?? "illustration",
     ratio: previousImageIntent?.ratio ?? "1:1",
   } : null);
