@@ -117,7 +117,7 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
   const socialRequest = SOCIAL_TERMS.test(message);
   const currentDay = /\b(aujourd'hui|du jour|ce jour|en ce moment|maintenant|dernières? (?:heures|24 heures)|breaking)\b/i.test(message);
   const currentWeek = /\b(cette semaine|récent|dernières? (?:actualités|nouvelles|tendances)|actuellement|tendance|buzz|viral)\b/i.test(message);
-  const newsTopic = !sportsRequest && !socialRequest && /\b(aujourd'hui|actuel|actualité|récent|derni|tendance|buzz|viral|202[5-9])\b/i.test(message);
+  const newsTopic = !sportsRequest && !socialRequest && /\b(aujourd'hui|actuels?|actualités?|récent|derni|tendance|buzz|viral|202[5-9])\b/i.test(message);
 
   try {
     const headers = new Headers({ "Content-Type": "application/json", "X-Client-Name": "gladys-human-ai" });
