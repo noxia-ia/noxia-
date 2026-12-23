@@ -12,7 +12,7 @@ const DIRECT = new RegExp(`^\\s*${POLITE}${VERB}(?:[- ]moi| me)?\\s+(?:[^.!?\\n]
 const DRAW = new RegExp(`^\\s*${POLITE}(?:me |moi )?(?:dessine|dessiner|draw|paint|peins|peindre)(?:[- ]moi| me)?\\s+\\S{2,}`);
 const NOUN_FIRST = new RegExp(`^\\s*${POLITE}${NOUN}\\s+(?:de |d'|du |des |of |with |avec )`);
 const NOT_A_REQUEST = /\b(comment|pourquoi|explique|expliquer|how to|how do|how can|decris|decrire|analyse|analyser|que voit|what is in|code|script|api|prompt pour|exemple de prompt)\b/;
-const IMAGE_CORRECTION = /^(?:non|pas ça|pas cela|ce n\\x27est pas|je voulais|j\\x27ai demandé|j\\x27avais demandé|plutôt|refais).{0,140}\\b(?:image|logo|illustration|dessin|photo|portrait|visuel|affiche|avatar)\\b/i;
+const IMAGE_CORRECTION = /^(?:non|pas ça|pas cela|ce n'est pas|je voulais|j'ai demandé|j'avais demandé|plutôt|refais).{0,140}\b(?:image|logo|illustration|dessin|photo|portrait|visuel|affiche|avatar)\b/i;
 
 const STYLE_RULES: [RegExp, ImageStyle][] = [
   [/\b(anime|manga|chibi|ghibli|shonen|kawaii|boruto|naruto|sasuke|goku|luffy|one piece|dragon ball|demon slayer)\b/, "anime"],
