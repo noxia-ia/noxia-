@@ -104,14 +104,14 @@ export function buildSimplePdf(title: string, lines: string[], opts?: { fontSize
   const printable = [title, "", ...lines].flatMap((raw) => {
     const normalized = String(raw)
       .normalize("NFKD")
-      .replace(/\\p{M}/gu, "")
+      .replace(/\p{M}/gu, "")
       .replace(/œ/g, "oe").replace(/Œ/g, "OE")
       .replace(/æ/g, "ae").replace(/Æ/g, "AE")
       .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
       .replace(/[–—]/g, "-")
-      .replace(/[^\\x20-\\x7E]/g, "?");
+      .replace(/[^\x20-\x7E]/g, "?")
     if (!normalized) return [""];
-    const words = normalized.split(/\\s+/);
+    const words = normalized.split(/\s+/);
     const wrapped: string[] = [];
     let line = "";
     for (const word of words) {
