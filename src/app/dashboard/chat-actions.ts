@@ -100,9 +100,9 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
   const assistantId = admission.id;
   logEvent("generation_started", { module: "agents", generationId: assistantId });
 
-  const directImageIntent = parseImageIntent(text);
   const imageCorrection = /^(?:non|pas ça|pas cela|ce n'est pas|je voulais|j'ai demandé|j'avais demandé|plutôt|refais)/i.test(text)
     && /\b(image|logo|illustration|dessin|photo|portrait|visuel|affiche|avatar)\b/i.test(text);
+  const directImageIntent = imageCorrection ? null : parseImageIntent(text);
   const previousImageIntent = imageCorrection
     ? [...history].reverse().filter(m => m.role === "user").map(m => parseImageIntent(m.content)).find(Boolean)
     : null;
