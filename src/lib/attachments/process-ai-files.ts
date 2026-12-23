@@ -18,20 +18,26 @@ export async function processAiGeneratedFiles(
     | { index: number; ok: false; message: string }
   > = [];
 
-  // Limite de sécurité : 2 fichiers générés max par réponse
-  for (let i = 0; i < Math.min(requests.length, 2); i++) {
+  // Limite de sécurité : 2 fichiers générés max par réponse. Tous les blocs reçoivent
+  // néanmoins un résultat afin qu'aucun marqueur technique ne soit montré à l'utilisateur.
+  for (let i = 0; i < requests.length; i++) {
+    if (i >= 2) {
+      results.push({ index: i, ok: false, message: "La réponse contient trop de fichiers (2 maximum par message)." });
+      continue;
+    }
     const req = requests[i];
-    if (req.kind === "zip") {
-      const r = await generateAndStore(userId, "zip", req.name, { entries: req.entries });
-      if (r.ok) results.push({ index: i, ok: true, downloadPath: r.downloadPath, name: r.name });
-      else results.push({ index: i, ok: false, message: r.message });
-    } else {
-      const r = await generateAndStore(userId, "pdf", req.name, {
-        lines: req.lines,
-        title: req.title,
-      });
-      if (r.ok) results.push({ index: i, ok: true, downloadPath: r.downloadPath, name: r.name });
-      else results.push({ index: i, ok: false, message: r.message });
+    try {
+      if (req.kind === "zip") {
+        const r = await generateAndStore(userId, "zip", req.name, { entries: req.entries });
+        if (r.ok) results.push({ index: i, ok: true, downloadPath: r.downloadPath, name: r.name });
+        else results.push({ index: i, ok: false, message: r.message });
+      } else {
+        const r = await generateAndStore(userId, "pdf", req.name, { lines: req.lines, title: req.title });
+        if (r.ok) results.push({ index: i, ok: true, downloadPath: r.downloadPath, name: r.name });
+        else results.push({ index: i, ok: false, message: r.message });
+      }
+    } catch {
+      results.push({ index: i, ok: false, message: "Le service de stockage du fichier est temporairement indisponible." });
     }
   }
 
