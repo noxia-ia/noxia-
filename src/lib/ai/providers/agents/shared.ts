@@ -12,7 +12,7 @@ export const TEMPERATURE = { low: 0.2, medium: 0.7, high: 1.0 } as const;
 export const MAX_TOKENS = 2000;
 const MAX_HISTORY_CHARS = 60_000; // garde-fou : l'historique vient de la base (déjà borné), jamais du navigateur
 
-const FILE_REQUEST_TERMS = /\b(?:crée|créer|génère|générer|fais|faire|prépare|préparer|donne|fournis|fournir|exporte|exporter|télécharge|télécharger|convertis|convertir|produis|produire|mets|mettre).{0,90}\b(?:pdf|zip)\b|\b(?:pdf|zip).{0,90}\b(?:crée|génère|fais|prépare|télécharge|exporte|fournis)\b/i;
+const FILE_REQUEST_TERMS = /\b(?:crée|créer|génère|générer|fais|faire|prépare|préparer|donne|fournis|fournir|exporte|exporter|télécharge|télécharger|convertis|convertir|produis|produire|mets|mettre|veux|voudrais|souhaite|souhaiterais|envoie|envoyer|besoin de).{0,90}\b(?:pdf|zip)\b|\b(?:pdf|zip).{0,90}\b(?:crée|génère|fais|prépare|télécharge|exporte|fournis)\b/i;
 
 const FILE_OUTPUT_PROTOCOL = [
   "GÉNÉRATION DE FICHIERS TÉLÉCHARGEABLES :",
