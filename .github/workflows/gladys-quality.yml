@@ -2,9 +2,9 @@ name: GLADYS quality checks
 
 on:
   push:
-    branches: [main, feat/free-image-provider-rotation]
+    branches: [main, feat/free-image-provider-rotation, fix/gladys-chat-capabilities]
   pull_request:
-    branches: [main, fix/r2-media-storage]
+    branches: [main, fix/r2-media-storage, feat/free-image-provider-rotation]
 
 permissions:
   contents: read
@@ -49,6 +49,9 @@ jobs:
 
       - name: Private media and Cloudflare R2 contracts
         run: npm run test:storage && npm run test:media-security
+
+      - name: GLADYS file and local-time capabilities
+        run: npm run test:gladys-capabilities
 
       - name: Responsive contract
         run: node tests/responsive-contract.test.mjs
