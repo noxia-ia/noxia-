@@ -22,12 +22,15 @@ export const IMAGE_RESOLUTIONS: Record<string, { width: number; height: number }
 const QUALITY_CUES = "sharp focus, coherent composition, natural proportions, clean edges, consistent lighting, high detail";
 const PEOPLE_CUES = "anatomically correct, well-formed hands with five fingers, natural facial features, symmetrical eyes";
 const NO_TEXT_CUES = "no watermark, no logo, no random text or lettering";
+const LOGO_RE = /\\b(logo|logotype|brand mark|identite visuelle|embleme)\\b/i;
+const LOGO_CUES = "professional brand identity logo, one distinctive and memorable symbol, clean vector-like shapes, balanced proportions and negative space, crisp edges, simple scalable composition; reproduce only the exact brand name or words explicitly supplied by the user, with exact spelling; never invent taglines, secondary words, labels or decorative lettering; no product mockup, no watermark";
 const PEOPLE_RE = /\b(person|people|man|woman|girl|boy|child|portrait|face|hand|hands|couple|family|crowd|character|personne|homme|femme|fille|gar[cç]on|enfant|visage|main|mains|famille|personnage)\b/i;
 const WANTS_TEXT_RE = /\b(text|texte|title|titre|logo|slogan|caption|l[ée]gende|lettering|typography|typographie|words?|mots?|written|[ée]crit)\b|["«“][^"»”]{2,}["»”]/i;
 export function optimizeImagePrompt(prompt: string, maxLength = 2000): string {
   const base = prompt.trim();
   if (!base) return base;
-  const cues = [QUALITY_CUES, PEOPLE_RE.test(base) ? PEOPLE_CUES : "", WANTS_TEXT_RE.test(base) ? "" : NO_TEXT_CUES].filter(Boolean).join(", ");
+  const isLogo = LOGO_RE.test(base);
+  const cues = [QUALITY_CUES, PEOPLE_RE.test(base) ? PEOPLE_CUES : "", isLogo ? LOGO_CUES : WANTS_TEXT_RE.test(base) ? "" : NO_TEXT_CUES].filter(Boolean).join(", ");
   const room = Math.max(0, maxLength - cues.length - 2);
   return `${base.slice(0, room)}. ${cues}`.slice(0, maxLength);
 }
