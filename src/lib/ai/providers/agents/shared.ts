@@ -49,5 +49,7 @@ export function buildAgentMessages(req: AgentRequest): AgentChatMsg[] {
   if (req.attachmentContext) user += `\n\n<gladys_pieces_jointes>\n${req.attachmentContext}\n</gladys_pieces_jointes>`;
   const webSearch = typeof req.context?.webSearch === "string" ? req.context.webSearch.slice(0, 12_000) : "";
   if (webSearch) user += `\n\n<gladys_web_sources>\n${webSearch}\n</gladys_web_sources>`;
+  const localTimeContext = typeof req.context?.localTimeContext === "string" ? req.context.localTimeContext.slice(0, 500) : "";
+  if (localTimeContext) user += `\n\n<gladys_local_time>\n${localTimeContext}\n</gladys_local_time>`;
   return [{ role: "system", content: system }, ...kept, { role: "user", content: user }];
 }
