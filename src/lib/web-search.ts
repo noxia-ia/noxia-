@@ -8,6 +8,23 @@ const SPORTS_TERMS = /\b(sport(?:if|ive|ifs|ives)?|football|soccer|matchs?|score
 const FIXTURE_TERMS = /\b(calendrier|événements?|programme|fixtures|schedule|rencontres?|matchs? (?:du jour|aujourd'hui|de demain|ce soir))\b/i;
 const SOCIAL_TERMS = /\b(réseaux sociaux|tendances?(?: du jour| en ligne| sur)?|buzz|viral|virales?|sur x|sur twitter|sur youtube|sur instagram|sur tiktok|publications?|posts?|tweets?|threads?)\b/i;
 
+export function getLocalDateTimeContext(message: string): string | null {
+  const asksTime = /\b(quelle heure|heure actuelle|heure est-il|il est quelle heure|heure à lomé|heure au togo)\b/i.test(message);
+  const asksDate = /\b(date actuelle|quelle date|date d'aujourd'hui|on est quel jour|quel jour sommes-nous|date)\b/i.test(message);
+  if (!asksTime && !asksDate) return null;
+
+  const now = new Date();
+  const date = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Africa/Lome", weekday: "long", day: "numeric", month: "long", year: "numeric",
+  }).format(now);
+  const time = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Africa/Lome", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  }).format(now);
+  if (asksTime && asksDate) return "DONNÉES LOCALES EN TEMPS RÉEL : à Lomé (Togo, UTC+0), nous sommes le " + date + " et il est " + time + ". Utilise exactement ces valeurs et ne lance pas de recherche Web pour la date ou l'heure.";
+  if (asksTime) return "DONNÉE LOCALE EN TEMPS RÉEL : à Lomé (Togo, UTC+0), il est " + time + ". Utilise cette valeur exacte et ne lance pas de recherche Web pour l'heure.";
+  return "DATE LOCALE EN TEMPS RÉEL : à Lomé (Togo, UTC+0), nous sommes le " + date + ". Utilise cette date exacte.";
+}
+
 export function shouldSearchWeb(message: string): boolean {
   const q = message.trim();
   if (q.length < 8) return false;
@@ -87,6 +104,8 @@ async function searchDuckDuckGo(query: string, signal: AbortSignal): Promise<str
 }
 
 export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean }> {
+  const localDateTime = getLocalDateTimeContext(message);
+  if (localDateTime) return { context: localDateTime, attempted: false };
   if (!shouldSearchWeb(message)) return { context: null, attempted: false };
 
   const apiKey = process.env.TAVILY_API_KEY;
