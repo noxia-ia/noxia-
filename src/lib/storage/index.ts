@@ -4,8 +4,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { downloadValidated } from "./download";
 import { ALLOWED_MIME_EXT, MAX_BYTES, RETENTION_DAYS, kindOf, matchesMagic } from "./policy";
 import { SupabaseStorage } from "./supabase-storage";
+import { R2Storage } from "./r2-storage";
 
-// Stockage permanent des octets côté serveur. Les images ont une URL publique permanente ; les vidéos sont privées et exposées via une route authentifiée qui délivre une URL signée courte.
+// Stockage permanent des médias côté serveur. Les images, vidéos et audios sont privés et servis par des routes authentifiées après vérification de propriété.
 // Deux entrées : persistAsset() (le fournisseur renvoie une URL temporaire → téléchargement validé) et persistBytes() (le fournisseur renvoie des octets).
 // Chaîne : fichier temporaire du fournisseur → validation (HTTPS, hôte autorisé, SSRF, taille, type, octets) → téléchargement serveur
 //          → StorageProvider.put() → ligne `stored_assets` (suivi, expiration, suppression de compte) → `storedUrl`.
@@ -16,7 +17,7 @@ export interface StorageProvider {
   put(input: { path: string; bytes: Uint8Array; mimeType: string }): Promise<{ storedUrl: string }>;
   remove(path: string): Promise<void>;
 }
-const registry = new Map<string, () => StorageProvider>([["supabase-storage", () => new SupabaseStorage()]]); // images + vidéos (vidéos en bucket privé)
+const registry = new Map<string, () => StorageProvider>([["supabase-storage", () => new SupabaseStorage()], ["r2", () => new R2Storage()]]); // R2 privé via binding Cloudflare, Supabase conservé en compatibilité
 export function getStorageProvider(): StorageProvider | null {
   const id = process.env.STORAGE_PROVIDER?.trim();
   const factory = id ? registry.get(id) : undefined;
@@ -100,8 +101,9 @@ async function removeRows(rows: AssetRow[]): Promise<{ removed: number; failed: 
   const storage = getStorageProvider();
   let removed = 0, failed = 0;
   for (const r of rows) {
-    if (!storage || storage.id !== r.storage_provider) { failed++; continue; } // stockage absent ou différent : on ne supprime pas la ligne, la suppression sera retentée
-    try { await storage.remove(r.path); await createAdminClient().from("stored_assets").delete().eq("id", r.id); removed++; } catch { failed++; }
+    const provider = registry.get(r.storage_provider)?.();
+    if (!provider) { failed++; continue; } // fournisseur absent : ne jamais effacer la trace, la suppression sera retentée
+    try { await provider.remove(r.path); await createAdminClient().from("stored_assets").delete().eq("id", r.id); removed++; } catch { failed++; }
   }
   return { removed, failed };
 }

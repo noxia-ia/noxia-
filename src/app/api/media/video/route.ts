@@ -7,20 +7,15 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentSubscription } from "@/lib/subscription";
 import { canDownloadWithoutFilingram } from "@/lib/download-policy";
+import { getGladysMediaBucket } from "@/lib/storage/r2-storage";
 import { VIDEO_BUCKET, STORED_VIDEO_PATH_RE } from "@/lib/storage/policy";
 
 export const runtime = "nodejs";
-
 function ffmpegPath() { return process.env.FFMPEG_PATH?.trim() || "ffmpeg"; }
 
 async function runFfmpeg(input: string, output: string): Promise<void> {
   await new Promise<void>((resolve, reject) => {
-    const args = [
-      "-y", "-i", input,
-      "-vf", "drawtext=text='NOXIA AI - Filingram':fontcolor=white@0.58:fontsize=28:box=1:boxcolor=black@0.25:boxborderw=10:x=w-tw-24:y=h-th-24",
-      "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-      "-c:a", "copy", "-movflags", "+faststart", output,
-    ];
+    const args = ["-y", "-i", input, "-vf", "drawtext=text='GLADYS AI - Filingram':fontcolor=white@0.58:fontsize=28:box=1:boxcolor=black@0.25:boxborderw=10:x=w-tw-24:y=h-th-24", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "copy", "-movflags", "+faststart", output];
     const child = spawn(ffmpegPath(), args, { stdio: ["ignore", "ignore", "pipe"] });
     let stderr = "";
     child.stderr.on("data", b => { stderr += String(b).slice(-4000); });
@@ -28,12 +23,8 @@ async function runFfmpeg(input: string, output: string): Promise<void> {
     child.once("exit", code => code === 0 ? resolve() : reject(new Error(`ffmpeg:${code}:${stderr}`)));
   });
 }
+async function cleanup(...files: string[]) { await Promise.all(files.map(f => fs.rm(f, { force: true }).catch(() => undefined))); }
 
-async function cleanup(...files: string[]) {
-  await Promise.all(files.map(f => fs.rm(f, { force: true }).catch(() => undefined)));
-}
-
-// Lecture protégée. Le bucket reste privé. Les téléchargements vidéo Free doivent passer par Filingram.
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const pathValue = params.get("path") ?? "";
@@ -48,10 +39,17 @@ export async function GET(request: Request) {
   const db = createAdminClient();
   const { data: asset, error: assetError } = await db.from("stored_assets")
     .select("id,user_id,storage_provider,path,mime_type")
-    .eq("user_id", user.id).eq("storage_provider", "supabase-storage").eq("path", pathValue).maybeSingle();
+    .eq("user_id", user.id).eq("path", pathValue).maybeSingle();
   if (assetError || !asset || !String(asset.mime_type).startsWith("video/")) return new NextResponse("Not found", { status: 404 });
 
+  const fromR2 = asset.storage_provider === "r2";
+  if (!fromR2 && asset.storage_provider !== "supabase-storage") return new NextResponse("Not found", { status: 404 });
   if (!download) {
+    if (fromR2) {
+      const object = await getGladysMediaBucket().get(pathValue);
+      if (!object) return new NextResponse("Not found", { status: 404 });
+      return new Response(object.body, { headers: { "Content-Type": asset.mime_type, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+    }
     const { data, error } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(pathValue, 300);
     if (error || !data?.signedUrl) return new NextResponse("Unavailable", { status: 503 });
     return NextResponse.redirect(data.signedUrl, 302);
@@ -60,37 +58,38 @@ export async function GET(request: Request) {
   const sub = await getCurrentSubscription(supabase, user.id);
   const paid = canDownloadWithoutFilingram(sub);
   const wantsUnwatermarked = filingramParam === "0";
-  if (wantsUnwatermarked && !paid) {
-    return NextResponse.json({ code: "SUBSCRIPTION_REQUIRED", message: "Un téléchargement sans Filingram nécessite un abonnement NOXIA actif." }, { status: 402 });
-  }
-
-  // filingram=1 is the default for every Free download. Paid users may explicitly choose filingram=0.
+  if (wantsUnwatermarked && !paid) return NextResponse.json({ code: "SUBSCRIPTION_REQUIRED", message: "Un téléchargement sans Filingram nécessite un abonnement GLADYS actif." }, { status: 402 });
   const withFilingram = !wantsUnwatermarked;
+
   if (!withFilingram) {
+    if (fromR2) {
+      const object = await getGladysMediaBucket().get(pathValue);
+      if (!object) return new NextResponse("Not found", { status: 404 });
+      return new Response(object.body, { headers: { "Content-Type": asset.mime_type, "Content-Disposition": `attachment; filename="GLADYS-${asset.id}.mp4"`, "Cache-Control": "private, no-store" } });
+    }
     const { data, error } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(pathValue, 300, { download: true });
     if (error || !data?.signedUrl) return new NextResponse("Unavailable", { status: 503 });
     return NextResponse.redirect(data.signedUrl, 302);
   }
 
-  const workDir = path.join("/tmp", "noxia-downloads");
+  const workDir = path.join("/tmp", "gladys-downloads");
   const token = randomUUID();
   const input = path.join(workDir, `${token}.input.mp4`);
   const output = path.join(workDir, `${token}.filingram.mp4`);
   try {
     await fs.mkdir(workDir, { recursive: true });
-    const { data: blob, error: downloadError } = await db.storage.from(VIDEO_BUCKET).download(pathValue);
-    if (downloadError || !blob) return new NextResponse("Unavailable", { status: 503 });
-    await fs.writeFile(input, Buffer.from(await blob.arrayBuffer()));
+    if (fromR2) {
+      const object = await getGladysMediaBucket().get(pathValue);
+      if (!object) return new NextResponse("Not found", { status: 404 });
+      await fs.writeFile(input, Buffer.from(await new Response(object.body).arrayBuffer()));
+    } else {
+      const { data: blob, error: downloadError } = await db.storage.from(VIDEO_BUCKET).download(pathValue);
+      if (downloadError || !blob) return new NextResponse("Unavailable", { status: 503 });
+      await fs.writeFile(input, Buffer.from(await blob.arrayBuffer()));
+    }
     await runFfmpeg(input, output);
     const bytes = await fs.readFile(output);
-    return new NextResponse(bytes, {
-      status: 200,
-      headers: {
-        "Content-Type": "video/mp4",
-        "Content-Disposition": `attachment; filename="NOXIA-Filingram-${asset.id}.mp4"`,
-        "Cache-Control": "private, no-store",
-      },
-    });
+    return new NextResponse(bytes, { status: 200, headers: { "Content-Type": "video/mp4", "Content-Disposition": `attachment; filename="GLADYS-Filingram-${asset.id}.mp4"`, "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("Filingram video download failed", error instanceof Error ? error.message : "unknown");
     return NextResponse.json({ code: "FILINGRAM_UNAVAILABLE", message: "Le téléchargement avec Filingram est temporairement indisponible." }, { status: 503 });

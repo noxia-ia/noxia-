@@ -47,6 +47,9 @@ jobs:
       - name: Home chat image and voice contract
         run: npm run test:chat-image-voice-bubble
 
+      - name: Private media and Cloudflare R2 contracts
+        run: npm run test:storage && npm run test:media-security
+
       - name: Responsive contract
         run: node tests/responsive-contract.test.mjs
 

@@ -10,7 +10,22 @@
     "AGENT_PROVIDER": "groq",
     "AGENT_PROVIDER_SECONDARY": "gemini",
     "IMAGE_PROVIDER": "pollinations",
-    "STORAGE_PROVIDER": "supabase-storage"
+    "STORAGE_PROVIDER": "r2"
+  },
+  "previews": {
+    "vars": {
+      "CHAT_ATTACHMENTS_ENABLED": "true",
+      "AGENT_PROVIDER": "groq",
+      "AGENT_PROVIDER_SECONDARY": "gemini",
+      "IMAGE_PROVIDER": "pollinations",
+      "STORAGE_PROVIDER": "r2"
+    },
+    "r2_buckets": [
+      { "binding": "GLADYS_MEDIA", "bucket_name": "gladys-media-preview" }
+    ],
+    "images": {
+      "binding": "IMAGES"
+    }
   },
   "assets": {
     "directory": ".open-next/assets",
