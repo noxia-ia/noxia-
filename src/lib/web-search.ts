@@ -4,7 +4,7 @@ const TAVILY_ENDPOINT = "https://api.tavily.com/search";
 const MAX_RESULTS = 6;
 const MAX_CONTENT_CHARS = 2_000;
 
-const SPORTS_TERMS = /\b(football|soccer|matchs?|score|résultat|calendrier|événements?|rencontres?|fixtures|classement|championnat|ligue|coupe|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|real madrid|barcelone|manchester|chelsea|liverpool|psg|arsenal|bayern|juventus|can|caf|fifa)\b/i;
+const SPORTS_TERMS = /\b(football|soccer|sports?|sportif(?:s|ve|ves)?|matchs?|scores?|résultats?|calendrier|événements?|rencontres?|fixtures|classement|championnat|ligue|coupe|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|real madrid|barcelone|manchester|chelsea|liverpool|psg|arsenal|bayern|juventus|can|caf|fifa)\b/i;
 const FIXTURE_TERMS = /\b(calendrier|événements?|programme|fixtures|schedule|rencontres?|matchs? (?:du jour|aujourd'hui|de demain|ce soir))\b/i;
 const SOCIAL_TERMS = /\b(réseaux sociaux|tendances?(?: du jour| en ligne| sur)?|buzz|viral|virales?|sur x|sur twitter|sur youtube|sur instagram|sur tiktok|publications?|posts?|tweets?|threads?)\b/i;
 
