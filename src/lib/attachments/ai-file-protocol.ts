@@ -3,7 +3,7 @@
  *
  * Dans sa réponse, l'assistant peut inclure un bloc délimité :
  *
- * ```noxia-file
+ * ```gladys-file
  * kind: zip
  * name: mon-projet.zip
  * ---
@@ -18,7 +18,7 @@
  *
  * ou pour un PDF :
  *
- * ```noxia-file
+ * ```gladys-file
  * kind: pdf
  * name: rapport.pdf
  * title: Rapport d'analyse
@@ -27,7 +27,7 @@
  * Ligne 2...
  * ```
  *
- * Le backend parse ces blocs, génère le fichier, le stocke dans Supabase Storage,
+ * Le backend parse ces blocs, génère le fichier, le stocke dans le stockage privé configuré,
  * et remplace le bloc par un lien de téléchargement sécurisé.
  */
 
@@ -48,7 +48,7 @@ export interface ParsedPdfRequest {
 
 export type ParsedFileRequest = ParsedZipRequest | ParsedPdfRequest;
 
-const BLOCK_RE = /```noxia-file\s*\n([\s\S]*?)```/gi;
+const BLOCK_RE = /```(?:gladys|noxia)-file\s*\n([\s\S]*?)```/gi;
 
 export function extractFileRequests(reply: string): { cleaned: string; requests: ParsedFileRequest[] } {
   const requests: ParsedFileRequest[] = [];
@@ -59,7 +59,7 @@ export function extractFileRequests(reply: string): { cleaned: string; requests:
     if (parsed) {
       requests.push(parsed);
       // Placeholder remplacé après génération côté serveur
-      return `\n[NOXIA_FILE_PENDING:${requests.length - 1}]\n`;
+      return `\n[GLADYS_FILE_PENDING:${requests.length - 1}]\n`;
     }
     return _full;
   });
@@ -150,7 +150,7 @@ export function injectDownloadLinks(
 ): string {
   let out = text;
   for (const r of results) {
-    const token = `[NOXIA_FILE_PENDING:${r.index}]`;
+    const token = `[GLADYS_FILE_PENDING:${r.index}]`;
     if (r.ok) {
       out = out.replace(
         token,

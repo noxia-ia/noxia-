@@ -44,6 +44,9 @@ jobs:
       - name: Provider reliability tests (offline)
         run: npm run test:providers
 
+      - name: Chat capabilities and downloadable-file contracts
+        run: npm run test:chat-capabilities
+
       - name: Home chat image and voice contract
         run: npm run test:chat-image-voice-bubble
 

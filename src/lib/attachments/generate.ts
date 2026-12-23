@@ -101,10 +101,30 @@ export function buildSimplePdf(title: string, lines: string[], opts?: { fontSize
   const lineHeight = fontSize * 1.35;
   const maxLinesPerPage = Math.floor((pageHeight - 2 * margin) / lineHeight);
 
+  const printable = [title, "", ...lines].flatMap((raw) => {
+    const normalized = String(raw)
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .replace(/œ/g, "oe").replace(/Œ/g, "OE")
+      .replace(/æ/g, "ae").replace(/Æ/g, "AE")
+      .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/[–—]/g, "-")
+      .replace(/[^\x20-\x7E]/g, "?")
+    if (!normalized) return [""];
+    const words = normalized.split(/\s+/);
+    const wrapped: string[] = [];
+    let line = "";
+    for (const word of words) {
+      if (!line) line = word.slice(0, 82);
+      else if ((line + " " + word).length <= 82) line += " " + word;
+      else { wrapped.push(line); line = word.slice(0, 82); }
+    }
+    if (line) wrapped.push(line);
+    return wrapped;
+  });
   const pages: string[][] = [];
   let current: string[] = [];
-  for (const raw of lines) {
-    const line = raw.slice(0, 200);
+  for (const line of printable) {
     if (current.length >= maxLinesPerPage) {
       pages.push(current);
       current = [];

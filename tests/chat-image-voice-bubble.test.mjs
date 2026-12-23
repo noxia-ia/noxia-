@@ -24,7 +24,7 @@ assert.match(read("src/components/chat/HomeChat.tsx"), /stripChatImages\(/);
 // 2) Voix : Deepgram Nova-3 (transcription) et Aura (synthèse) via Cloudflare.
 const voice = read("src/lib/ai/providers/voice/cloudflare-voice.ts");
 assert.match(voice, /deepgram\\\/nova-3/); assert.match(voice, /language=fr/); assert.match(voice, /alternatives\?\.\[0\]\?\.transcript/);
-assert.match(read("src/app/api/voice/transcribe/route.ts"), /controller\.signal, file\.type/);
+assert.match(read("src/app/api/voice/transcribe/route.ts"), /deepgramTranscribe\(deepgram\.apiKey, audioBytes, file\.type, controller\.signal\)/);
 assert.match(voice, /CLOUDFLARE_MODEL_TTS/);
 
 // 3) Bulle déplaçable : glisser, seuil de déplacement, mémorisation, clavier, bornes d'écran.
