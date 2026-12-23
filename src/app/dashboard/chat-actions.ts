@@ -143,7 +143,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       message: text,
       images,
       attachmentContext,
-      context: webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted },
+      context: { ...(webSearch.context ? { webSearch: webSearch.context } : {}), webSearchPerformed: webSearch.attempted, ...(webSearch.localTimeContext ? { localTimeContext: webSearch.localTimeContext } : {}) },
     }, { signal });
   }, validateReply, { generationId: assistantId });
 
@@ -158,7 +158,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
   await setChatMessageProvider(assistantId, run.providerId);
   let reply = run.value.status === "completed" ? run.value.reply : "";
   if (reply) {
-    try { reply = await processAiGeneratedFiles(user.id, reply); } catch { /* garde la réponse texte si le fichier ne peut pas être créé */ }
+    try { reply = await processAiGeneratedFiles(user.id, reply); } catch { reply = reply.replace(/```noxia-file[\s\S]*?```/gi, "⚠️ Le fichier n’a pas pu être généré. Réessaie dans un instant."); }
   }
   const done = await completeChatAssistantMessage(assistantId, reply, cost);
   await finishAttachments(user.id, attached, userMessageId, "chat_message_id");

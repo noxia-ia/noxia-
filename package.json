@@ -55,7 +55,12 @@
     "test:responsive": "node tests/responsive-contract.test.mjs",
     "test:ownership-isolation": "node tests/ownership-isolation-contract.test.mjs",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "test:generated-pdf": "node --experimental-strip-types --no-warnings tests/generated-pdf.test.mjs",
+    "test:web-search-local-time": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs tests/web-search-local-time.test.mjs",
+    "test:gladys-capabilities": "npm run test:generated-pdf && npm run test:web-search-local-time && npm run test:gladys-file-generation",
+    "test:gladys-file-generation": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs tests/gladys-file-generation-contract.test.mjs",
+    "cf:build": "opennextjs-cloudflare build"
   },
   "dependencies": {
     "@fal-ai/client": "^1.10.1",

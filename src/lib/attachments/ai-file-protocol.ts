@@ -27,7 +27,7 @@
  * Ligne 2...
  * ```
  *
- * Le backend parse ces blocs, génère le fichier, le stocke dans Supabase Storage,
+ * Le backend parse ces blocs, génère le fichier, le stocke dans le bucket privé Cloudflare R2,
  * et remplace le bloc par un lien de téléchargement sécurisé.
  */
 

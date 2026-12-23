@@ -4,16 +4,17 @@ const TAVILY_ENDPOINT = "https://api.tavily.com/search";
 const MAX_RESULTS = 6;
 const MAX_CONTENT_CHARS = 2_000;
 
-const SPORTS_TERMS = /\b(football|soccer|matchs?|score|résultat|calendrier|événements?|rencontres?|fixtures|classement|championnat|ligue|coupe|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|real madrid|barcelone|manchester|chelsea|liverpool|psg|arsenal|bayern|juventus|can|caf|fifa)\b/i;
+const SPORTS_TERMS = /\b(football|soccer|sports?|sportif(?:s|ve|ves)?|matchs?|scores?|résultats?|calendrier|événements?|rencontres?|fixtures|classement|championnat|ligue|coupe|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|real madrid|barcelone|manchester|chelsea|liverpool|psg|arsenal|bayern|juventus|can|caf|fifa)\b/i;
 const FIXTURE_TERMS = /\b(calendrier|événements?|programme|fixtures|schedule|rencontres?|matchs? (?:du jour|aujourd'hui|de demain|ce soir))\b/i;
 const SOCIAL_TERMS = /\b(réseaux sociaux|tendances?(?: du jour| en ligne| sur)?|buzz|viral|virales?|sur x|sur twitter|sur youtube|sur instagram|sur tiktok|publications?|posts?|tweets?|threads?)\b/i;
 
 export function shouldSearchWeb(message: string): boolean {
   const q = message.trim();
+  if (/\b(?:heure|date|quel jour|quelle journée)\b/i.test(q) && /(?:lomé|lome|togo)/i.test(q)) return false;
   if (q.length < 8) return false;
   if (/^(salut|bonjour|bonsoir|coucou|merci|ok|d'accord|ça va)[!.? ]*$/i.test(q)) return false;
   if (/\b(écris|rédige|compose|invente|imagine|poème|chanson|histoire|traduis|reformule|corrige|résume ce texte)\b/i.test(q)) return false;
-  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|buzz|viral|score|résultat|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
+  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualités?|tendance|buzz|viral|scores?|résultats?|sports?|sportif(?:s|ve|ves)?|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
 }
 
 type TavilyResult = { title?: unknown; url?: unknown; content?: unknown; published_date?: unknown };
@@ -86,7 +87,26 @@ async function searchDuckDuckGo(query: string, signal: AbortSignal): Promise<str
     : null;
 }
 
-export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean }> {
+export function formatLomeLocalTime(now: Date = new Date()): string {
+  const value = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Africa/Lome",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+    timeZoneName: "short",
+  }).format(now);
+  return "Heure et date locales vérifiées côté serveur pour Lomé (Africa/Lome) : " + value + ". Utilise cette valeur comme référence actuelle ; ne la remplace pas par une ancienne page Web.";
+}
+
+export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean; localTimeContext?: string }> {
+  if (/\b(?:heure|date|quel jour|quelle journée)\b/i.test(message) && /(?:lomé|lome|togo)/i.test(message)) {
+    return { context: null, attempted: false, localTimeContext: formatLomeLocalTime() };
+  }
   if (!shouldSearchWeb(message)) return { context: null, attempted: false };
 
   const apiKey = process.env.TAVILY_API_KEY;
@@ -97,7 +117,7 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
   const socialRequest = SOCIAL_TERMS.test(message);
   const currentDay = /\b(aujourd'hui|du jour|ce jour|en ce moment|maintenant|dernières? (?:heures|24 heures)|breaking)\b/i.test(message);
   const currentWeek = /\b(cette semaine|récent|dernières? (?:actualités|nouvelles|tendances)|actuellement|tendance|buzz|viral)\b/i.test(message);
-  const newsTopic = !sportsRequest && !socialRequest && /\b(aujourd'hui|actuel|actualité|récent|derni|tendance|buzz|viral|202[5-9])\b/i.test(message);
+  const newsTopic = !sportsRequest && !socialRequest && /\b(aujourd'hui|actuels?|actualités?|récent|derni|tendance|buzz|viral|202[5-9])\b/i.test(message);
 
   try {
     const headers = new Headers({ "Content-Type": "application/json", "X-Client-Name": "gladys-human-ai" });
@@ -136,13 +156,13 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
     if (!response.ok) {
       const reason = typeof data.error?.code === "string" ? data.error.code : "HTTP_" + response.status;
       console.warn("GLADYS_WEB_SEARCH_FAILED", { status: response.status, reason });
-      if (response.status === 429 || response.status >= 500) {
-        try {
-          const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), controller.signal);
-          if (backup) return { context: backup, attempted: true };
-        } catch {
-          console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo" });
-        }
+      // Une clé invalide ou un quota dépassé ne doit pas désactiver toute recherche :
+      // tenter le moteur de secours pour chaque réponse Tavily non-OK.
+      try {
+        const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), controller.signal);
+        if (backup) return { context: backup, attempted: true };
+      } catch {
+        console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo" });
       }
       return {
         context: "La recherche web n'a pas abouti (code " + reason + "). N'affirme pas avoir vérifié l'actualité. Dis clairement que les sources en direct sont temporairement indisponibles et ne fabrique aucune réponse factuelle.",
