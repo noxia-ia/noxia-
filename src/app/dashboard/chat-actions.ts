@@ -143,7 +143,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       message: text,
       images,
       attachmentContext,
-      context: webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted },
+      context: { ...(webSearch.context ? { webSearch: webSearch.context } : {}), webSearchPerformed: webSearch.attempted, ...(webSearch.localTimeContext ? { localTimeContext: webSearch.localTimeContext } : {}) },
     }, { signal });
   }, validateReply, { generationId: assistantId });
 
