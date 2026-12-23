@@ -10,6 +10,7 @@ const SOCIAL_TERMS = /\b(réseaux sociaux|tendances?(?: du jour| en ligne| sur)?
 
 export function shouldSearchWeb(message: string): boolean {
   const q = message.trim();
+  if (/\\b(?:heure|date|quel jour|quelle journée)\\b/i.test(q) && /\\b(?:lomé|lome|togo)\\b/i.test(q)) return false;
   if (q.length < 8) return false;
   if (/^(salut|bonjour|bonsoir|coucou|merci|ok|d'accord|ça va)[!.? ]*$/i.test(q)) return false;
   if (/\b(écris|rédige|compose|invente|imagine|poème|chanson|histoire|traduis|reformule|corrige|résume ce texte)\b/i.test(q)) return false;
@@ -86,7 +87,26 @@ async function searchDuckDuckGo(query: string, signal: AbortSignal): Promise<str
     : null;
 }
 
-export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean }> {
+export function formatLomeLocalTime(now: Date = new Date()): string {
+  const value = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Africa/Lome",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+    timeZoneName: "short",
+  }).format(now);
+  return "Heure et date locales vérifiées côté serveur pour Lomé (Africa/Lome) : " + value + ". Utilise cette valeur comme référence actuelle ; ne la remplace pas par une ancienne page Web.";
+}
+
+export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean; localTimeContext?: string }> {
+  if (/\\b(?:heure|date|quel jour|quelle journée)\\b/i.test(message) && /\\b(?:lomé|lome|togo)\\b/i.test(message)) {
+    return { context: null, attempted: false, localTimeContext: formatLomeLocalTime() };
+  }
   if (!shouldSearchWeb(message)) return { context: null, attempted: false };
 
   const apiKey = process.env.TAVILY_API_KEY;
