@@ -4,7 +4,7 @@ import { generateAndStore } from "./generate";
 
 /**
  * À appeler après la réponse de l'agent, avant de persister le message assistant.
- * Parse les blocs ```noxia-file```, génère ZIP/PDF, stocke dans Supabase, injecte les liens.
+ * Parse les blocs ```noxia-file```, génère ZIP/PDF, stocke dans le bucket privé Cloudflare R2, injecte les liens.
  */
 export async function processAiGeneratedFiles(
   userId: string,
