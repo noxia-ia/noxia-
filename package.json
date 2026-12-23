@@ -1,4 +1,3 @@
-
 {
   "name": "gladys-ai",
   "version": "0.1.0",
@@ -27,7 +26,7 @@
     "test:db": "node ./tests/db/credits.mjs",
     "test:video": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/provider-harness/video.mjs && node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/provider-harness/fal.mjs",
     "test:asmr": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/provider-harness/elevenlabs.mjs",
-    "test:all": "npm run test:providers && npm run test:cloudflare && npm run test:attachments-zip && npm run test:attachments-client && npm run test:attachments-sniff-pdf && npm run test:credit-economy-v2 && npm run test:gladys-update-v3 && npm run test:chat-image-voice-bubble && npm run test:ads-ticker-stats && npm run test:campaign-activation-watch-only && npm run test:attachments-limit-7mb && npm run test:anti-hallucination && npm run test:chat-windows && npm run test:chat-window-plan && npm run test:attachments-wiring && npm run test:video && npm run test:asmr && npm run test:db && npm run test:rewards",
+    "test:all": "npm run test:providers && npm run test:chat-capabilities && npm run test:cloudflare && npm run test:attachments-zip && npm run test:attachments-client && npm run test:attachments-sniff-pdf && npm run test:credit-economy-v2 && npm run test:gladys-update-v3 && npm run test:chat-image-voice-bubble && npm run test:ads-ticker-stats && npm run test:campaign-activation-watch-only && npm run test:attachments-limit-7mb && npm run test:anti-hallucination && npm run test:chat-windows && npm run test:chat-window-plan && npm run test:attachments-wiring && npm run test:video && npm run test:asmr && npm run test:db && npm run test:rewards",
     "test:campaigns": "node tests/campaigns/reward-contract.test.js",
     "preflight": "node scripts/preflight.cjs",
     "test:rewards": "node ./tests/db/rewards.mjs",
@@ -56,7 +55,8 @@
     "test:responsive": "node tests/responsive-contract.test.mjs",
     "test:ownership-isolation": "node tests/ownership-isolation-contract.test.mjs",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "test:chat-capabilities": "node --experimental-strip-types --no-warnings tests/chat-capabilities.test.mjs"
   },
   "dependencies": {
     "@fal-ai/client": "^1.10.1",
