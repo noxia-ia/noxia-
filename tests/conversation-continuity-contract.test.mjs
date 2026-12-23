@@ -8,7 +8,7 @@ assert.match(shared, /CONTINUITÉ ET RAISONNEMENT/);
 assert.match(shared, /Quand l'utilisateur dit « continue », effectue l'étape suivante logique/);
 assert.match(shared, /conserve les objectifs, choix validés, contraintes/);
 assert.match(shared, /Résous les références courtes/);
-assert.match(groq, /slice\(-20\)/);
+assert.match(groq, /slice\(-50\)/);
 assert.match(groq, /reasoning_effort: "medium"/);
 
 console.log("conversation continuity contract: ok");
