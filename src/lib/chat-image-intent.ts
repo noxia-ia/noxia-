@@ -10,9 +10,9 @@ const POLITE = "(?:(?:s'il (?:te|vous) plait|stp|svp|please)[ ,]*)?(?:(?:peux|po
 const DIRECT = new RegExp(`^\\s*${POLITE}${VERB}(?:[- ]moi| me)?\\s+(?:[^.!?\\n]{0,40}?\\b)?${NOUN}\\b`);
 // « dessine-moi un dragon » : ces verbes signifient déjà « créer une image », même sans le mot « image ».
 const DRAW = new RegExp(`^\\s*${POLITE}(?:me |moi )?(?:dessine|dessiner|draw|paint|peins|peindre)(?:[- ]moi| me)?\\s+\\S{2,}`);
-const NOUN_FIRST = new RegExp(\`^\\s*\${POLITE}(?:un |une |des |le |la |the |a )?\${NOUN}\\b\\s+(?:de |d'|du |des |pour |with |for |avec )\`);
+const NOUN_FIRST = new RegExp("^\\\\s*" + POLITE + "(?:un |une |des |le |la |the |a )?" + NOUN + "\\\\b\\\\s+(?:de |d'|du |des |pour |with |for |avec )");
 // « je veux un logo pour ma boutique », « j’aimerais une image… » : demande explicite sans verbe de création.
-const WANT_NOUN = new RegExp(\`^\\s*(?:je veux|je voudrais|j'aimerais|i want|i would like|i'd like)\\s+(?:un |une |des |le |la |the |a )?\${NOUN}\\b\`);
+const WANT_NOUN = new RegExp("^\\\\s*(?:je veux|je voudrais|j'aimerais|i want|i would like|i'd like)\\\\s+(?:un |une |des |le |la |the |a )?" + NOUN + "\\\\b");
 const NOT_A_REQUEST = /\b(comment|pourquoi|explique|expliquer|how to|how do|how can|decris|decrire|analyse|analyser|que voit|what is in|code|script|api|prompt pour|exemple de prompt)\b/;
 
 const STYLE_RULES: [RegExp, ImageStyle][] = [
