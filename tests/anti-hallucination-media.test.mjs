@@ -29,9 +29,11 @@ ok("4. résolutions cibles : multiples de 64, ~1 mégapixel (pour les fournisseu
 const portrait = optimizeImagePrompt("A portrait of a woman in a market"); assert.match(portrait, /sharp focus/); assert.match(portrait, /five fingers/); assert.match(portrait, /no watermark/);
 const landscape = optimizeImagePrompt("A mountain lake at dawn"); assert.ok(!/five fingers/.test(landscape), "pas de consignes de mains sans personnage");
 const withText = optimizeImagePrompt('A poster with the title "NOXIA AI" in big letters'); assert.ok(!/no random text/.test(withText), "texte demandé : on n'interdit pas le texte");
+const logo = optimizeImagePrompt("Je veux un logo professionnel pour ma boutique"); assert.match(logo, /professional brand identity logo/); assert.match(logo, /never invent taglines/); assert.match(logo, /exact brand name/);
+const namedLogo = optimizeImagePrompt('Create a logo with the exact name "Atelier Naya"'); assert.match(namedLogo, /reproduce only the exact brand name/);
 const long = optimizeImagePrompt("a".repeat(5000)); assert.ok(long.length <= 2000); assert.match(long, /sharp focus/);
 assert.equal(optimizeImagePrompt("   "), ""); assert.ok(optimizeImagePrompt("Un homme qui sourit").includes("five fingers"));
-ok("5. prompt optimisé : consignes de qualité ajoutées, mains/anatomie seulement avec personnage, jamais « no text » si le texte est demandé, longueur ≤ 2000");
+ok("5. prompt optimisé : consignes de qualité, anatomie contextuelle, texte demandé préservé, logos professionnels sans mots inventés, longueur ≤ 2000");
 
 // 6) fenêtres de chat : câblage dans la chaîne d'envoi existante
 const act = read("src/app/dashboard/agents/actions.ts");
