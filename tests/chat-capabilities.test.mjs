@@ -48,6 +48,8 @@ assert.match(web, /dans le monde/);
 
 const chat = read("src/app/dashboard/chat-actions.ts");
 assert.match(chat, /webSearchPerformed: webSearch\.attempted/);
+assert.match(chat, /imageCorrection/);
+assert.match(chat, /previousImageIntent/);
 
 const pdf = read("src/lib/attachments/generate.ts");
 assert.match(pdf, /\[title, "", \.\.\.lines\]/);
