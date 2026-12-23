@@ -14,7 +14,7 @@ export function shouldSearchWeb(message: string): boolean {
   if (q.length < 8) return false;
   if (/^(salut|bonjour|bonsoir|coucou|merci|ok|d'accord|ça va)[!.? ]*$/i.test(q)) return false;
   if (/\b(écris|rédige|compose|invente|imagine|poème|chanson|histoire|traduis|reformule|corrige|résume ce texte)\b/i.test(q)) return false;
-  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|buzz|viral|score|résultat|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
+  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualités?|tendance|buzz|viral|scores?|résultats?|sports?|sportif(?:s|ve|ves)?|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
 }
 
 type TavilyResult = { title?: unknown; url?: unknown; content?: unknown; published_date?: unknown };
