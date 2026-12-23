@@ -61,3 +61,7 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Cloudflare Worker build (no deployment)
+        run: npm run cf:build
+
