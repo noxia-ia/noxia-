@@ -48,7 +48,7 @@ export interface ParsedPdfRequest {
 
 export type ParsedFileRequest = ParsedZipRequest | ParsedPdfRequest;
 
-const BLOCK_RE = /```(?:gladys|noxia)-file\\s*\\n([\\s\\S]*?)```/gi;
+const BLOCK_RE = /```(?:gladys|noxia)-file\s*\n([\s\S]*?)```/gi;
 
 export function extractFileRequests(reply: string): { cleaned: string; requests: ParsedFileRequest[] } {
   const requests: ParsedFileRequest[] = [];
