@@ -156,13 +156,13 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
     if (!response.ok) {
       const reason = typeof data.error?.code === "string" ? data.error.code : "HTTP_" + response.status;
       console.warn("GLADYS_WEB_SEARCH_FAILED", { status: response.status, reason });
-      if (response.status === 429 || response.status >= 500) {
-        try {
-          const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), controller.signal);
-          if (backup) return { context: backup, attempted: true };
-        } catch {
-          console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo" });
-        }
+      // Une clé invalide ou un quota dépassé ne doit pas désactiver toute recherche :
+      // tenter le moteur de secours pour chaque réponse Tavily non-OK.
+      try {
+        const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), controller.signal);
+        if (backup) return { context: backup, attempted: true };
+      } catch {
+        console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo" });
       }
       return {
         context: "La recherche web n'a pas abouti (code " + reason + "). N'affirme pas avoir vérifié l'actualité. Dis clairement que les sources en direct sont temporairement indisponibles et ne fabrique aucune réponse factuelle.",
