@@ -100,7 +100,22 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
   const assistantId = admission.id;
   logEvent("generation_started", { module: "agents", generationId: assistantId });
 
-  const imageIntent = attached.length ? null : parseImageIntent(text);
+  const directImageIntent = parseImageIntent(text);
+  const imageCorrection = /^(?:non|pas ça|pas cela|ce n'est pas|je voulais|j'ai demandé|j'avais demandé|plutôt|refais)/i.test(text)
+    && /\\b(image|logo|illustration|dessin|photo|portrait|visuel|affiche|avatar)\\b/i.test(text);
+  const previousImageIntent = imageCorrection
+    ? [...history].reverse().filter(m => m.role === "user").map(m => parseImageIntent(m.content)).find(Boolean)
+    : null;
+  const imageIntent = attached.length ? null : directImageIntent ?? (imageCorrection ? {
+    prompt: [
+      "CORRECTION D'UNE IMAGE PRÉCÉDENTE : cette fois, respecte précisément la correction et ne répète pas le visuel incorrect.",
+      previousImageIntent?.prompt ? "Demande initiale : " + previousImageIntent.prompt : "",
+      "Correction : " + text,
+      "Crée exactement le type de visuel demandé dans la correction.",
+    ].filter(Boolean).join("\\n"),
+    style: previousImageIntent?.style ?? "illustration",
+    ratio: previousImageIntent?.ratio ?? "1:1",
+  } : null);
   if (imageIntent) {
     const img = await generateChatImage({ supabase, userId: user.id, intent: imageIntent });
     if (!img.ok) {
