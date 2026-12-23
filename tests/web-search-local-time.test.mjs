@@ -3,6 +3,8 @@ import { formatLomeLocalTime, searchWebForChat, shouldSearchWeb } from "../src/l
 
 const question = "Il est quelle heure à Lomé ?";
 assert.equal(shouldSearchWeb(question), false, "a local clock question must not use stale web snippets");
+assert.equal(shouldSearchWeb("Donne-moi les résultats sportifs du jour"), true, "plural sports results must trigger live search");
+assert.equal(shouldSearchWeb("Quelles sont les actualités mondiales ?"), true, "plural current-news questions must trigger live search");
 const result = await searchWebForChat(question);
 assert.equal(result.attempted, false, "the local clock must not be reported as a web search");
 assert.equal(result.context, null);
