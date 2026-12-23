@@ -86,7 +86,13 @@ export function buildStoredZip(entries: ZipEntry[]): Uint8Array {
 // ── PDF texte minimal (1 page ou multi-pages simples) ───────────────────────────────────────────
 
 function escapePdfText(s: string): string {
-  return s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  const special: Record<number, number> = { 0x20ac: 0x80, 0x2018: 0x91, 0x2019: 0x92, 0x201c: 0x93, 0x201d: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97 };
+  return Array.from(s, character => {
+    const code = character.codePointAt(0) ?? 0x3f;
+    const byte = special[code] ?? (code <= 0xff && !(code >= 0x80 && code <= 0x9f) ? code : 0x3f);
+    const value = String.fromCharCode(byte);
+    return value === "\\" || value === "(" || value === ")" ? "\\" + value : value;
+  }).join("");
 }
 
 /**
@@ -103,7 +109,7 @@ export function buildSimplePdf(title: string, lines: string[], opts?: { fontSize
 
   const pages: string[][] = [];
   let current: string[] = [];
-  for (const raw of lines) {
+  for (const raw of [title, "", ...lines]) {
     const line = raw.slice(0, 200);
     if (current.length >= maxLinesPerPage) {
       pages.push(current);
@@ -154,7 +160,7 @@ export function buildSimplePdf(title: string, lines: string[], opts?: { fontSize
     objs.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
   }
   // Font
-  objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+  objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
 
   // Fix pages kids
   const kidRefs = [];
@@ -175,7 +181,7 @@ export function buildSimplePdf(title: string, lines: string[], opts?: { fontSize
     pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
   }
   pdf += `trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
-  return new TextEncoder().encode(pdf);
+  return new Uint8Array(Buffer.from(pdf, "latin1"));
 }
 
 // ── Persistance sécurisée ───────────────────────────────────────────────────────────────────────
