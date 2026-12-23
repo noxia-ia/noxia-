@@ -9,7 +9,9 @@
     "CHAT_ATTACHMENTS_ENABLED": "true",
     "AGENT_PROVIDER": "groq",
     "AGENT_PROVIDER_SECONDARY": "gemini",
-    "IMAGE_PROVIDER": "pollinations",
+    "IMAGE_PROVIDER": "cloudflare",
+    "IMAGE_PROVIDER_SECONDARY": "modelscope",
+    "IMAGE_PROVIDER_FALLBACK": "pollinations-classic",
     "STORAGE_PROVIDER": "r2"
   },
   "previews": {
@@ -17,7 +19,10 @@
       "CHAT_ATTACHMENTS_ENABLED": "true",
       "AGENT_PROVIDER": "groq",
       "AGENT_PROVIDER_SECONDARY": "gemini",
-      "IMAGE_PROVIDER": "pollinations",
+      "CLOUDFLARE_ACCOUNT_ID": "5b0eb945ba58537c35bc2baf0fca3e1b",
+      "IMAGE_PROVIDER": "cloudflare",
+      "IMAGE_PROVIDER_SECONDARY": "modelscope",
+      "IMAGE_PROVIDER_FALLBACK": "pollinations-classic",
       "STORAGE_PROVIDER": "r2"
     },
     "r2_buckets": [

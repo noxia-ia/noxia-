@@ -2,9 +2,9 @@ name: GLADYS quality checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/free-image-provider-rotation]
   pull_request:
-    branches: [main]
+    branches: [main, fix/r2-media-storage]
 
 permissions:
   contents: read
