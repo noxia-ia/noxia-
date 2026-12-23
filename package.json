@@ -58,7 +58,8 @@
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "test:generated-pdf": "node --experimental-strip-types --no-warnings tests/generated-pdf.test.mjs",
     "test:web-search-local-time": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs tests/web-search-local-time.test.mjs",
-    "test:gladys-capabilities": "npm run test:generated-pdf && npm run test:web-search-local-time"
+    "test:gladys-capabilities": "npm run test:generated-pdf && npm run test:web-search-local-time && npm run test:gladys-file-generation",
+    "test:gladys-file-generation": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs tests/gladys-file-generation-contract.test.mjs"
   },
   "dependencies": {
     "@fal-ai/client": "^1.10.1",
