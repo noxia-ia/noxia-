@@ -10,7 +10,7 @@ const SOCIAL_TERMS = /\b(réseaux sociaux|tendances?(?: du jour| en ligne| sur)?
 
 export function shouldSearchWeb(message: string): boolean {
   const q = message.trim();
-  if (/\b(?:heure|date|quel jour|quelle journée)\b/i.test(q) && /\b(?:lomé|lome|togo)\b/i.test(q)) return false;
+  if (/\b(?:heure|date|quel jour|quelle journée)\b/i.test(q) && /(?:lomé|lome|togo)/i.test(q)) return false;
   if (q.length < 8) return false;
   if (/^(salut|bonjour|bonsoir|coucou|merci|ok|d'accord|ça va)[!.? ]*$/i.test(q)) return false;
   if (/\b(écris|rédige|compose|invente|imagine|poème|chanson|histoire|traduis|reformule|corrige|résume ce texte)\b/i.test(q)) return false;
@@ -104,7 +104,7 @@ export function formatLomeLocalTime(now: Date = new Date()): string {
 }
 
 export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean; localTimeContext?: string }> {
-  if (/\b(?:heure|date|quel jour|quelle journée)\b/i.test(message) && /\b(?:lomé|lome|togo)\b/i.test(message)) {
+  if (/\b(?:heure|date|quel jour|quelle journée)\b/i.test(message) && /(?:lomé|lome|togo)/i.test(message)) {
     return { context: null, attempted: false, localTimeContext: formatLomeLocalTime() };
   }
   if (!shouldSearchWeb(message)) return { context: null, attempted: false };
