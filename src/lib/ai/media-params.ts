@@ -22,7 +22,7 @@ export const IMAGE_RESOLUTIONS: Record<string, { width: number; height: number }
 const QUALITY_CUES = "sharp focus, coherent composition, natural proportions, clean edges, consistent lighting, high detail";
 const PEOPLE_CUES = "anatomically correct, well-formed hands with five fingers, natural facial features, symmetrical eyes";
 const NO_TEXT_CUES = "no watermark, no logo, no random text or lettering";
-const LOGO_RE = /\\b(logo|logotype|brand mark|identite visuelle|embleme)\\b/i;
+const LOGO_RE = /\b(logo|logotype|brand mark|identite visuelle|embleme)\b/i;
 const LOGO_CUES = "professional brand identity logo, one distinctive and memorable symbol, clean vector-like shapes, balanced proportions and negative space, crisp edges, simple scalable composition; reproduce only the exact brand name or words explicitly supplied by the user, with exact spelling; never invent taglines, secondary words, labels or decorative lettering; no product mockup, no watermark";
 const PEOPLE_RE = /\b(person|people|man|woman|girl|boy|child|portrait|face|hand|hands|couple|family|crowd|character|personne|homme|femme|fille|gar[cç]on|enfant|visage|main|mains|famille|personnage)\b/i;
 const WANTS_TEXT_RE = /\b(text|texte|title|titre|logo|slogan|caption|l[ée]gende|lettering|typography|typographie|words?|mots?|written|[ée]crit)\b|["«“][^"»”]{2,}["»”]/i;
