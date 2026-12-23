@@ -4,7 +4,7 @@ import { generateAndStore } from "./generate";
 
 /**
  * À appeler après la réponse de l'agent, avant de persister le message assistant.
- * Parse les blocs ```noxia-file```, génère ZIP/PDF, stocke dans Supabase, injecte les liens.
+ * Parse les blocs ```noxia-file```, génère ZIP/PDF, stocke dans le stockage privé configuré, injecte les liens.
  */
 export async function processAiGeneratedFiles(
   userId: string,
@@ -18,8 +18,9 @@ export async function processAiGeneratedFiles(
     | { index: number; ok: false; message: string }
   > = [];
 
-  // Limite de sécurité : 2 fichiers générés max par réponse
-  for (let i = 0; i < Math.min(requests.length, 2); i++) {
+  // Limite de sécurité : 2 fichiers générés max par réponse. Les demandes excédentaires sont signalées proprement.
+  for (let i = 0; i < requests.length; i++) {
+    if (i >= 2) { results.push({ index: i, ok: false, message: "Deux fichiers maximum peuvent être générés dans une même réponse." }); continue; }
     const req = requests[i];
     if (req.kind === "zip") {
       const r = await generateAndStore(userId, "zip", req.name, { entries: req.entries });
