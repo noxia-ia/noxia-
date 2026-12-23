@@ -12,6 +12,7 @@ const DIRECT = new RegExp(`^\\s*${POLITE}${VERB}(?:[- ]moi| me)?\\s+(?:[^.!?\\n]
 const DRAW = new RegExp(`^\\s*${POLITE}(?:me |moi )?(?:dessine|dessiner|draw|paint|peins|peindre)(?:[- ]moi| me)?\\s+\\S{2,}`);
 const NOUN_FIRST = new RegExp(`^\\s*${POLITE}${NOUN}\\s+(?:de |d'|du |des |of |with |avec )`);
 const NOT_A_REQUEST = /\b(comment|pourquoi|explique|expliquer|how to|how do|how can|decris|decrire|analyse|analyser|que voit|what is in|code|script|api|prompt pour|exemple de prompt)\b/;
+const IMAGE_CORRECTION = /^(?:non|pas ça|pas cela|ce n\\x27est pas|je voulais|j\\x27ai demandé|j\\x27avais demandé|plutôt|refais).{0,140}\\b(?:image|logo|illustration|dessin|photo|portrait|visuel|affiche|avatar)\\b/i;
 
 const STYLE_RULES: [RegExp, ImageStyle][] = [
   [/\b(anime|manga|chibi|ghibli|shonen|kawaii|boruto|naruto|sasuke|goku|luffy|one piece|dragon ball|demon slayer)\b/, "anime"],
@@ -34,7 +35,7 @@ export function parseImageIntent(text: string): ChatImageIntent | null {
   if (raw.length < 6 || raw.length > 1500) return null;
   const t = strip(raw);
   if (NOT_A_REQUEST.test(t)) return null;
-  if (!DIRECT.test(t) && !NOUN_FIRST.test(t) && !DRAW.test(t)) return null;
+  if (!DIRECT.test(t) && !NOUN_FIRST.test(t) && !DRAW.test(t) && !IMAGE_CORRECTION.test(t)) return null;
   const style = STYLE_RULES.find(([re]) => re.test(t))?.[1] ?? "illustration";
   const ratio = RATIO_RULES.find(([re]) => re.test(t))?.[1] ?? "1:1";
   return { prompt: raw, style, ratio };
