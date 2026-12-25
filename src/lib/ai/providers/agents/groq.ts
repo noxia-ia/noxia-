@@ -45,7 +45,7 @@ const toolRegistry = createToolRegistry([searchTool]);
 const TOOL_DEFINITIONS = [{
   type: "function",
   function: {
-    name: "web.search",
+    name: "web_search",
     description: "Recherche des informations récentes sur le Web. À utiliser pour les faits actuels, les actualités, les horaires, les prix ou lorsque des sources sont nécessaires. Ne prétends pas avoir vérifié sans lire le résultat.",
     parameters: {
       type: "object",
@@ -125,7 +125,7 @@ export class GroqAgent implements AgentProvider {
         });
         const result = await executeRegisteredTool({
           registry: toolRegistry,
-          toolId: name,
+          toolId: name === "web_search" ? "web.search" : name,
           input,
           userId,
           approved: false,
