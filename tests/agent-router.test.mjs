@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyAgentTask, rankAgentProviderIds } from "../src/lib/ai/orchestration/router.ts";
+import { classifyAgentTask, rankAgentProviderIds } from "../src/lib/ai/orchestration/router-policy.ts";
 const candidates = [
   { id: "groq", supportsVision: false }, { id: "gemini", supportsVision: false },
   { id: "openrouter", supportsVision: false }, { id: "cloudflare", supportsVision: true },
