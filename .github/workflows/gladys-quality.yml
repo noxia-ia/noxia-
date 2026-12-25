@@ -65,6 +65,9 @@ jobs:
       - name: GLADYS secure tool engine contract
         run: npm run test:tool-engine
 
+      - name: GLADYS Groq tool-calling contract
+        run: npm run test:groq-tools
+
       - name: GLADYS multi-agent execution contract
         run: npm run test:agent-executor
 
