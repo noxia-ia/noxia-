@@ -37,7 +37,7 @@ const searchTool: ToolDefinition<{ query: string }, { context: string; attempted
   },
   async execute(input, context) {
     if (!context.userId) throw new Error("AUTHENTICATED_USER_REQUIRED");
-    const result = await searchWebForChat(input.query);
+    const result = await searchWebForChat(input.query, context.signal);
     return { context: result.context ?? "Aucune source exploitable n'a été trouvée.", attempted: result.attempted };
   },
 };
@@ -129,6 +129,7 @@ export class GroqAgent implements AgentProvider {
           input,
           userId,
           approved: false,
+          signal: opts?.signal,
         });
         messages.push({
           role: "tool",
