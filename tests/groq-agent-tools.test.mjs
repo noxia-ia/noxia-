@@ -121,6 +121,7 @@ test("Groq skips its web-search tool when the chat action already attempted a se
     assert.equal(calls.length, 1);
     assert.equal(calls[0].body.tool_choice, "none");
     assert.equal(calls[0].body.tools, undefined);
+    assert.match(calls[0].body.messages.at(-1).content, /SOURCES WEB TROUVÉES EN DIRECT/);
   } finally {
     globalThis.fetch = originalFetch;
   }
