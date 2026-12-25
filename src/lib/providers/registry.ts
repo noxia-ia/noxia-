@@ -68,7 +68,9 @@ export function getProviderChain<M extends ProviderModule>(m: M, opts: { preferr
   else {
     const pref = opts.preferredId ? registry[m].get(opts.preferredId) : undefined;
     if (pref?.config.userSelectable) ids.push(pref.config.id);
-    const configured = envChain(m).map(e => e.id);\n    if (opts.routeId && configured.includes(opts.routeId)) ids.push(opts.routeId);\n    configured.forEach(id => ids.push(id));
+    const configured = envChain(m).map(e => e.id);
+    if (opts.routeId && configured.includes(opts.routeId)) ids.push(opts.routeId);
+    configured.forEach(id => ids.push(id));
   }
   const out: ResolvedProvider<ModuleProviders[M]>[] = [];
   for (const id of new Set(ids)) { const r = resolve(m, id); if (r) out.push(r); }
