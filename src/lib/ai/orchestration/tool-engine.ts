@@ -1,5 +1,5 @@
 /**
- * GLADYS CORE — allowlisted tool execution boundary.
+ * GLADYS CORE — allowlisted tool execution boundary (server-side only).
  * The model can propose a tool ID and JSON input, but never supplies executable code.
  * Handlers are registered by trusted server code and receive the authenticated user context.
  */
