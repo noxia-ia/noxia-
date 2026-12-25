@@ -56,5 +56,8 @@ jobs:
       - name: GLADYS theme contract
         run: node tests/gladys-themes-contract.test.mjs
 
+      - name: GLADYS CORE orchestration plan contract
+        run: npm run test:orchestration-plan
+
       - name: Production build
         run: npm run build
