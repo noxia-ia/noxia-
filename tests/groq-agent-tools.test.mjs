@@ -101,7 +101,7 @@ test("Groq rejects malformed tool arguments instead of executing them", async ()
 });
 
 
-test("Groq skips its web-search tool when the chat action already attempted a search", async () => {
+test("Groq skips duplicate web search and uses the sources already fetched by chat preflight", async () => {
   const originalFetch = globalThis.fetch;
   const calls = [];
   globalThis.fetch = async (input, init) => {
