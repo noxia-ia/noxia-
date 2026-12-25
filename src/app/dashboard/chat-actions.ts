@@ -136,7 +136,8 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
 
   const webSearch = await searchWebForChat(text);
 
-  const route = selectAgentRoute(text, images.length > 0);\n  const run = await executeProvider("agents", (provider, signal) => {
+  const route = selectAgentRoute(text, images.length > 0);
+  const run = await executeProvider("agents", (provider, signal) => {
     if (images.length && !provider.supportsVision) throw new ProviderError("PROVIDER_UNAVAILABLE", "no_vision");
     return provider.sendMessage({
       agent: GLADYS_CHAT_CONFIG,
@@ -144,7 +145,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       message: text,
       images,
       attachmentContext,
-      context: webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted },
+      context: { authenticatedUserId: user.id, ...(webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted }) },
     }, { signal });
   }, validateReply, { routeId: route.routeId, generationId: assistantId });
 
