@@ -62,7 +62,8 @@
     "test:agent-executor": "node --experimental-strip-types --no-warnings tests/agent-executor.test.mjs",
     "test:multi-agent": "node --experimental-strip-types --no-warnings tests/multi-agent.test.mjs",
     "test:conversation-continuity": "node tests/conversation-continuity-contract.test.mjs",
-    "test:groq-tools": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/groq-agent-tools.test.mjs"
+    "test:groq-tools": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/groq-agent-tools.test.mjs",
+    "test:agent-cloudflare-fallback": "node tests/agent-cloudflare-fallback-config.test.mjs"
   },
   "dependencies": {
     "@fal-ai/client": "^1.10.1",

@@ -62,6 +62,9 @@ jobs:
       - name: GLADYS intelligent agent router contract
         run: npm run test:agent-router
 
+      - name: GLADYS Cloudflare free-tier agent fallback contract
+        run: npm run test:agent-cloudflare-fallback
+
       - name: GLADYS secure tool engine contract
         run: npm run test:tool-engine
 
