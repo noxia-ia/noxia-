@@ -22,8 +22,25 @@ export async function cloudflareRunJson(token: string, accountId: string, model:
   return r.result;
 }
 
-// Test de santé SANS génération : vérifie seulement que le jeton est valide (GET /user/tokens/verify). Aucun crédit, aucune donnée renvoyée.
-export async function cloudflareHealth(token: string, signal?: AbortSignal): Promise<{ ok: boolean }> {
-  const r = await providerFetchJson("https://api.cloudflare.com/client/v4/user/tokens/verify", { method: "GET", signal, headers: { Authorization: `Bearer ${token}` } });
-  return { ok: !!r && typeof r === "object" && (r as { success?: unknown }).success === true };
+// Contrôle de santé SANS inférence : vérifie le jeton puis les métadonnées du modèle.
+// GET /ai/models/schema ne lance pas le modèle et ne consomme donc pas de Neurons.
+export async function cloudflareHealth(token: string, accountId: string, model: string, signal?: AbortSignal): Promise<{ ok: boolean }> {
+  if (!ACCOUNT_RE.test(accountId)) throw new ProviderError("PROVIDER_MISCONFIGURED", "cf_account_id");
+  if (!MODEL_RE.test(model)) throw new ProviderError("PROVIDER_MISCONFIGURED", "cf_model");
+
+  const tokenResult = await providerFetchJson("https://api.cloudflare.com/client/v4/user/tokens/verify", {
+    method: "GET", signal, headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!tokenResult || typeof tokenResult !== "object" || (tokenResult as { success?: unknown }).success !== true) return { ok: false };
+
+  const schemaUrl = new URL(`https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/models/schema`);
+  schemaUrl.searchParams.set("model", model);
+  const schema = await providerFetchJson(schemaUrl.toString(), {
+    method: "GET", signal, headers: { Authorization: `Bearer ${token}` },
+  });
+  const result = schema as { success?: unknown; result?: unknown } | null;
+  return {
+    ok: !!result && typeof result === "object" && result.success === true &&
+      !!result.result && typeof result.result === "object",
+  };
 }

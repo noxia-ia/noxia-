@@ -30,5 +30,5 @@ export class CloudflareAgent implements AgentProvider {
     if (typeof text !== "string" || !text.trim() || text.length > MAX_REPLY_CHARS) throw new ProviderError("RESULT_INVALID", "cf_empty_or_huge");
     return { status: "completed", reply: text.trim() };
   }
-  healthCheck(opts?: { signal?: AbortSignal }) { return cloudflareHealth(this.apiToken, opts?.signal); }
+  healthCheck(opts?: { signal?: AbortSignal }) { return cloudflareHealth(this.apiToken, this.accountId, this.model, opts?.signal); }
 }

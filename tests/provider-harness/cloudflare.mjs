@@ -46,6 +46,33 @@ const sendMsg = (message = "Bonjour", conversation = []) => executeProvider("age
   r => { if (r.status !== "completed" || !r.reply.trim()) throw Object.assign(new Error("x"), { code: "RESULT_INVALID" }); return r; }, { generationId: GID });
 const CF_URL = `https://api.cloudflare.com/client/v4/accounts/${ACC}/ai/run/@cf/test-org/test-model`;
 
+const { cloudflareHealth } = await import("@/lib/ai/providers/cloudflare-client.ts");
+
+// A0) santé Cloudflare : validation du jeton + métadonnées du modèle, sans POST /ai/run
+resetAll(); handler = url => url.endsWith("/user/tokens/verify")
+  ? json({ success: true, result: { status: "active" } })
+  : json({ success: true, result: { schema: { input: {}, output: {} } } });
+let health = await cloudflareHealth(KEY, ACC, "@cf/test-org/test-model");
+assert.equal(health.ok, true); assert.equal(calls.length, 2);
+assert.equal(calls[0].url, "https://api.cloudflare.com/client/v4/user/tokens/verify");
+assert.equal(calls[1].url, `https://api.cloudflare.com/client/v4/accounts/${ACC}/ai/models/schema?model=%40cf%2Ftest-org%2Ftest-model`);
+assert.equal(calls[0].init.method, "GET"); assert.equal(calls[1].init.method, "GET");
+assert.ok(calls.every(c => c.init.headers.Authorization === `Bearer ${KEY}`));
+assert.ok(!calls.some(c => c.url.includes("/ai/run/")), "le health check ne doit jamais lancer une inférence");
+ok("A0. santé Cloudflare : jeton + schéma du modèle vérifiés en GET, sans génération ni consommation de Neurons");
+
+resetAll(); handler = url => url.endsWith("/user/tokens/verify")
+  ? json({ success: true, result: { status: "active" } })
+  : json({ success: true, result: { schema: {} } }, 404);
+await assert.rejects(() => cloudflareHealth(KEY, ACC, "@cf/test-org/missing-model"), e => e.code === "INVALID_REQUEST");
+assert.equal(calls.length, 2); assert.ok(!calls.some(c => c.url.includes("/ai/run/")));
+ok("A0b. modèle inexistant/inaccessible : contrôle refusé sans inférence");
+
+resetAll();
+await assert.rejects(() => cloudflareHealth(KEY, ACC, "../../invalid"), e => e.code === "PROVIDER_MISCONFIGURED");
+assert.equal(calls.length, 0);
+ok("A0c. identifiant de modèle invalide : rejet local, aucun appel réseau");
+
 // A) texte : succès + forme exacte de la requête
 resetAll(); handler = () => json({ result: { response: "Salut ! Comment puis-je aider ?" }, success: true });
 let r = await sendMsg("Bonjour", [{ role: "user", content: "Avant" }, { role: "assistant", content: "Réponse avant" }]);
