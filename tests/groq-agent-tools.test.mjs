@@ -47,6 +47,7 @@ test("Groq executes one allowlisted web search and returns the final answer", as
     assert.equal(calls[0].body.tools[0].function.name, "web_search");
     assert.equal(calls[1].body.messages.at(-1).role, "tool");
     assert.match(calls[1].body.messages.at(-1).content, /AI News/);
+    assert.match(calls[1].body.messages.at(-1).content, /A recent AI development/);
     assert.equal(calls[1].body.parallel_tool_calls, false);
   } finally {
     globalThis.fetch = originalFetch;
@@ -92,7 +93,7 @@ test("Groq rejects malformed tool arguments instead of executing them", async ()
   try {
     await assert.rejects(
       () => new GroqAgent("test-key").sendMessage(agentRequest),
-      /groq_tool_call_invalid/,
+      error => error?.code === "RESULT_INVALID",
     );
   } finally {
     globalThis.fetch = originalFetch;
