@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, feat/free-image-provider-rotation]
   pull_request:
-    branches: [main, fix/r2-media-storage, 'feat/**']
+    branches: [main, fix/r2-media-storage, 'fix/**', 'feat/**']
 
 permissions:
   contents: read
@@ -61,6 +61,9 @@ jobs:
 
       - name: GLADYS intelligent agent router contract
         run: npm run test:agent-router
+
+      - name: GLADYS Cloudflare free-tier agent fallback contract
+        run: npm run test:agent-cloudflare-fallback
 
       - name: GLADYS secure tool engine contract
         run: npm run test:tool-engine
