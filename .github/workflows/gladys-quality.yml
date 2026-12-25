@@ -62,5 +62,8 @@ jobs:
       - name: GLADYS intelligent agent router contract
         run: npm run test:agent-router
 
+      - name: GLADYS secure tool engine contract
+        run: npm run test:tool-engine
+
       - name: Production build
         run: npm run build
