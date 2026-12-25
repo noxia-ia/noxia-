@@ -1,7 +1,7 @@
 import {
   validateProposedPlan,
   type ProposedTask,
-} from "./plan";
+} from "./plan.ts";
 
 export interface AgentTaskContext {
   userId: string;
