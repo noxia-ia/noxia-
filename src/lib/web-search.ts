@@ -13,7 +13,7 @@ export function shouldSearchWeb(message: string): boolean {
   if (q.length < 8) return false;
   if (/^(salut|bonjour|bonsoir|coucou|merci|ok|d'accord|ça va)[!.? ]*$/i.test(q)) return false;
   if (/\b(écris|rédige|compose|invente|imagine|poème|chanson|histoire|traduis|reformule|corrige|résume ce texte)\b/i.test(q)) return false;
-  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|buzz|viral|score|résultat|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
+  return /[?？]|\b(qui est|qui a|quels?|quelles?|qu'est-ce que|c'est quoi|combien|quand|où|pourquoi|comment|explique|présente|parle-moi|informations? sur|à propos de|actuel|actuellement|aujourd'hui|hier|demain|récent|derni|actualité|tendance|latest|news|today|yesterday|tomorrow|recent|breaking|current|buzz|viral|score|résultat|match|football|soccer|bundesliga|premier league|la liga|serie a|ligue 1|eredivisie|calendrier|événements?|prix|cours|météo|version|mise à jour|202[5-9]|20[3-9]\d|sur x|sur twitter|sur youtube|sur instagram|sur tiktok)\b/i.test(q);
 }
 
 type TavilyResult = { title?: unknown; url?: unknown; content?: unknown; published_date?: unknown };
@@ -95,9 +95,9 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
   const sportsRequest = SPORTS_TERMS.test(message);
   const fixtureRequest = sportsRequest && FIXTURE_TERMS.test(message);
   const socialRequest = SOCIAL_TERMS.test(message);
-  const currentDay = /\b(aujourd'hui|du jour|ce jour|en ce moment|maintenant|dernières? (?:heures|24 heures)|breaking)\b/i.test(message);
-  const currentWeek = /\b(cette semaine|récent|dernières? (?:actualités|nouvelles|tendances)|actuellement|tendance|buzz|viral)\b/i.test(message);
-  const newsTopic = !sportsRequest && !socialRequest && /\b(aujourd'hui|actuel|actualité|récent|derni|tendance|buzz|viral|202[5-9])\b/i.test(message);
+  const currentDay = /\b(aujourd'hui|du jour|ce jour|en ce moment|maintenant|today|right now|latest (?:news|updates)|dernières? (?:heures|24 heures)|breaking)\b/i.test(message);
+  const currentWeek = /\b(cette semaine|récent|dernières? (?:actualités|nouvelles|tendances)|actuellement|tendance|buzz|viral|latest|recent|this week)\b/i.test(message);
+  const newsTopic = !sportsRequest && !socialRequest && /\b(aujourd'hui|today|actuel|current|actualité|news|latest|recent|récent|derni|tendance|buzz|viral|202[5-9])\b/i.test(message);
 
   try {
     const headers = new Headers({ "Content-Type": "application/json", "X-Client-Name": "gladys-human-ai" });
