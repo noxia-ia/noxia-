@@ -17,7 +17,7 @@ export interface ToolDefinition<I = unknown, O = unknown> {
 export type ToolRegistry = ReadonlyMap<string, ToolDefinition>;
 export type ToolExecutionResult =
   | { ok: true; toolId: string; output: unknown }
-  | { ok: false; code: "TOOL_NOT_FOUND" | "INVALID_INPUT" | "APPROVAL_REQUIRED" | "TOOL_TIMEOUT" | "TOOL_FAILED" | "INVALID_OUTPUT" };
+  | { ok: false; code: "TOOL_NOT_FOUND" | "INVALID_INPUT" | "APPROVAL_REQUIRED" | "TOOL_TIMEOUT" | "TOOL_ABORTED" | "TOOL_FAILED" | "INVALID_OUTPUT" };
 
 export const MAX_TOOL_INPUT_BYTES = 16_384;
 export const MAX_TOOL_OUTPUT_BYTES = 32_768;
@@ -69,6 +69,7 @@ export async function executeRegisteredTool(args: {
   input: unknown;
   userId: string;
   approved?: boolean;
+  signal?: AbortSignal;
 }): Promise<ToolExecutionResult> {
   const tool = args.registry.get(args.toolId);
   if (!tool) return { ok: false, code: "TOOL_NOT_FOUND" };
@@ -82,7 +83,14 @@ export async function executeRegisteredTool(args: {
     return { ok: false, code: "APPROVAL_REQUIRED" };
   }
 
+  if (args.signal?.aborted) return { ok: false, code: "TOOL_ABORTED" };
   const controller = new AbortController();
+  const toolSignal = args.signal ? AbortSignal.any([controller.signal, args.signal]) : controller.signal;
+  let onParentAbort: (() => void) | undefined;
+  const parentAbort = args.signal ? new Promise<never>((_, reject) => {
+    onParentAbort = () => reject(new Error("TOOL_ABORTED"));
+    args.signal!.addEventListener("abort", onParentAbort, { once: true });
+  }) : new Promise<never>(() => {});
   const timeoutMs = tool.timeoutMs ?? DEFAULT_TOOL_TIMEOUT_MS;
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
@@ -93,16 +101,18 @@ export async function executeRegisteredTool(args: {
       }, timeoutMs);
     });
     const output = await Promise.race([
-      tool.execute(args.input, { userId: args.userId, signal: controller.signal }),
+      tool.execute(args.input, { userId: args.userId, signal: toolSignal }),
       timeout,
+      parentAbort,
     ]);
     if (!isSafeJson(output) || (jsonBytes(output) ?? Infinity) > MAX_TOOL_OUTPUT_BYTES) {
       return { ok: false, code: "INVALID_OUTPUT" };
     }
     return { ok: true, toolId: tool.id, output };
   } catch (error) {
-    return { ok: false, code: error instanceof Error && error.message === "TOOL_TIMEOUT" ? "TOOL_TIMEOUT" : "TOOL_FAILED" };
+    return { ok: false, code: error instanceof Error && error.message === "TOOL_TIMEOUT" ? "TOOL_TIMEOUT" : error instanceof Error && error.message === "TOOL_ABORTED" ? "TOOL_ABORTED" : "TOOL_FAILED" };
   } finally {
     if (timer) clearTimeout(timer);
+    if (args.signal && onParentAbort) args.signal.removeEventListener("abort", onParentAbort);
   }
 }
