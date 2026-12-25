@@ -6,8 +6,12 @@ import { AGE_DENIED_MESSAGE } from "@/lib/safety/age";
 import { UUID_RE } from "@/lib/validation";
 import { preflight } from "@/lib/providers/pipeline";
 import { executeProvider } from "@/lib/providers/execute";
+import { getProviderChain } from "@/lib/providers/registry";
+import { ERROR_CODES, normalize, type ErrorCode } from "@/lib/providers/errors";
+import { selectAgentRoute } from "@/lib/ai/orchestration/router";
 import { logEvent } from "@/lib/providers/log";
-import type { AgentConfig, AgentImage, AgentResponse, ChatMessage } from "@/lib/ai/agents/types";
+import type { AgentConfig, AgentImage, AgentRequest, AgentResponse, ChatMessage } from "@/lib/ai/agents/types";
+import { runMultiAgentResponse } from "@/lib/ai/orchestration/multi-agent";
 import { sanitizeReply } from "@/lib/ai/agents/validate";
 import { ProviderError } from "@/lib/providers/errors";
 import { chatMessageCreditCost } from "@/lib/generation-costs";
@@ -78,7 +82,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
     if (!convId) return err("Impossible de créer la discussion. Vérifie que la migration du chat GLADYS est appliquée.");
   }
 
-  const { data: past } = await supabase.from("chat_messages").select("role,content").eq("conversation_id", convId).eq("user_id", user.id).eq("status", "completed").order("seq", { ascending: false }).limit(40);
+  const { data: past } = await supabase.from("chat_messages").select("role,content").eq("conversation_id", convId).eq("user_id", user.id).eq("status", "completed").order("seq", { ascending: false }).limit(50);
   const history: ChatMessage[] = (past ?? []).reverse().map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content) }));
 
   const win = await enterChatWindow(user.id, resolveWindowPlan(await getCurrentSubscription(supabase, user.id)), cost);
@@ -135,17 +139,60 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
 
   const webSearch = await searchWebForChat(text);
 
-  const run = await executeProvider("agents", (provider, signal) => {
-    if (images.length && !provider.supportsVision) throw new ProviderError("PROVIDER_UNAVAILABLE", "no_vision");
-    return provider.sendMessage({
-      agent: GLADYS_CHAT_CONFIG,
-      conversation: history,
-      message: text,
-      images,
-      attachmentContext,
-      context: webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted },
-    }, { signal });
-  }, validateReply, { generationId: assistantId });
+  const route = selectAgentRoute(text, images.length > 0);
+  const agentRequest: AgentRequest = {
+    agent: GLADYS_CHAT_CONFIG,
+    conversation: history,
+    message: text,
+    images,
+    attachmentContext,
+    context: { authenticatedUserId: user.id, ...(webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted }) },
+  };
+
+  // Les tâches complexes sans pièce jointe peuvent mobiliser deux fournisseurs gratuits configurés.
+  // OpenRouter est volontairement exclu de cette orchestration pour éviter tout coût inattendu.
+  const freeAgentProviderIds = route.task === "reasoning" && attached.length === 0
+    ? getProviderChain("agents").map(({ provider }) => provider.id).filter((id) => id === "groq" || id === "gemini")
+    : [];
+  let coordinated: Awaited<ReturnType<typeof runMultiAgentResponse>> = null;
+  if (freeAgentProviderIds.length >= 2) {
+    try {
+      coordinated = await runMultiAgentResponse({
+        request: agentRequest,
+        providerIds: freeAgentProviderIds,
+        synthesisProviderId: route.routeId && freeAgentProviderIds.some((id) => id === route.routeId) ? route.routeId : freeAgentProviderIds[0],
+        call: async (providerId, specialistRequest, taskSignal) => {
+          const result = await executeProvider("agents", (provider, providerSignal) => {
+            return provider.sendMessage(specialistRequest, { signal: AbortSignal.any([taskSignal, providerSignal]) });
+          }, validateReply, { onlyId: providerId, generationId: assistantId });
+          if (!result.ok) throw new Error("PROVIDER_FAILURE:" + result.error.code);
+          if (result.value.status !== "completed") throw new Error("PROVIDER_FAILURE:GENERATION_FAILED");
+          return result.value.reply;
+        },
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      const code = message.startsWith("MULTI_AGENT_FATAL:") ? message.slice("MULTI_AGENT_FATAL:".length) : "";
+      const safeCode = (ERROR_CODES as readonly string[]).includes(code) ? code as ErrorCode : "GENERATION_FAILED";
+      const failure = new ProviderError(safeCode, "multi_agent_execution");
+      await failChatAssistantMessage(assistantId, failure.message);
+      await releaseWindow();
+      await finishAttachments(user.id, attached, userMessageId, "chat_message_id");
+      return err(normalize(failure).message, convId);
+    }
+  }
+
+  const run = coordinated
+    ? {
+        ok: true as const,
+        value: { status: "completed" as const, reply: coordinated.reply, metadata: { orchestrated: true, specialistProviders: coordinated.specialistProviderIds } },
+        providerId: coordinated.providerId,
+        attempts: 3,
+      }
+    : await executeProvider("agents", (provider, signal) => {
+        if (images.length && !provider.supportsVision) throw new ProviderError("PROVIDER_UNAVAILABLE", "no_vision");
+        return provider.sendMessage(agentRequest, { signal });
+      }, validateReply, { routeId: route.routeId, generationId: assistantId });
 
   if (!run.ok) {
     const message = images.length ? "L'analyse d'image est momentanément indisponible." : run.error.message;

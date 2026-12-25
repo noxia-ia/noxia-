@@ -22,7 +22,7 @@ export async function executeProvider<M extends ProviderModule, R, T = R>(
   module: M,
   call: (provider: ModuleProviders[M], signal: AbortSignal) => Promise<R>,
   validate: (raw: R) => T, // lance ProviderError("RESULT_INVALID" | "GENERATION_FAILED") si le résultat n'est pas acceptable
-  opts: { preferredId?: string | null; onlyId?: string | null; generationId?: string; admissionKind?: "generation" | "agent" } = {},
+  opts: { preferredId?: string | null; onlyId?: string | null; routeId?: string | null; generationId?: string; admissionKind?: "generation" | "agent" } = {},
 ): Promise<ExecResult<T>> {
   const chain = getProviderChain(module, opts);
   if (chain.length === 0) return { ok: false, error: normalize(new ProviderError("NO_PROVIDER")) };

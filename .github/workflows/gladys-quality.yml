@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, feat/free-image-provider-rotation]
   pull_request:
-    branches: [main, fix/r2-media-storage]
+    branches: [main, fix/r2-media-storage, 'feat/**', 'fix/**']
 
 permissions:
   contents: read
@@ -58,6 +58,21 @@ jobs:
 
       - name: GLADYS CORE orchestration plan contract
         run: npm run test:orchestration-plan
+
+      - name: GLADYS intelligent agent router contract
+        run: npm run test:agent-router
+
+      - name: GLADYS secure tool engine contract
+        run: npm run test:tool-engine
+
+      - name: GLADYS Groq tool-calling contract
+        run: npm run test:groq-tools
+
+      - name: GLADYS multi-agent execution contract
+        run: npm run test:agent-executor && npm run test:multi-agent
+
+      - name: GLADYS conversation continuity contract
+        run: npm run test:conversation-continuity
 
       - name: Production build
         run: npm run build
