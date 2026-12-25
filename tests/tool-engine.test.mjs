@@ -42,3 +42,27 @@ test("times out a tool instead of waiting forever", async () => {
   const result = await executeRegisteredTool({ registry: createToolRegistry([slow]), toolId: "notes.search", input: { query: "x" }, userId: "u" });
   assert.deepEqual(result, { ok: false, code: "TOOL_TIMEOUT" });
 });
+
+test("propagates caller cancellation to a running tool", async () => {
+  const parent = new AbortController();
+  let receivedSignal;
+  const slow = {
+    ...readTool,
+    execute: async (_input, context) => {
+      receivedSignal = context.signal;
+      return new Promise(() => {});
+    },
+  };
+  const pending = executeRegisteredTool({
+    registry: createToolRegistry([slow]),
+    toolId: "notes.search",
+    input: { query: "cancel me" },
+    userId: "u",
+    signal: parent.signal,
+  });
+  await new Promise(resolve => setTimeout(resolve, 10));
+  parent.abort();
+  const result = await pending;
+  assert.deepEqual(result, { ok: false, code: "TOOL_ABORTED" });
+  assert.equal(receivedSignal.aborted, true);
+});
