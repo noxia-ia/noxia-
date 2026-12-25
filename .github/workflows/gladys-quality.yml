@@ -69,7 +69,7 @@ jobs:
         run: npm run test:groq-tools
 
       - name: GLADYS multi-agent execution contract
-        run: npm run test:agent-executor
+        run: npm run test:agent-executor && npm run test:multi-agent
 
       - name: Production build
         run: npm run build
