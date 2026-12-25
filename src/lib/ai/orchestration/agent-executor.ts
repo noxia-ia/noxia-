@@ -19,7 +19,7 @@ export interface AgentPlanResult {
   reason?: string;
 }
 export const MAX_AGENT_PARALLELISM = 3;
-const MAX_AGENT_OUTPUT_BYTES = 24_000;
+const MAX_AGENT_OUTPUT_BYTES = 80_000;
 const DEFAULT_TASK_TIMEOUT_MS = 30_000;
 
 function safeJson(value: unknown): boolean {
