@@ -6,6 +6,7 @@ import { AGE_DENIED_MESSAGE } from "@/lib/safety/age";
 import { UUID_RE } from "@/lib/validation";
 import { preflight } from "@/lib/providers/pipeline";
 import { executeProvider } from "@/lib/providers/execute";
+import { selectAgentRoute } from "@/lib/ai/orchestration/router";
 import { logEvent } from "@/lib/providers/log";
 import type { AgentConfig, AgentImage, AgentResponse, ChatMessage } from "@/lib/ai/agents/types";
 import { sanitizeReply } from "@/lib/ai/agents/validate";
@@ -135,6 +136,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
 
   const webSearch = await searchWebForChat(text);
 
+  const route = selectAgentRoute(text, images.length > 0);
   const run = await executeProvider("agents", (provider, signal) => {
     if (images.length && !provider.supportsVision) throw new ProviderError("PROVIDER_UNAVAILABLE", "no_vision");
     return provider.sendMessage({
@@ -145,7 +147,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       attachmentContext,
       context: webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted },
     }, { signal });
-  }, validateReply, { generationId: assistantId });
+  }, validateReply, { routeId: route.routeId, generationId: assistantId });
 
   if (!run.ok) {
     const message = images.length ? "L'analyse d'image est momentanément indisponible." : run.error.message;
