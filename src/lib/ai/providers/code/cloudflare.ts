@@ -19,5 +19,5 @@ export class CloudflareCode implements AIProvider {
     if (typeof text !== "string" || !text.trim()) throw new ProviderError("RESULT_INVALID", "cf_code_empty");
     return parseCodeOutput(text);
   }
-  healthCheck(opts?: { signal?: AbortSignal }) { return cloudflareHealth(this.apiToken, opts?.signal); }
+  healthCheck(opts?: { signal?: AbortSignal }) { return cloudflareHealth(this.apiToken, this.accountId, this.model, opts?.signal); }
 }
