@@ -26,7 +26,7 @@
     "test:db": "node ./tests/db/credits.mjs",
     "test:video": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/provider-harness/video.mjs && node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/provider-harness/fal.mjs",
     "test:asmr": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/provider-harness/elevenlabs.mjs",
-    "test:all": "npm run test:providers && npm run test:groq-tools && npm run test:cloudflare && npm run test:attachments-zip && npm run test:attachments-client && npm run test:attachments-sniff-pdf && npm run test:credit-economy-v2 && npm run test:gladys-update-v3 && npm run test:chat-image-voice-bubble && npm run test:ads-ticker-stats && npm run test:campaign-activation-watch-only && npm run test:attachments-limit-7mb && npm run test:anti-hallucination && npm run test:chat-windows && npm run test:chat-window-plan && npm run test:attachments-wiring && npm run test:video && npm run test:asmr && npm run test:db && npm run test:rewards",
+    "test:all": "npm run test:conversation-continuity && npm run test:providers && npm run test:groq-tools && npm run test:cloudflare && npm run test:attachments-zip && npm run test:attachments-client && npm run test:attachments-sniff-pdf && npm run test:credit-economy-v2 && npm run test:gladys-update-v3 && npm run test:chat-image-voice-bubble && npm run test:ads-ticker-stats && npm run test:campaign-activation-watch-only && npm run test:attachments-limit-7mb && npm run test:anti-hallucination && npm run test:chat-windows && npm run test:chat-window-plan && npm run test:attachments-wiring && npm run test:video && npm run test:asmr && npm run test:db && npm run test:rewards",
     "test:campaigns": "node tests/campaigns/reward-contract.test.js",
     "preflight": "node scripts/preflight.cjs",
     "test:rewards": "node ./tests/db/rewards.mjs",
@@ -61,6 +61,7 @@
     "test:tool-engine": "node --experimental-strip-types --no-warnings tests/tool-engine.test.mjs",
     "test:agent-executor": "node --experimental-strip-types --no-warnings tests/agent-executor.test.mjs",
     "test:multi-agent": "node --experimental-strip-types --no-warnings tests/multi-agent.test.mjs",
+    "test:conversation-continuity": "node tests/conversation-continuity-contract.test.mjs",
     "test:groq-tools": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/groq-agent-tools.test.mjs"
   },
   "dependencies": {
