@@ -160,12 +160,13 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       coordinated = await runMultiAgentResponse({
         request: agentRequest,
         providerIds: freeAgentProviderIds,
-        synthesisProviderId: route.routeId && freeAgentProviderIds.includes(route.routeId) ? route.routeId : freeAgentProviderIds[0],
+        synthesisProviderId: route.routeId && freeAgentProviderIds.some((id) => id === route.routeId) ? route.routeId : freeAgentProviderIds[0],
         call: async (providerId, specialistRequest, taskSignal) => {
           const result = await executeProvider("agents", (provider, providerSignal) => {
             return provider.sendMessage(specialistRequest, { signal: AbortSignal.any([taskSignal, providerSignal]) });
           }, validateReply, { onlyId: providerId, generationId: assistantId });
           if (!result.ok) throw new Error("PROVIDER_FAILURE:" + result.error.code);
+          if (result.value.status !== "completed") throw new Error("PROVIDER_FAILURE:GENERATION_FAILED");
           return result.value.reply;
         },
       });
