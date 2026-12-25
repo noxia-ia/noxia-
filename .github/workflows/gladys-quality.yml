@@ -65,5 +65,8 @@ jobs:
       - name: GLADYS secure tool engine contract
         run: npm run test:tool-engine
 
+      - name: GLADYS multi-agent execution contract
+        run: npm run test:agent-executor
+
       - name: Production build
         run: npm run build
