@@ -108,4 +108,5 @@ test("passes the complete available conversation history to every multi-agent st
     assert.equal(history[0].content, "Message historique 1");
     assert.equal(history[49].content, "Message historique 50");
   }
+  assert.equal(conversation.length, 50, "the orchestration must not mutate the caller history");
 });
