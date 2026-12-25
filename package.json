@@ -60,6 +60,7 @@
     "test:agent-router": "node --experimental-strip-types --no-warnings tests/agent-router.test.mjs",
     "test:tool-engine": "node --experimental-strip-types --no-warnings tests/tool-engine.test.mjs",
     "test:agent-executor": "node --experimental-strip-types --no-warnings tests/agent-executor.test.mjs",
+    "test:multi-agent": "node --experimental-strip-types --no-warnings tests/multi-agent.test.mjs",
     "test:groq-tools": "node --experimental-transform-types --no-warnings --import ./tests/provider-harness/reg.mjs ./tests/groq-agent-tools.test.mjs"
   },
   "dependencies": {
