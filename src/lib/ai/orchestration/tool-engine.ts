@@ -74,9 +74,10 @@ export async function executeRegisteredTool(args: {
   if (!tool) return { ok: false, code: "TOOL_NOT_FOUND" };
   if (!args.userId || typeof args.userId !== "string") return { ok: false, code: "INVALID_INPUT" };
   const inputBytes = jsonBytes(args.input);
-  if (inputBytes === null || inputBytes > MAX_TOOL_INPUT_BYTES || !isSafeJson(args.input) || !tool.validate(args.input)) {
-    return { ok: false, code: "INVALID_INPUT" };
-  }
+  let validInput = false;
+  try { validInput = inputBytes !== null && inputBytes <= MAX_TOOL_INPUT_BYTES && isSafeJson(args.input) && tool.validate(args.input); }
+  catch { validInput = false; }
+  if (!validInput) return { ok: false, code: "INVALID_INPUT" };
   if ((tool.permission === "write" || tool.risk === "high") && args.approved !== true) {
     return { ok: false, code: "APPROVAL_REQUIRED" };
   }
