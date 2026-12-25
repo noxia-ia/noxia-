@@ -86,12 +86,13 @@ async function searchDuckDuckGo(query: string, signal: AbortSignal): Promise<str
     : null;
 }
 
-export async function searchWebForChat(message: string): Promise<{ context: string | null; attempted: boolean }> {
+export async function searchWebForChat(message: string, signal?: AbortSignal): Promise<{ context: string | null; attempted: boolean }> {
   if (!shouldSearchWeb(message)) return { context: null, attempted: false };
 
   const apiKey = process.env.TAVILY_API_KEY;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12_000);
+  const requestSignal = signal ? AbortSignal.any([controller.signal, signal]) : controller.signal;
   const sportsRequest = SPORTS_TERMS.test(message);
   const fixtureRequest = sportsRequest && FIXTURE_TERMS.test(message);
   const socialRequest = SOCIAL_TERMS.test(message);
@@ -125,7 +126,7 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
       method: "POST",
       headers,
       body: JSON.stringify(body),
-      signal: controller.signal,
+      signal: requestSignal,
       cache: "no-store",
     });
 
@@ -138,7 +139,7 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
       console.warn("GLADYS_WEB_SEARCH_FAILED", { status: response.status, reason });
       if (response.status === 429 || response.status >= 500) {
         try {
-          const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), controller.signal);
+          const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), requestSignal);
           if (backup) return { context: backup, attempted: true };
         } catch {
           console.warn("GLADYS_WEB_SEARCH_BACKUP_FAILED", { provider: "duckduckgo" });
@@ -171,13 +172,15 @@ export async function searchWebForChat(message: string): Promise<{ context: stri
       attempted: true,
     };
   } catch (error) {
+    if (signal?.aborted) return { context: "La recherche a été annulée avec la demande initiale.", attempted: true };
     const reason = error instanceof Error && error.name === "AbortError" ? "TIMEOUT" : "NETWORK";
     console.warn("GLADYS_WEB_SEARCH_FAILED", { reason });
     try {
       const backupController = new AbortController();
       const backupTimer = setTimeout(() => backupController.abort(), 8_000);
       try {
-        const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), backupController.signal);
+        const backupSignal = signal ? AbortSignal.any([backupController.signal, signal]) : backupController.signal;
+        const backup = await searchDuckDuckGo(buildSearchQuery(message, sportsRequest, fixtureRequest), backupSignal);
         if (backup) return { context: backup, attempted: true };
       } finally {
         clearTimeout(backupTimer);
