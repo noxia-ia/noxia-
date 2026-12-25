@@ -146,7 +146,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
     message: text,
     images,
     attachmentContext,
-    context: { authenticatedUserId: user.id, ...(webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted }) },
+    context: { authenticatedUserId: user.id, ...(webSearch.context ? { webSearch: webSearch.context } : {}), webSearchPerformed: Boolean(webSearch.context) },
   };
 
   // Les tâches complexes sans pièce jointe peuvent mobiliser deux fournisseurs gratuits configurés.
