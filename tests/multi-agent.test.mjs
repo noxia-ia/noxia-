@@ -82,3 +82,30 @@ test("accepts bounded UTF-8 synthesis output larger than the former byte cap", a
   });
   assert.equal(result.reply, longUnicodeReply);
 });
+
+
+test("passes the complete available conversation history to every multi-agent stage", async () => {
+  const conversation = Array.from({ length: 50 }, (_, index) => ({
+    role: index % 2 === 0 ? "user" : "assistant",
+    content: `Message historique ${index + 1}`,
+  }));
+  const received = [];
+  const result = await runMultiAgentResponse({
+    request: { ...request, conversation },
+    providerIds: ["groq", "gemini"],
+    synthesisProviderId: "gemini",
+    async call(_providerId, specialistRequest) {
+      received.push(specialistRequest.conversation);
+      if (specialistRequest.agent.name.includes("Analyste")) return "Analyse courte.";
+      if (specialistRequest.agent.name.includes("Vérificatrice")) return "Contrôle court.";
+      return "Synthèse finale.";
+    },
+  });
+  assert.equal(result.reply, "Synthèse finale.");
+  assert.equal(received.length, 3);
+  for (const history of received) {
+    assert.equal(history.length, 50);
+    assert.equal(history[0].content, "Message historique 1");
+    assert.equal(history[49].content, "Message historique 50");
+  }
+});

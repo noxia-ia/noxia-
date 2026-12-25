@@ -92,7 +92,7 @@ export class GroqAgent implements AgentProvider {
         body: {
           model: MODEL,
           messages,
-          ...(round < MAX_TOOL_ROUNDS ? { tools: TOOL_DEFINITIONS, tool_choice: "auto" } : { tool_choice: "none" }),
+          ...(round < MAX_TOOL_ROUNDS && req.context?.webSearchPerformed !== true ? { tools: TOOL_DEFINITIONS, tool_choice: "auto" } : { tool_choice: "none" }),
           temperature: TEMPERATURE[req.agent.creativity],
           max_completion_tokens: MAX_TOKENS,
           reasoning_effort: "medium",

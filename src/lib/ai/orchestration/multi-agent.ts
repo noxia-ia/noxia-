@@ -32,7 +32,7 @@ export async function runMultiAgentResponse(args: {
 
   const specialistRequest = (name: string, role: string, objective: string, prompt: string): AgentRequest => ({
     ...args.request,
-    conversation: args.request.conversation.slice(-8),
+    conversation: args.request.conversation,
     message: prompt,
     agent: {
       ...args.request.agent,
