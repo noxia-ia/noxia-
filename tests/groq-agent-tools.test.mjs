@@ -126,3 +126,28 @@ test("Groq skips duplicate web search and uses the sources already fetched by ch
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("Groq keeps web search available when chat preflight returned no usable sources", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (input, init) => {
+    calls.push({ url: String(input), body: JSON.parse(init.body) });
+    return jsonResponse({ choices: [{ finish_reason: "stop", message: { content: "I could not verify current sources." } }] });
+  };
+  try {
+    const result = await new GroqAgent("test-key").sendMessage({
+      ...agentRequest,
+      context: {
+        authenticatedUserId: "authenticated-user-1",
+        webSearchPerformed: false,
+      },
+    });
+    assert.equal(result.status, "completed");
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].body.tool_choice, "auto");
+    assert.equal(calls[0].body.tools[0].function.name, "web_search");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
