@@ -43,7 +43,7 @@ function safeJson(value: unknown): boolean {
 }
 
 /**
- * Executes a validated task DAG in bounded parallel waves.
+ * Executes a validated task DAG in bounded parallel waves (server-side orchestration primitive).
  * The caller must pass approval from trusted server-side state, not from model output.
  * Each task kind is an explicit handler; unknown kinds fail closed.
  */
