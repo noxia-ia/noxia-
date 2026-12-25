@@ -55,7 +55,8 @@
     "test:responsive": "node tests/responsive-contract.test.mjs",
     "test:ownership-isolation": "node tests/ownership-isolation-contract.test.mjs",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "test:orchestration-plan": "node --experimental-strip-types --no-warnings tests/orchestration-plan.test.mjs"
   },
   "dependencies": {
     "@fal-ai/client": "^1.10.1",
