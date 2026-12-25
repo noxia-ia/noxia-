@@ -67,3 +67,18 @@ test("fails closed when a provider reports a non-fallback safety or admission er
     async call() { throw new Error("PROVIDER_FAILURE:CONTENT_BLOCKED"); },
   }), /MULTI_AGENT_FATAL:CONTENT_BLOCKED/);
 });
+
+test("accepts bounded UTF-8 synthesis output larger than the former byte cap", async () => {
+  const longUnicodeReply = "😀".repeat(7000);
+  const result = await runMultiAgentResponse({
+    request,
+    providerIds: ["groq", "gemini"],
+    synthesisProviderId: "gemini",
+    async call(_providerId, specialistRequest) {
+      if (specialistRequest.agent.name.includes("Analyste")) return "Analyse courte.";
+      if (specialistRequest.agent.name.includes("Vérificatrice")) return "Contrôle court.";
+      return longUnicodeReply;
+    },
+  });
+  assert.equal(result.reply, longUnicodeReply);
+});
