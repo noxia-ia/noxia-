@@ -99,3 +99,29 @@ test("Groq rejects malformed tool arguments instead of executing them", async ()
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("Groq skips its web-search tool when the chat action already attempted a search", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (input, init) => {
+    calls.push({ url: String(input), body: JSON.parse(init.body) });
+    return jsonResponse({ choices: [{ finish_reason: "stop", message: { content: "Here is the answer based on the supplied sources." } }] });
+  };
+  try {
+    const result = await new GroqAgent("test-key").sendMessage({
+      ...agentRequest,
+      context: {
+        authenticatedUserId: "authenticated-user-1",
+        webSearchPerformed: true,
+        webSearch: "SOURCES WEB TROUVÉES EN DIRECT: [1] Example",
+      },
+    });
+    assert.equal(result.status, "completed");
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].body.tool_choice, "none");
+    assert.equal(calls[0].body.tools, undefined);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
