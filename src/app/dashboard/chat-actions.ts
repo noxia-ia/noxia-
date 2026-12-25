@@ -5,7 +5,7 @@ import { requireAgeVerifiedUser } from "@/lib/safety/guard";
 import { AGE_DENIED_MESSAGE } from "@/lib/safety/age";
 import { UUID_RE } from "@/lib/validation";
 import { preflight } from "@/lib/providers/pipeline";
-import { executeProvider } from "@/lib/providers/execute";
+import { executeProvider } from "@/lib/providers/execute";\nimport { selectAgentRoute } from "@/lib/ai/orchestration/router";
 import { logEvent } from "@/lib/providers/log";
 import type { AgentConfig, AgentImage, AgentResponse, ChatMessage } from "@/lib/ai/agents/types";
 import { sanitizeReply } from "@/lib/ai/agents/validate";
@@ -135,7 +135,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
 
   const webSearch = await searchWebForChat(text);
 
-  const run = await executeProvider("agents", (provider, signal) => {
+  const route = selectAgentRoute(text, images.length > 0);\n  const run = await executeProvider("agents", (provider, signal) => {
     if (images.length && !provider.supportsVision) throw new ProviderError("PROVIDER_UNAVAILABLE", "no_vision");
     return provider.sendMessage({
       agent: GLADYS_CHAT_CONFIG,
@@ -145,7 +145,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
       attachmentContext,
       context: webSearch.context ? { webSearch: webSearch.context, webSearchPerformed: true } : { webSearchPerformed: webSearch.attempted },
     }, { signal });
-  }, validateReply, { generationId: assistantId });
+  }, validateReply, { routeId: route.routeId, generationId: assistantId });
 
   if (!run.ok) {
     const message = images.length ? "L'analyse d'image est momentanément indisponible." : run.error.message;
