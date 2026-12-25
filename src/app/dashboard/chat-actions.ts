@@ -82,7 +82,7 @@ export async function sendHomeMessageAction(conversationId: string | null, messa
     if (!convId) return err("Impossible de créer la discussion. Vérifie que la migration du chat GLADYS est appliquée.");
   }
 
-  const { data: past } = await supabase.from("chat_messages").select("role,content").eq("conversation_id", convId).eq("user_id", user.id).eq("status", "completed").order("seq", { ascending: false }).limit(40);
+  const { data: past } = await supabase.from("chat_messages").select("role,content").eq("conversation_id", convId).eq("user_id", user.id).eq("status", "completed").order("seq", { ascending: false }).limit(50);
   const history: ChatMessage[] = (past ?? []).reverse().map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content) }));
 
   const win = await enterChatWindow(user.id, resolveWindowPlan(await getCurrentSubscription(supabase, user.id)), cost);

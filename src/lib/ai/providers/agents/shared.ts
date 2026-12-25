@@ -10,7 +10,7 @@ const LANGUAGE_NAMES = { fr: "français", en: "anglais", es: "espagnol", pt: "po
 const PERSONALITY_STYLES = { professional: "professionnel et structuré", friendly: "chaleureux et accessible", direct: "direct et concis", creative: "créatif et inventif", expert: "expert, précis et rigoureux", educational: "pédagogue, qui explique pas à pas", minimalist: "minimaliste, en peu de mots" } as const;
 export const TEMPERATURE = { low: 0.2, medium: 0.7, high: 1.0 } as const;
 export const MAX_TOKENS = 2000;
-const MAX_HISTORY_CHARS = 60_000; // garde-fou : l'historique vient de la base (déjà borné), jamais du navigateur
+const MAX_HISTORY_CHARS = 32_000; // budget commun à tous les fournisseurs AGENTS, cohérent avec Groq
 
 // Instant UTC côté serveur : permet de répondre pour n’importe quel fuseau IANA, pas uniquement Lomé.
 function currentUtcInstant(): string {

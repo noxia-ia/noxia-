@@ -71,5 +71,8 @@ jobs:
       - name: GLADYS multi-agent execution contract
         run: npm run test:agent-executor && npm run test:multi-agent
 
+      - name: GLADYS conversation continuity contract
+        run: npm run test:conversation-continuity
+
       - name: Production build
         run: npm run build
