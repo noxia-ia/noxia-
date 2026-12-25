@@ -62,13 +62,13 @@ function resolve<M extends ProviderModule>(m: M, id: string): ResolvedProvider<M
 // Chaîne ordonnée : [choix de l'utilisateur SI le fournisseur est « userSelectable »], principal, secondaire, secours.
 // Seuls les fournisseurs ACTIVÉS, ENREGISTRÉS et dont la clé est présente entrent dans la chaîne : aucun faux fournisseur, aucune simulation.
 // `onlyId` : restreint à un fournisseur précis (suivi d'un job déjà lancé chez lui).
-export function getProviderChain<M extends ProviderModule>(m: M, opts: { preferredId?: string | null; onlyId?: string | null } = {}): ResolvedProvider<ModuleProviders[M]>[] {
+export function getProviderChain<M extends ProviderModule>(m: M, opts: { preferredId?: string | null; onlyId?: string | null; routeId?: string | null } = {}): ResolvedProvider<ModuleProviders[M]>[] {
   const ids: string[] = [];
   if (opts.onlyId) ids.push(opts.onlyId);
   else {
     const pref = opts.preferredId ? registry[m].get(opts.preferredId) : undefined;
     if (pref?.config.userSelectable) ids.push(pref.config.id);
-    envChain(m).forEach(e => ids.push(e.id));
+    const configured = envChain(m).map(e => e.id);\n    if (opts.routeId && configured.includes(opts.routeId)) ids.push(opts.routeId);\n    configured.forEach(id => ids.push(id));
   }
   const out: ResolvedProvider<ModuleProviders[M]>[] = [];
   for (const id of new Set(ids)) { const r = resolve(m, id); if (r) out.push(r); }
