@@ -12,3 +12,9 @@ assert.match(groq, /slice\(-50\)/);
 assert.match(groq, /reasoning_effort: "medium"/);
 
 console.log("conversation continuity contract: ok");
+
+assert.match(shared, /DATES RELATIVES ET ÉVÉNEMENTS/);
+assert.match(shared, /Ne confonds JAMAIS la date de publication\/mise à jour/);
+assert.match(shared, /date ISO exacte/);
+assert.match(shared, /date de publication de la source/);
+console.log("date and event continuity contract: ok");
